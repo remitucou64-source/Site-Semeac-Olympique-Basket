@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Séméac Olympique Basket — Portail Officiel Club Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #09090B;
+      --bg-dark-elevated: #141418;
+      --bg-dark-card: #18181D;
+      --border-dark: rgba(255, 255, 255, 0.12);
+      --text-light: #FAFAFA;
+      --text-light-muted: #A1A1AA;
+
+      --bg-white: #FFFFFF;
+      --bg-offwhite: #F4F4F6;
+      --border-light: #E4E4E7;
+      --text-dark: #09090B;
+      --text-dark-muted: #52525B;
+
+      --accent-green: #16A34A;
+      --accent-green-soft: rgba(22, 163, 74, 0.14);
+      --accent-red: #DC2626;
+      --accent-red-soft: rgba(220, 38, 38, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* LAYOUT CLUB PRO : SIDEBAR FIXE DESKTOP + CONTENU PRINCIPAL */
+    .pro-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    aside.pro-sidebar {
+      width: 265px;
+      background: #050507;
+      border-right: 1px solid var(--border-dark);
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.6rem 1.25rem;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+      color: var(--text-light);
+      padding-bottom: 1.3rem;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .sidebar-brand img {
+      width: 48px;
+      height: auto;
+      background: #fff;
+      border-radius: 8px;
+      padding: 3px;
+    }
+
+    .sidebar-brand .club-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .sidebar-brand .club-season {
+      font-size: 0.72rem;
+      color: var(--text-light-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 2px;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-top: 1.5rem;
+    }
+
+    .sidebar-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: #71717A;
+      margin: 0.75rem 0 0.25rem 0.65rem;
+    }
+
+    .sidebar-nav a {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text-light-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .sidebar-nav a:hover,
+    .sidebar-nav a.active {
+      background: #18181D;
+      color: #FFFFFF;
+    }
+
+    .sidebar-nav a .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #3F3F46;
+      transition: background 0.2s ease;
+    }
+
+    .sidebar-nav a:hover .dot,
+    .sidebar-nav a.active .dot {
+      background: #FFFFFF;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border-dark);
+      padding-top: 1rem;
+      font-size: 0.78rem;
+      color: var(--text-light-muted);
+    }
+
+    .sidebar-insta {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: #fff;
+      background: #18181D;
+      border: 1px solid var(--border-dark);
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      transition: all 0.2s ease;
+    }
+
+    .sidebar-insta:hover {
+      background: #fff;
+      color: #09090B;
+    }
+
+    /* TOPBAR MOBILE */
+    .mobile-header {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 110;
+      background: rgba(9, 9, 11, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-dark);
+      padding: 0.75rem 1.25rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mobile-header .m-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 1.05rem;
+    }
+
+    .mobile-header img {
+      height: 36px;
+      background: #fff;
+      border-radius: 6px;
+      padding: 2px;
+    }
+
+    .mobile-links {
+      display: none;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding: 0.5rem 1.25rem;
+      background: #121216;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .mobile-links a {
+      white-space: nowrap;
+      text-decoration: none;
+      color: var(--text-light-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      background: #1C1C22;
+    }
+
+    /* ZONE PRINCIPALE */
+    .pro-main {
+      margin-left: 265px;
+      flex: 1;
+      width: calc(100% - 265px);
+    }
+
+    /* HERO CLUB PRO IMMERSIF */
+    .hero-pro {
+      position: relative;
+      min-height: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.5rem;
+      padding: 4rem 3.5rem;
+      background-image:
+        linear-gradient(95deg, rgba(9, 9, 11, 0.96) 0%, rgba(9, 9, 11, 0.84) 55%, rgba(9, 9, 11, 0.45) 100%),
+        url('images/salle.jpg');
+      background-size: cover;
+      background-position: center;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .hero-pro-inner {
+      max-width: 720px;
+      flex: 1;
+    }
+
+    .hero-logo-wrap {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      align-self: flex-start;
+    }
+
+    .hero-logo-wrap img {
+      width: 215px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 1px rgba(255, 255, 255, 0.25));
+      transition: transform 0.25s ease;
+    }
+
+    .hero-logo-wrap img:hover {
+      transform: scale(1.03);
+    }
+
+    .badge-pro {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-pro h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.03;
+      letter-spacing: 0.5px;
+      margin-bottom: 1rem;
+    }
+
+    .hero-pro p {
+      font-size: 1.05rem;
+      color: #D4D4D8;
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .btn-pro {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-pro.primary {
+      background: #FFFFFF;
+      color: #09090B;
+    }
+
+    .btn-pro.primary:hover {
+      background: #E4E4E7;
+      transform: translateY(-1px);
+    }
+
+    .btn-pro.ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-pro.ghost:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-pro.dark-outline {
+      background: #09090B;
+      color: #FFFFFF;
+    }
+
+    .btn-pro.dark-outline:hover {
+      background: #27272A;
+    }
+
+    /* ALTERNANCE SECTIONS SOMBRES / CLAIRES */
+    .band-light {
+      background: var(--bg-white);
+      color: var(--text-dark);
+      padding: 4rem 3.5rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .band-dark {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      padding: 4rem 3.5rem;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .band-container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .band-light .section-kicker { color: #71717A; }
+    .band-dark .section-kicker { color: #A1A1AA; }
+
+    .section-head h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+
+    /* TROMBINOSCOPE — LE COEUR DU CLUB */
+    .trombi-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: #141418;
+      border: 1px solid var(--border-dark);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 1.75rem;
+    }
+
+    .trombi-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-light-muted);
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 0.55rem 1.1rem;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .trombi-tab:hover {
+      color: #FFFFFF;
+    }
+
+    .trombi-tab.active {
+      background: #FFFFFF;
+      color: #09090B;
+    }
+
+    .trombi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 1.25rem;
+      animation: slideFade 0.28s ease;
+    }
+
+    .trombi-card {
+      background: var(--bg-dark-card);
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .trombi-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.35);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .trombi-photo-wrap {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: #101014;
+      overflow: hidden;
+    }
+
+    .trombi-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .trombi-card:hover .trombi-photo-wrap img {
+      transform: scale(1.03);
+    }
+
+    .trombi-pole-chip {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(9, 9, 11, 0.82);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #E4E4E7;
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 0.2rem 0.5rem;
+      border-radius: 5px;
+    }
+
+    .trombi-info {
+      padding: 0.9rem 1rem 1rem;
+      text-align: center;
+      background: linear-gradient(180deg, #18181D 0%, #0E0E12 100%);
+      border-top: 1px solid var(--border-dark);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .trombi-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #FFFFFF;
+      line-height: 1.15;
+    }
+
+    .trombi-role {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-light-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* NOTRE SALLE */
+    .salle-drawer {
+      display: none;
+      margin-top: 1.5rem;
+      background: var(--bg-offwhite);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+
+    .salle-drawer.open {
+      display: block;
+      animation: slideFade 0.3s ease;
+    }
+
+    .salle-drawer img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .salle-meta {
+      margin-top: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-dark-muted);
+    }
+
+    /* SELECTEUR ROSTER PRO A 2 NIVEAUX (POLE -> EQUIPE) */
+    .pole-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--bg-offwhite);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 1.1rem;
+    }
+
+    .pole-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-dark-muted);
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 0.55rem 1.1rem;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pole-btn.active {
+      background: #09090B;
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    }
+
+    .team-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .team-pill {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      color: var(--text-dark);
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .team-pill:hover {
+      border-color: #09090B;
+      background: var(--bg-offwhite);
+    }
+
+    .team-pill.active {
+      background: #09090B;
+      color: #FFFFFF;
+      border-color: #09090B;
+    }
+
+    /* FICHE ROSTER PRO COMPLETE */
+    .roster-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(9, 9, 11, 0.06);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      animation: slideFade 0.28s ease;
+    }
+
+    .roster-media {
+      background: #111115;
+      position: relative;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .roster-media img {
+      width: 100%;
+      height: 100%;
+      max-height: 490px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .roster-no-photo {
+      padding: 2.5rem;
+      text-align: center;
+      color: #A1A1AA;
+      font-size: 0.92rem;
+    }
+
+    .roster-badge-overlay {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(9, 9, 11, 0.85);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .roster-body {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .roster-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 1rem;
+    }
+
+    .roster-title-row h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .roster-cat-tag {
+      background: var(--bg-offwhite);
+      border: 1px solid var(--border-light);
+      color: var(--text-dark-muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    /* ENCARTS MATCHDAY : DERNIER RESULTAT + PROCHAIN MATCH */
+    .matchday-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .match-box {
+      background: var(--bg-offwhite);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+    }
+
+    .match-box-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-dark-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .pill-status {
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .pill-win { background: var(--accent-green-soft); color: var(--accent-green); }
+    .pill-loss { background: var(--accent-red-soft); color: var(--accent-red); }
+    .pill-next { background: #09090B; color: #FFFFFF; }
+    .pill-none { background: #E4E4E7; color: #52525B; }
+
+    .match-main-info {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      line-height: 1.32;
+    }
+
+    .match-sub-info {
+      font-size: 0.78rem;
+      color: var(--text-dark-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* HORAIRES ENTRAINEMENTS */
+    .training-block h4 {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--text-dark-muted);
+      margin-bottom: 0.65rem;
+    }
+
+    .training-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .training-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: #FAFAFA;
+      border: 1px solid var(--border-light);
+      border-left: 3px solid #09090B;
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.86rem;
+    }
+
+    .training-row strong {
+      color: var(--text-dark);
+      min-width: 85px;
+    }
+
+    .training-time {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-dark);
+    }
+
+    .training-place {
+      font-size: 0.8rem;
+      color: var(--text-dark-muted);
+    }
+
+    /* PLANNING DU WEEKEND (3 AFFICHES) */
+    .we-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .poster-card {
+      background: var(--bg-dark-card);
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .poster-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .poster-header {
+      padding: 0.8rem 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .poster-tag {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+      font-size: 0.7rem;
+    }
+
+    .poster-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* RESULTATS DU WEEK-END (SECTION CLAIRE) */
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .result-card-light {
+      background: var(--bg-offwhite);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    }
+
+    .result-card-light .rc-head {
+      padding: 0.85rem 1.15rem;
+      background: #09090B;
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .result-card-light img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* PLANNING GENERAL 2026-2027 */
+    .planning-frame {
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 1rem;
+      border: 1px solid var(--border-dark);
+    }
+
+    .planning-frame img {
+      width: 100%;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .planning-note {
+      margin-top: 0.85rem;
+      font-size: 0.84rem;
+      color: var(--text-light-muted);
+    }
+
+    /* CONTACT & RESEAUX */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 1.5rem;
+    }
+
+    .contact-card {
+      background: var(--bg-offwhite);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 1.8rem;
+    }
+
+    .contact-card h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.4rem;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .insta-pro-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      background: #09090B;
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 0.85rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 700;
+      margin-top: 0.75rem;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .insta-pro-btn:hover {
+      background: #27272A;
+      transform: translateY(-2px);
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      font-size: 0.94rem;
+    }
+
+    .contact-list a {
+      color: #09090B;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    footer.pro-footer {
+      background: #050507;
+      color: var(--text-light-muted);
+      text-align: center;
+      padding: 1.8rem;
+      font-size: 0.82rem;
+    }
+
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 980px) {
+      aside.pro-sidebar { display: none; }
+      .mobile-header { display: flex; }
+      .mobile-links { display: flex; }
+      .pro-main { margin-left: 0; width: 100%; }
+      .hero-pro, .band-light, .band-dark { padding: 2.75rem 1.35rem; }
+      .hero-pro { flex-direction: column-reverse; align-items: flex-start; gap: 1.5rem; }
+      .hero-logo-wrap { align-self: flex-end; }
+      .hero-logo-wrap img { width: 135px; }
+      .roster-card { grid-template-columns: 1fr; }
+      .matchday-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- EN-TETE MOBILE -->
+  <div class="mobile-header">
+    <a href="#accueil" class="m-brand">
+      <img src="images/logo.png" alt="Logo Séméac Olympique">
+      <span>Séméac Olympique</span>
+    </a>
+    <a href="https://www.instagram.com/semeacolympiquebasket/?hl=fr" target="_blank" rel="noopener noreferrer" style="color:#fff; font-size:0.8rem; font-weight:700; text-decoration:none;">@semeacolympiquebasket</a>
+  </div>
+  <div class="mobile-links">
+    <a href="#accueil">Accueil</a>
+    <a href="#planning-weekend">Planning WE</a>
+    <a href="#equipes">Nos équipes</a>
+    <a href="#resultats">Résultats</a>
+    <a href="#salle">Notre salle</a>
+    <a href="#planning">Planning 26-27</a>
+    <a href="#trombinoscope">Le <span style="color:#000000; font-family:'Segoe UI Symbol','Apple Symbols','Noto Sans Symbols',sans-serif;">&#9829;&#xFE0E;</span> du club</a>
+    <a href="#contact">Réseaux &amp; Contact</a>
+  </div>
+
+  <div class="pro-shell">
+    <!-- SIDEBAR FIXE CLUB PRO -->
+    <aside class="pro-sidebar">
+      <div>
+        <a href="#accueil" class="sidebar-brand">
+          <img src="images/logo.png" alt="Logo Séméac Olympique Basket">
+          <div>
+            <div class="club-name">Séméac Olympique</div>
+            <div class="club-season">Saison 2026–2027</div>
+          </div>
+        </a>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-label">Club &amp; Matchday</div>
+          <a href="#accueil"><span class="dot"></span>Accueil</a>
+          <a href="#planning-weekend"><span class="dot"></span>Planning du weekend</a>
+          <a href="#equipes"><span class="dot"></span>Nos équipes (17)</a>
+          <a href="#resultats"><span class="dot"></span>Résultat du weekend</a>
+
+          <div class="sidebar-label">Infrastructures &amp; Infos</div>
+          <a href="#salle"><span class="dot"></span>Notre salle</a>
+          <a href="#planning"><span class="dot"></span>Planning 2026-2027</a>
+          <a href="#trombinoscope"><span class="dot"></span>Le <span style="display:inline-flex;align-items:center;justify-content:center;background:#FFFFFF;color:#000000;border-radius:4px;padding:0 4px;margin:0 3px;line-height:1.1;font-family:'Segoe UI Symbol','Apple Symbols','Noto Sans Symbols',sans-serif;">&#9829;&#xFE0E;</span> du club (23)</a>
+          <a href="#contact"><span class="dot"></span>Réseaux &amp; Contact</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <a href="https://www.instagram.com/semeacolympiquebasket/?hl=fr" target="_blank" rel="noopener noreferrer" class="sidebar-insta">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>@semeacolympiquebasket</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="pro-main">
+
+      <!-- HERO CLUB PRO -->
+      <section class="hero-pro" id="accueil">
+        <div class="hero-pro-inner">
+          <div class="badge-pro">Portail Officiel • Saison 2026–2027</div>
+          <h1>Séméac Olympique<br>Basket</h1>
+          <p>Des premiers Dribbles aux plus beaux souvenirs.</p>
+          <div class="hero-cta-row">
+            <a href="#equipes" class="btn-pro primary">Explorer nos équipes</a>
+            <a href="#planning-weekend" class="btn-pro ghost">Matchs du week-end (28–29/11)</a>
+          </div>
+        </div>
+        <div class="hero-logo-wrap">
+          <img src="images/logo-hero.png" alt="Logo Officiel Séméac Olympique Basket-ball">
+        </div>
+      </section>
+
+      <!-- PLANNING DU WEEKEND (3 VISUELS EN PIECE JOINTE) -->
+      <section class="band-dark" id="planning-weekend">
+        <div class="band-container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">Programme officiel • 28 & 29 Novembre</span>
+              <h2>Planning du weekend</h2>
+            </div>
+          </div>
+
+          <div class="we-grid">
+            <div class="poster-card">
+              <div class="poster-header">
+                <span>Samedi 28/11 — Domicile</span>
+                <span class="poster-tag">7 Matchs</span>
+              </div>
+              <img src="images/planning-we-3.jpg" alt="Planning du weekend 28/11 à domicile">
+            </div>
+
+            <div class="poster-card">
+              <div class="poster-header">
+                <span>Samedi 28/11 — Extérieur</span>
+                <span class="poster-tag">4 Matchs</span>
+              </div>
+              <img src="images/planning-we-2.jpg" alt="Planning du weekend 28/11 à l'extérieur">
+            </div>
+
+            <div class="poster-card">
+              <div class="poster-header">
+                <span>Dimanche 29/11 — Domicile</span>
+                <span class="poster-tag">3 Matchs</span>
+              </div>
+              <img src="images/planning-we-1.jpg" alt="Planning du weekend 29/11 à domicile">
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- NOS EQUIPES & ECOLE DE BASKET (SELECTEUR ROSTER PRO) -->
+      <section class="band-light" id="equipes">
+        <div class="band-container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">Effectifs, Résultats & Prochains Matchs</span>
+              <h2>Nos équipes & École de basket</h2>
+            </div>
+          </div>
+
+          <!-- NIVEAU 1 : CHOIX DU POLE -->
+          <div class="pole-bar" id="pole-selector">
+            <button class="pole-btn active" data-pole="jeunes">Jeunes (U13 – U18)</button>
+            <button class="pole-btn" data-pole="seniors">Seniors</button>
+            <button class="pole-btn" data-pole="ecole">École de basket (U7 – U11)</button>
+          </div>
+
+          <!-- NIVEAU 2 : CHOIX DE L'EQUIPE -->
+          <div class="team-pills" id="team-pills"></div>
+
+          <!-- FICHE DYNAMIQUE DE L'EQUIPE SELECTIONNEE -->
+          <div id="roster-display"></div>
+        </div>
+      </section>
+
+
+
+      <!-- RESULTAT DU WEEK-END -->
+      <section class="band-light" id="resultats">
+        <div class="band-container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">Scores officiels • Week-end du 21/11</span>
+              <h2>Résultat du weekend</h2>
+            </div>
+          </div>
+
+          <div class="results-grid">
+            <div class="result-card-light">
+              <div class="rc-head">
+                <span>Matchs à domicile</span>
+                <span>21/11</span>
+              </div>
+              <img src="images/resultat-we-2.jpg" alt="Résultats du week-end à domicile - 21/11">
+            </div>
+
+            <div class="result-card-light">
+              <div class="rc-head">
+                <span>Matchs à l'extérieur</span>
+                <span>21/11</span>
+              </div>
+              <img src="images/resultat-we-1.jpg" alt="Résultats du week-end à l'extérieur - 21/11">
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- NOTRE SALLE -->
+      <section class="band-light" id="salle" style="background: var(--bg-offwhite);">
+        <div class="band-container">
+          <div class="section-head" style="margin-bottom: 0;">
+            <div>
+              <span class="section-kicker">Infrastructures</span>
+              <h2>Notre salle</h2>
+            </div>
+            <button class="btn-pro dark-outline" id="btn-salle" aria-expanded="false">Afficher la photo de notre salle</button>
+          </div>
+
+          <div class="salle-drawer" id="panel-salle">
+            <img src="images/salle.jpg" alt="Gymnase du Séméac Olympique Basket">
+            <div class="salle-meta">
+              <span>Gymnase du Séméac Olympique Basket</span>
+              <span>2 rue Théophile Gauthier, 65600 Séméac</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- PLANNING ENTRAINEMENTS 2026-2027 -->
+      <section class="band-dark" id="planning">
+        <div class="band-container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">Organisation hebdomadaire</span>
+              <h2>Planning entraînements 2026-2027</h2>
+            </div>
+          </div>
+
+          <div class="planning-frame">
+            <img src="images/planning.png" alt="Planning des entraînements 2026-2027">
+          </div>
+          <p class="planning-note">* Planning indicatif 2026-2027, sous réserve de modifications par le club.</p>
+        </div>
+      </section>
+
+
+      <!-- LE COEUR DU CLUB — TROMBINOSCOPE 2026-2027 -->
+      <section class="band-dark" id="trombinoscope">
+        <div class="band-container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">Co-Présidents, Bureau & Dirigeants • Saison 2026–2027</span>
+              <h2>Le <span style="display:inline-flex;align-items:center;justify-content:center;background:#FFFFFF;color:#000000;border-radius:6px;padding:0 7px;margin:0 4px;line-height:1.1;font-family:'Segoe UI Symbol','Apple Symbols','Noto Sans Symbols',sans-serif;">&#9829;&#xFE0E;</span> du club — Trombinoscope</h2>
+            </div>
+          </div>
+
+          <div class="trombi-tabs" id="trombi-filters">
+            <button class="trombi-tab active" data-filter="all">Tout le club (23)</button>
+            <button class="trombi-tab" data-filter="copresidents">Co-Présidents (3)</button>
+            <button class="trombi-tab" data-filter="bureau">Bureau & Resp. Tech. (7)</button>
+            <button class="trombi-tab" data-filter="dirigeants">Dirigeants (13)</button>
+          </div>
+
+          <div class="trombi-grid" id="trombi-grid"></div>
+        </div>
+      </section>
+
+
+      <!-- RESEAUX SOCIAUX & CONTACT -->
+      <section class="band-light" id="contact">
+        <div class="band-container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">Restons connectés</span>
+              <h2>Réseaux &amp; Contact</h2>
+            </div>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-card">
+              <h3>Suivre le club</h3>
+              <p style="color: var(--text-dark-muted); font-size: 0.92rem;">Retrouvez toute l'actualité, les résultats en direct et la vie du club sur notre compte Instagram officiel :</p>
+              <a href="https://www.instagram.com/semeacolympiquebasket/?hl=fr" target="_blank" rel="noopener noreferrer" class="insta-pro-btn">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                <span>@semeacolympiquebasket</span>
+              </a>
+            </div>
+
+            <div class="contact-card">
+              <h3>Coordonnées officielles</h3>
+              <div class="contact-list">
+                <div><strong>Adresse de la salle :</strong> 2 rue Théophile Gauthier, 65600 Séméac</div>
+                <div><strong>E-mail correspondant :</strong> <a href="mailto:sobasketcorrespondant@gmail.com">sobasketcorrespondant@gmail.com</a></div>
+                <div><strong>E-mail président :</strong> <a href="mailto:sobasketpresi@gmail.com">sobasketpresi@gmail.com</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="pro-footer">
+        &copy; 2026 Séméac Olympique Basket — Tous droits réservés • Portail Officiel
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Base de donnees complete (Horaires 26-27 + Dernier resultat 21/11 + Prochain match 28-29/11)
+    const donneesEquipes = {
+      "U7": {
+        pole: "ecole",
+        categorie: "École de Basket",
+        photo: null,
+        notePhoto: "Photo d'équipe U7 / Baby Basket à venir.",
+        dernierResultat: { statut: "none", badge: "Plateau", titre: "Pas de match officiel", detail: "Week-end du 21/11" },
+        prochainMatch: { badge: "Repos", titre: "Pas de match programmé", detail: "Week-end des 28–29/11" },
+        horaires: [
+          { jour: "Mardi", heure: "17h30 – 18h30", lieu: "Salle principale (Baby Basket)" }
+        ]
+      },
+      "U9 F": {
+        pole: "ecole",
+        categorie: "École de Basket",
+        photo: "images/u9-f.jpg",
+        dernierResultat: { statut: "loss", badge: "Défaite", titre: "Séméac 1 – 3 J.A.B", detail: "Domicile • 21/11 à 10h00" },
+        prochainMatch: { badge: "Domicile", titre: "vs UAL Basket", detail: "Samedi 28/11 à 9h30" },
+        horaires: [
+          { jour: "Mercredi", heure: "15h30 – 16h30", lieu: "Salle principale (avec U11 F)" },
+          { jour: "Jeudi", heure: "18h00 – 19h00", lieu: "Salle principale" }
+        ]
+      },
+      "U9 G": {
+        pole: "ecole",
+        categorie: "École de Basket",
+        photo: "images/u9-g.jpg",
+        dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 4 – 0 Tarbes", detail: "Extérieur • 21/11 à 12h00" },
+        prochainMatch: { badge: "Repos", titre: "Pas de match programmé", detail: "Week-end des 28–29/11" },
+        horaires: [
+          { jour: "Mercredi", heure: "14h00 – 15h30", lieu: "Salle principale (avec U11 G)" },
+          { jour: "Vendredi", heure: "17h30 – 18h30", lieu: "Salle principale (avec U11 G)" }
+        ]
+      },
+      "U11 F": {
+        pole: "ecole",
+        categorie: "École de Basket",
+        photo: "images/u11-f.jpg",
+        dernierResultat: { statut: "loss", badge: "Défaite", titre: "Séméac 0 – 20 TBF", detail: "Extérieur • 21/11 à 10h30" },
+        prochainMatch: { badge: "Extérieur", titre: "vs TBF (Tarbes Basket Féminin)", detail: "Samedi 28/11 à 11h00" },
+        horaires: [
+          { jour: "Mercredi", heure: "15h30 – 16h30", lieu: "Salle principale (avec U9 F)" },
+          { jour: "Jeudi", heure: "17h30 – 19h00", lieu: "Salle principale" }
+        ]
+      },
+      "U11 G": {
+        pole: "ecole",
+        categorie: "École de Basket",
+        photo: "images/u11-g.jpg",
+        dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 46 – 40 Tarbes", detail: "Domicile • 21/11 à 11h00" },
+        prochainMatch: { badge: "Domicile", titre: "vs CAP Basket", detail: "Samedi 28/11 à 9h30" },
+        horaires: [
+          { jour: "Mercredi", heure: "14h00 – 15h30", lieu: "Salle principale (avec U9 G)" },
+          { jour: "Vendredi", heure: "17h30 – 18h30", lieu: "Salle principale (avec U9 G)" }
+        ]
+      },
+      "U13 G": {
+        pole: "jeunes",
+        categorie: "Pôle Jeunes",
+        photo: "images/u13-g.jpg",
+        dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 79 – 46 Adversaire", detail: "Extérieur • 21/11 à 14h00" },
+        prochainMatch: { badge: "Domicile", titre: "vs Auch Basket Club", detail: "Samedi 28/11 à 11h00" },
+        horaires: [
+          { jour: "Mardi", heure: "17h30 – 19h00", lieu: "Salle principale (U13G1)" },
+          { jour: "Jeudi", heure: "17h30 – 18h30", lieu: "Collège (U13G1)" }
+        ]
+      },
+      "U13 F": {
+        pole: "jeunes",
+        categorie: "Pôle Jeunes",
+        photo: "images/u13-f.jpg",
+        dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 54 – 32 BC Lavedan", detail: "Extérieur • 21/11 à 13h00" },
+        prochainMatch: { badge: "Domicile", titre: "vs BC Condom", detail: "Samedi 28/11 à 13h00" },
+        horaires: [
+          { jour: "Lundi", heure: "17h30 – 19h00", lieu: "Salle principale (avec U15 F)" },
+          { jour: "Jeudi", heure: "18h30 – 19h30", lieu: "Collège" }
+        ]
+      },
+      "U15 G1": {
+        pole: "jeunes",
+        categorie: "Pôle Jeunes",
+        photo: "images/u15-g1.jpg",
+        dernierResultat: { statut: "none", badge: "Repos", titre: "Exempt le 21/11", detail: "Aucun score enregistré le 21/11" },
+        prochainMatch: { badge: "Extérieur", titre: "vs Ossun Basket", detail: "Samedi 28/11 à 12h00" },
+        horaires: [
+          { jour: "Mercredi", heure: "18h00 – 19h30", lieu: "Salle principale (avec U15 G2)" },
+          { jour: "Vendredi", heure: "17h30 – 18h45", lieu: "Collège" }
+        ]
+      },
+      "U15 G2": {
+        pole: "jeunes",
+        categorie: "Pôle Jeunes",
+        photo: "images/u15-g2.jpg",
+        dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 61 – 53 Lourdes", detail: "Domicile • 21/11 à 14h30" },
+        prochainMatch: { badge: "Extérieur", titre: "vs Piranhas Basket", detail: "Samedi 28/11 à 15h30" },
+        horaires: [
+          { jour: "Lundi", heure: "19h00 – 20h00", lieu: "Salle principale" },
+          { jour: "Mercredi", heure: "18h00 – 19h30", lieu: "Salle principale (avec U15 G1)" }
+        ]
+      },
+      "U15 F": {
+        pole: "jeunes",
+        categorie: "Pôle Jeunes",
+        photo: "images/u15-f.jpg",
+        dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 61 – 57 Vicoise", detail: "Extérieur • 21/11 à 15h00" },
+        prochainMatch: { badge: "Domicile", titre: "vs Basket Club", detail: "Samedi 28/11 à 17h00" },
+        horaires: [
+          { jour: "Lundi", heure: "17h30 – 19h00", lieu: "Salle principale (avec U13 F)" },
+          { jour: "Jeudi", heure: "19h30 – 20h30", lieu: "Collège" }
+        ]
+      },
+      "U18 G1": {
+        pole: "jeunes",
+        categorie: "Pôle Jeunes",
+        photo: "images/u18-g1.jpg",
+        dernierResultat: { statut: "none", badge: "Repos", titre: "Exempt le 21/11", detail: "Aucun score enregistré le 21/11" },
+        prochainMatch: { badge: "Domicile", titre: "vs ASLB", detail: "Dimanche 29/11 à 13h00" },
+        horaires: [
+          { jour: "Lundi", heure: "20h00 – 21h30", lieu: "Salle principale (avec U18 G2 + SG2)" },
+          { jour: "Mardi", heure: "19h00 – 21h00", lieu: "Salle principale (avec SG1 + SG2)" },
+          { jour: "Mercredi", heure: "17h00 – 19h00", lieu: "Pradeau La Sède (avec U18 G2)" },
+          { jour: "Vendredi", heure: "19h30 – 20h30", lieu: "Salle principale" }
+        ]
+      },
+      "U18 G2": {
+        pole: "jeunes",
+        categorie: "Pôle Jeunes",
+        photo: "images/u18-g2.jpg",
+        dernierResultat: { statut: "none", badge: "Repos", titre: "Exempt le 21/11", detail: "Aucun score enregistré le 21/11" },
+        prochainMatch: { badge: "Domicile", titre: "vs Astro BC Toulouse", detail: "Dimanche 29/11 à 11h00" },
+        horaires: [
+          { jour: "Lundi", heure: "20h00 – 21h30", lieu: "Salle principale (avec U18 G1 + SG2)" },
+          { jour: "Mercredi", heure: "17h00 – 19h00", lieu: "Pradeau La Sède (avec U18 G1)" },
+          { jour: "Vendredi", heure: "18h30 – 19h30", lieu: "Salle principale" }
+        ]
+      },
+      "U18 G3": {
+        pole: "jeunes",
+        categorie: "Pôle Jeunes",
+        photo: "images/u18-g3.jpg",
+        dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 68 – 40 Pamiers", detail: "Extérieur • 21/11 à 14h30" },
+        prochainMatch: { badge: "Domicile", titre: "vs ASM Basket", detail: "Samedi 28/11 à 15h00" },
+        horaires: [
+          { jour: "Lundi", heure: "19h30 – 21h00", lieu: "Usine Tarbes" },
+          { jour: "Jeudi", heure: "19h00 – 20h30", lieu: "Salle principale" }
+        ]
+      },
+      "U18 F": {
+        pole: "jeunes",
+        categorie: "Pôle Jeunes",
+        photo: null,
+        notePhoto: "Photo d'équipe U18 F à venir.",
+        dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 80 – 61 UAL Basket", detail: "Domicile • 21/11 à 16h30" },
+        prochainMatch: { badge: "Repos", titre: "Pas de match programmé", detail: "Week-end des 28–29/11" },
+        horaires: [
+          { jour: "Lundi", heure: "19h00 – 20h30", lieu: "Collège ou Usine (avec SF1)" },
+          { jour: "Mercredi", heure: "16h30 – 18h00", lieu: "Salle principale" },
+          { jour: "Vendredi", heure: "18h45 – 20h00", lieu: "Collège" }
+        ]
+      },
+      "SG 1": {
+        pole: "seniors",
+        categorie: "Pôle Seniors",
+        photo: "images/sg1.jpg",
+        dernierResultat: { statut: "none", badge: "Repos", titre: "Exempt le 21/11", detail: "Aucun score enregistré le 21/11" },
+        prochainMatch: { badge: "Extérieur", titre: "vs Basket Club Léguevinois", detail: "Samedi 28/11 à 20h00" },
+        horaires: [
+          { jour: "Mardi", heure: "19h00 – 21h00", lieu: "Salle principale (avec SG2 + U18 G1)" },
+          { jour: "Vendredi", heure: "20h30 – 22h00", lieu: "Salle principale" }
+        ]
+      },
+      "SG 2": {
+        pole: "seniors",
+        categorie: "Pôle Seniors",
+        photo: null,
+        notePhoto: "Photo d'équipe SG 2 à venir.",
+        dernierResultat: { statut: "none", badge: "Repos", titre: "Exempt le 21/11", detail: "Aucun score enregistré le 21/11" },
+        prochainMatch: { badge: "Domicile", titre: "vs Hornets Basket", detail: "Samedi 28/11 à 20h30" },
+        horaires: [
+          { jour: "Lundi", heure: "20h00 – 21h30", lieu: "Salle principale (avec U18 G1 + U18 G2)" },
+          { jour: "Mardi", heure: "19h00 – 21h00", lieu: "Salle principale (avec SG1 + U18 G1)" },
+          { jour: "Mercredi", heure: "19h30 – 21h00", lieu: "Salle principale" }
+        ]
+      },
+      "SF": {
+        pole: "seniors",
+        categorie: "Pôle Seniors",
+        photo: "images/sf.jpg",
+        dernierResultat: { statut: "none", badge: "Repos", titre: "Exempt le 21/11", detail: "Aucun score enregistré le 21/11" },
+        prochainMatch: { badge: "Domicile", titre: "vs J.A.B Basket (SF1)", detail: "Dimanche 29/11 à 15h30" },
+        horaires: [
+          { jour: "Lundi", heure: "19h00 – 20h30", lieu: "Collège ou Usine (avec U18 F)" },
+          { jour: "Jeudi", heure: "20h30 – 22h00", lieu: "Salle principale (SF1)" }
+        ]
+      }
+    };
+
+    const polesMap = {
+      "jeunes": ["U13 G", "U13 F", "U15 G1", "U15 G2", "U15 F", "U18 G1", "U18 G2", "U18 G3", "U18 F"],
+      "seniors": ["SG 1", "SG 2", "SF"],
+      "ecole": ["U7", "U9 F", "U9 G", "U11 F", "U11 G"]
+    };
+
+    // Bouton "Notre salle"
+    const btnSalle = document.getElementById('btn-salle');
+    const panelSalle = document.getElementById('panel-salle');
+    btnSalle.addEventListener('click', () => {
+      const isOpen = panelSalle.classList.toggle('open');
+      btnSalle.setAttribute('aria-expanded', isOpen);
+      btnSalle.textContent = isOpen ? 'Masquer la photo de notre salle' : 'Afficher la photo de notre salle';
+    });
+
+    function renderTeamCard(teamName) {
+      const container = document.getElementById('roster-display');
+      const team = donneesEquipes[teamName];
+      if (!team) return;
+
+      const mediaHtml = team.photo
+        ? `<img src="${team.photo}" alt="Équipe ${teamName}">`
+        : `<div class="roster-no-photo">${team.notePhoto || "Photo à venir."}</div>`;
+
+      let resBadgeClass = 'pill-none';
+      if (team.dernierResultat.statut === 'win') resBadgeClass = 'pill-win';
+      if (team.dernierResultat.statut === 'loss') resBadgeClass = 'pill-loss';
+
+      let trainingsHtml = '<div class="training-list">';
+      team.horaires.forEach(h => {
+        trainingsHtml += `
+          <div class="training-row">
+            <strong>${h.jour}</strong>
+            <span class="training-time">${h.heure}</span>
+            <span class="training-place">${h.lieu}</span>
+          </div>
+        `;
+      });
+      trainingsHtml += '</div>';
+
+      container.innerHTML = `
+        <div class="roster-card">
+          <div class="roster-media">
+            <span class="roster-badge-overlay">${team.categorie}</span>
+            ${mediaHtml}
+          </div>
+
+          <div class="roster-body">
+            <div>
+              <div class="roster-title-row">
+                <h3>${teamName}</h3>
+                <span class="roster-cat-tag">Saison 2026–2027</span>
+              </div>
+
+              <!-- DERNIER RESULTAT & PROCHAIN MATCH -->
+              <div class="matchday-grid" style="margin-top: 1.15rem;">
+                <div class="match-box">
+                  <div class="match-box-label">
+                    <span>Dernier résultat</span>
+                    <span class="pill-status ${resBadgeClass}">${team.dernierResultat.badge}</span>
+                  </div>
+                  <div class="match-main-info">${team.dernierResultat.titre}</div>
+                  <div class="match-sub-info">${team.dernierResultat.detail}</div>
+                </div>
+
+                <div class="match-box">
+                  <div class="match-box-label">
+                    <span>Prochain match</span>
+                    <span class="pill-status pill-next">${team.prochainMatch.badge}</span>
+                  </div>
+                  <div class="match-main-info">${team.prochainMatch.titre}</div>
+                  <div class="match-sub-info">${team.prochainMatch.detail}</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- HORAIRES ENTRAINEMENTS -->
+            <div class="training-block">
+              <h4>Créneaux d'entraînement</h4>
+              ${trainingsHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectPole(poleKey, defaultTeam) {
+      const pillsContainer = document.getElementById('team-pills');
+      const teams = polesMap[poleKey] || [];
+      const activeTeam = defaultTeam || teams[0];
+
+      pillsContainer.innerHTML = teams.map(t => `
+        <button class="team-pill ${t === activeTeam ? 'active' : ''}" data-team="${t}">${t}</button>
+      `).join('');
+
+      pillsContainer.querySelectorAll('.team-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          pillsContainer.querySelectorAll('.team-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderTeamCard(btn.dataset.team);
+        });
+      });
+
+      renderTeamCard(activeTeam);
+    }
+
+    document.querySelectorAll('#pole-selector .pole-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#pole-selector .pole-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectPole(btn.dataset.pole);
+      });
+    });
+
+
+    // Données du Trombinoscope (Le Coeur du Club - Saison 2026-2027)
+    const membresClub = [
+      { nom: "Philippe", role: "Co - Président", pole: "copresidents", poleLabel: "Co-Président", photo: "images/trombi-philippe.jpg" },
+      { nom: "Manon", role: "Co - Présidente", pole: "copresidents", poleLabel: "Co-Présidente", photo: "images/trombi-manon.jpg" },
+      { nom: "Yann", role: "Co - Président", pole: "copresidents", poleLabel: "Co-Président", photo: "images/trombi-yann.jpg" },
+      { nom: "Gérard", role: "Vice - Président", pole: "bureau", poleLabel: "Bureau", photo: "images/trombi-gerard.jpg" },
+      { nom: "Pierre", role: "Trésorier", pole: "bureau", poleLabel: "Bureau", photo: "images/trombi-pierre.jpg" },
+      { nom: "Christine", role: "Trésorière adjointe", pole: "bureau", poleLabel: "Bureau", photo: "images/trombi-christine.jpg" },
+      { nom: "Céline", role: "Secrétaire", pole: "bureau", poleLabel: "Bureau", photo: "images/trombi-celine.jpg" },
+      { nom: "Marine", role: "Secrétaire adjointe", pole: "bureau", poleLabel: "Bureau", photo: "images/trombi-marine.jpg" },
+      { nom: "Rémi", role: "Resp. technique", pole: "bureau", poleLabel: "Technique", photo: "images/trombi-remi-tech.jpg" },
+      { nom: "Clément", role: "Resp. tech. adjoint", pole: "bureau", poleLabel: "Technique", photo: "images/trombi-clement.jpg" },
+      { nom: "Delphine", role: "Dirigeante", pole: "dirigeants", poleLabel: "Dirigeante", photo: "images/trombi-delphine.jpg" },
+      { nom: "Anne-Marie", role: "Dirigeante", pole: "dirigeants", poleLabel: "Dirigeante", photo: "images/trombi-anne-marie.jpg" },
+      { nom: "Patricia", role: "Dirigeante", pole: "dirigeants", poleLabel: "Dirigeante", photo: "images/trombi-patricia.jpg" },
+      { nom: "Yannick", role: "Dirigeant", pole: "dirigeants", poleLabel: "Dirigeant", photo: "images/trombi-yannick.jpg" },
+      { nom: "Xavier", role: "Dirigeant", pole: "dirigeants", poleLabel: "Dirigeant", photo: "images/trombi-xavier.jpg" },
+      { nom: "Jérôme", role: "Dirigeant", pole: "dirigeants", poleLabel: "Dirigeant", photo: "images/trombi-jerome.jpg" },
+      { nom: "Fabrice", role: "Dirigeant", pole: "dirigeants", poleLabel: "Dirigeant", photo: "images/trombi-fabrice.jpg" },
+      { nom: "Véronique", role: "Dirigeante", pole: "dirigeants", poleLabel: "Dirigeante", photo: "images/trombi-veronique.jpg" },
+      { nom: "Sarah", role: "Dirigeante", pole: "dirigeants", poleLabel: "Dirigeante", photo: "images/trombi-sarah.jpg" },
+      { nom: "Charlie", role: "Dirigeant", pole: "dirigeants", poleLabel: "Dirigeant", photo: "images/trombi-charlie.jpg" },
+      { nom: "Mélanie", role: "Dirigeante", pole: "dirigeants", poleLabel: "Dirigeante", photo: "images/trombi-melanie.jpg" },
+      { nom: "Sylvie", role: "Dirigeante", pole: "dirigeants", poleLabel: "Dirigeante", photo: "images/trombi-sylvie.jpg" },
+      { nom: "Maurice", role: "Dirigeant", pole: "dirigeants", poleLabel: "Dirigeant", photo: "images/trombi-maurice.jpg" }
+    ];
+
+    function renderTrombi(filter = "all") {
+      const grid = document.getElementById("trombi-grid");
+      if (!grid) return;
+      const list = filter === "all" ? membresClub : membresClub.filter(m => m.pole === filter);
+      grid.innerHTML = list.map(m => `
+        <article class="trombi-card">
+          <div class="trombi-photo-wrap">
+            <span class="trombi-pole-chip">${m.poleLabel}</span>
+            <img src="${m.photo}" alt="${m.nom} — ${m.role}" loading="lazy">
+          </div>
+          <div class="trombi-info">
+            <div class="trombi-name">${m.nom}</div>
+            <div class="trombi-role">${m.role}</div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll("#trombi-filters .trombi-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#trombi-filters .trombi-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderTrombi(btn.dataset.filter);
+      });
+    });
+
+    renderTrombi("all");
+
+    // Initialisation par defaut : Pole Jeunes -> U13 G
+    selectPole('jeunes', 'U13 G');
+  </script>
+
+</body>
+</html>
