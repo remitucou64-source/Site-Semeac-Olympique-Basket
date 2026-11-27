@@ -887,6 +887,47 @@
       display: block;
     }
 
+    .results-archive-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .results-archive-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-dark-muted);
+      margin-right: 0.25rem;
+    }
+
+    .archive-pill {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      color: var(--text-dark);
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .archive-pill:hover {
+      border-color: #09090B;
+      background: var(--bg-offwhite);
+    }
+
+    .archive-pill.active {
+      background: #09090B;
+      color: #FFFFFF;
+      border-color: #09090B;
+    }
+
     /* PLANNING GENERAL 2026-2027 */
     .planning-frame {
       background: #FFFFFF;
@@ -1059,7 +1100,7 @@
           <p>Des premiers Dribbles aux plus beaux souvenirs.</p>
           <div class="hero-cta-row">
             <a href="#equipes" class="btn-pro primary">Explorer nos équipes</a>
-            <a href="#planning-weekend" class="btn-pro ghost">Matchs du week-end (28–29/11)</a>
+            <a href="#planning-weekend" class="btn-pro ghost">Matchs du week-end</a>
           </div>
         </div>
         <div class="hero-logo-wrap">
@@ -1067,39 +1108,39 @@
         </div>
       </section>
 
-      <!-- PLANNING DU WEEKEND (3 VISUELS EN PIECE JOINTE) -->
+      <!-- PLANNING DU WEEKEND -->
       <section class="band-dark" id="planning-weekend">
         <div class="band-container">
           <div class="section-head">
             <div>
-              <span class="section-kicker">Programme officiel • 28 & 29 Novembre</span>
+              <span class="section-kicker">Programme officiel • Week-end</span>
               <h2>Planning du weekend</h2>
             </div>
           </div>
 
-          <div class="we-grid">
+          <div class="we-grid" id="we-grid">
             <div class="poster-card">
               <div class="poster-header">
-                <span>Samedi 28/11 — Domicile</span>
-                <span class="poster-tag">7 Matchs</span>
+                <span>Samedi — Domicile</span>
+                <span class="poster-tag">Domicile</span>
               </div>
-              <img src="images/planning-we-3.jpg" alt="Planning du weekend 28/11 à domicile">
+              <img src="images/samedi-domicile.jpg" alt="Planning du weekend samedi à domicile">
             </div>
 
             <div class="poster-card">
               <div class="poster-header">
-                <span>Samedi 28/11 — Extérieur</span>
-                <span class="poster-tag">4 Matchs</span>
+                <span>Samedi — Extérieur</span>
+                <span class="poster-tag">Extérieur</span>
               </div>
-              <img src="images/planning-we-2.jpg" alt="Planning du weekend 28/11 à l'extérieur">
+              <img src="images/samedi-exterieur.jpg" alt="Planning du weekend samedi à l'extérieur">
             </div>
 
             <div class="poster-card">
               <div class="poster-header">
-                <span>Dimanche 29/11 — Domicile</span>
-                <span class="poster-tag">3 Matchs</span>
+                <span>Dimanche — Domicile</span>
+                <span class="poster-tag">Domicile</span>
               </div>
-              <img src="images/planning-we-1.jpg" alt="Planning du weekend 29/11 à domicile">
+              <img src="images/dimanche-domicile.jpg" alt="Planning du weekend dimanche à domicile">
             </div>
           </div>
         </div>
@@ -1138,26 +1179,28 @@
         <div class="band-container">
           <div class="section-head">
             <div>
-              <span class="section-kicker">Scores officiels • Week-end du 21/11</span>
+              <span class="section-kicker" id="results-kicker">Scores officiels • Week-end du 21/11/2026</span>
               <h2>Résultat du weekend</h2>
             </div>
           </div>
 
-          <div class="results-grid">
+          <div class="results-archive-bar" id="results-archive-bar" style="display:none;"></div>
+
+          <div class="results-grid" id="results-grid">
             <div class="result-card-light">
               <div class="rc-head">
                 <span>Matchs à domicile</span>
-                <span>21/11</span>
+                <span>21/11/2026</span>
               </div>
-              <img src="images/resultat-we-2.jpg" alt="Résultats du week-end à domicile - 21/11">
+              <img src="images/2026-11-21/domicile.jpg" alt="Résultats du week-end à domicile">
             </div>
 
             <div class="result-card-light">
               <div class="rc-head">
                 <span>Matchs à l'extérieur</span>
-                <span>21/11</span>
+                <span>21/11/2026</span>
               </div>
-              <img src="images/resultat-we-1.jpg" alt="Résultats du week-end à l'extérieur - 21/11">
+              <img src="images/2026-11-21/exterieur.jpg" alt="Résultats du week-end à l'extérieur">
             </div>
           </div>
         </div>
@@ -1639,6 +1682,194 @@
 
     // Initialisation par defaut : Pole Jeunes -> U13 G
     selectPole('jeunes', 'U13 G');
+
+    // Chargement dynamique Planning & Resultats depuis Supabase Storage
+    const SUPABASE_URL = 'https://eoiappvukpazvrdbgucr.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_10CxD1Th9r8PaO2OcnDgzw_fOM22T75';
+
+    const PLANNING_PRESETS = {
+      'samedi-domicile': { title: 'Samedi — Domicile', tag: 'Domicile', order: 1 },
+      'samedi-exterieur': { title: 'Samedi — Extérieur', tag: 'Extérieur', order: 2 },
+      'dimanche-domicile': { title: 'Dimanche — Domicile', tag: 'Domicile', order: 3 },
+      'dimanche-exterieur': { title: 'Dimanche — Extérieur', tag: 'Extérieur', order: 4 }
+    };
+
+    const RESULTAT_PRESETS = {
+      'domicile': { title: 'Matchs à domicile', order: 1 },
+      'exterieur': { title: "Matchs à l'extérieur", order: 2 }
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function isImageFile(item) {
+      return item && item.id !== null && /\.(jpg|jpeg|png|webp|gif)$/i.test(item.name || '');
+    }
+
+    function baseName(filename) {
+      return String(filename || '').replace(/\.[^.]+$/, '').toLowerCase();
+    }
+
+    function formatLabelFromFilename(filename) {
+      const clean = String(filename || '').replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim();
+      return clean ? clean.charAt(0).toUpperCase() + clean.slice(1) : 'Affiche';
+    }
+
+    function formatFolderDate(folderName) {
+      const m = String(folderName || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      return m ? `${m[3]}/${m[2]}/${m[1]}` : folderName;
+    }
+
+    function publicStorageUrl(bucket, path, version) {
+      const encodedPath = path.split('/').map(encodeURIComponent).join('/');
+      const v = version ? `?v=${encodeURIComponent(version)}` : '';
+      return `${SUPABASE_URL}/storage/v1/object/public/${bucket}/${encodedPath}${v}`;
+    }
+
+    async function listSupabaseBucket(bucket, prefix = '') {
+      const res = await fetch(`${SUPABASE_URL}/storage/v1/object/list/${bucket}`, {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': `Bearer ${SUPABASE_KEY}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          prefix,
+          limit: 100,
+          offset: 0,
+          sortBy: { column: 'name', order: 'asc' }
+        }),
+        cache: 'no-store'
+      });
+      if (!res.ok) throw new Error(`Supabase ${bucket} ${res.status}`);
+      return res.json();
+    }
+
+    async function loadPlanningFromSupabase() {
+      try {
+        const items = await listSupabaseBucket('planning', '');
+        const files = items.filter(isImageFile);
+        if (files.length === 0) return;
+
+        files.sort((a, b) => {
+          const pa = PLANNING_PRESETS[baseName(a.name)]?.order ?? 99;
+          const pb = PLANNING_PRESETS[baseName(b.name)]?.order ?? 99;
+          if (pa !== pb) return pa - pb;
+          return a.name.localeCompare(b.name);
+        });
+
+        const grid = document.getElementById('we-grid');
+        if (!grid) return;
+
+        grid.innerHTML = files.map(file => {
+          const key = baseName(file.name);
+          const preset = PLANNING_PRESETS[key];
+          const title = preset ? preset.title : formatLabelFromFilename(file.name);
+          const tag = preset ? preset.tag : 'Matchs';
+          const imgUrl = publicStorageUrl('planning', file.name, file.updated_at || file.created_at);
+          return `
+            <div class="poster-card">
+              <div class="poster-header">
+                <span>${escapeHtml(title)}</span>
+                <span class="poster-tag">${escapeHtml(tag)}</span>
+              </div>
+              <img src="${escapeHtml(imgUrl)}" alt="Planning du weekend — ${escapeHtml(title)}">
+            </div>
+          `;
+        }).join('');
+      } catch (_err) {
+        // Repli sur les affiches locales par defaut
+      }
+    }
+
+    const resultsCache = new Map();
+
+    async function renderResultsFolder(folderName) {
+      const grid = document.getElementById('results-grid');
+      const kicker = document.getElementById('results-kicker');
+      if (!grid) return;
+
+      const dateLabel = formatFolderDate(folderName);
+      if (kicker) {
+        kicker.textContent = `Scores officiels • Week-end du ${dateLabel}`;
+      }
+
+      try {
+        let files = resultsCache.get(folderName);
+        if (!files) {
+          const items = await listSupabaseBucket('resultats', folderName);
+          files = items.filter(isImageFile).sort((a, b) => {
+            const pa = RESULTAT_PRESETS[baseName(a.name)]?.order ?? 99;
+            const pb = RESULTAT_PRESETS[baseName(b.name)]?.order ?? 99;
+            if (pa !== pb) return pa - pb;
+            return a.name.localeCompare(b.name);
+          });
+          resultsCache.set(folderName, files);
+        }
+
+        if (files.length === 0) return;
+
+        grid.innerHTML = files.map(file => {
+          const preset = RESULTAT_PRESETS[baseName(file.name)];
+          const title = preset ? preset.title : formatLabelFromFilename(file.name);
+          const imgUrl = publicStorageUrl('resultats', `${folderName}/${file.name}`, file.updated_at || file.created_at);
+          return `
+            <div class="result-card-light">
+              <div class="rc-head">
+                <span>${escapeHtml(title)}</span>
+                <span>${escapeHtml(dateLabel)}</span>
+              </div>
+              <img src="${escapeHtml(imgUrl)}" alt="Résultats du week-end ${escapeHtml(dateLabel)} — ${escapeHtml(title)}">
+            </div>
+          `;
+        }).join('');
+      } catch (_err) {
+        // Repli silencieux
+      }
+    }
+
+    async function loadResultsFromSupabase() {
+      try {
+        const items = await listSupabaseBucket('resultats', '');
+        const folders = items
+          .filter(item => item && item.id === null && item.name && !item.name.startsWith('.'))
+          .sort((a, b) => b.name.localeCompare(a.name));
+
+        if (folders.length === 0) return;
+
+        const archiveBar = document.getElementById('results-archive-bar');
+        if (archiveBar && folders.length > 1) {
+          archiveBar.style.display = 'flex';
+          archiveBar.innerHTML = `
+            <span class="results-archive-label">Archives :</span>
+            ${folders.map((f, idx) => `
+              <button type="button" class="archive-pill ${idx === 0 ? 'active' : ''}" data-folder="${escapeHtml(f.name)}">
+                ${escapeHtml(formatFolderDate(f.name))}${idx === 0 ? ' (Dernier)' : ''}
+              </button>
+            `).join('')}
+          `;
+
+          archiveBar.querySelectorAll('.archive-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+              archiveBar.querySelectorAll('.archive-pill').forEach(b => b.classList.remove('active'));
+              btn.classList.add('active');
+              renderResultsFolder(btn.dataset.folder);
+            });
+          });
+        }
+
+        await renderResultsFolder(folders[0].name);
+      } catch (_err) {
+        // Repli sur les resultats locaux par defaut
+      }
+    }
+
+    loadPlanningFromSupabase();
+    loadResultsFromSupabase();
   </script>
 
 </body>
