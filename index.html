@@ -3,7 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Séméac Olympique Basket — Site Officiel</title>
+  <title>Séméac Olympique Basket — Site Officiel (65600)</title>
+  <!-- Balise Google Search Console : remplacez VOTRE_CODE_GOOGLE_ICI par le code fourni par Google -->
+  <meta name="google-site-verification" content="VOTRE_CODE_GOOGLE_ICI">
+  <meta name="description" content="Site officiel du Séméac Olympique Basket (65600 Séméac, Hautes-Pyrénées). Équipes de l'école de basket (U7 à U11) aux seniors, horaires d'entraînement, résultats du week-end et boutique officielle.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Séméac Olympique Basket">
+  <meta property="og:title" content="Séméac Olympique Basket — Site Officiel">
+  <meta property="og:description" content="Des premiers dribbles aux plus beaux souvenirs. Équipes, résultats, entraînements et boutique du Séméac Olympique Basket (65600 Séméac).">
+  <meta property="og:image" content="images/logo-hero.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SportsClub",
+    "name": "Séméac Olympique Basket",
+    "sport": "Basketball",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "2 rue Théophile Gauthier",
+      "addressLocality": "Séméac",
+      "postalCode": "65600",
+      "addressCountry": "FR"
+    },
+    "email": "sobasketcorrespondant@gmail.com",
+    "sameAs": [
+      "https://www.instagram.com/semeacolympiquebasket/"
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
@@ -176,10 +206,11 @@
       position: sticky;
       top: 0;
       z-index: 110;
-      background: rgba(9, 9, 11, 0.95);
-      backdrop-filter: blur(10px);
+      background: rgba(9, 9, 11, 0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-dark);
-      padding: 0.75rem 1.25rem;
+      padding: 0.75rem 1.1rem;
       align-items: center;
       justify-content: space-between;
     }
@@ -187,40 +218,154 @@
     .mobile-header .m-brand {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.6rem;
       color: #fff;
       text-decoration: none;
       font-family: 'Oswald', sans-serif;
       font-weight: 700;
       text-transform: uppercase;
-      font-size: 1.05rem;
+      font-size: 1rem;
     }
 
     .mobile-header img {
-      height: 36px;
+      height: 34px;
       background: #fff;
       border-radius: 6px;
       padding: 2px;
+      flex-shrink: 0;
+    }
+
+    /* BURGER BUTTON */
+    .burger-btn {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 8px;
+      cursor: pointer;
+      gap: 5px;
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+
+    .burger-btn:hover {
+      background: rgba(255,255,255,0.14);
+    }
+
+    .burger-btn span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+      transform-origin: center;
+    }
+
+    .burger-btn.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .burger-btn.open span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .burger-btn.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* MOBILE DRAWER NAV */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 109;
+      background: rgba(9,9,11,0.98);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      flex-direction: column;
+      padding: 5.5rem 1.5rem 2rem;
+      overflow-y: auto;
+      animation: drawerIn 0.3s ease;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    @keyframes drawerIn {
+      from { opacity: 0; transform: translateX(-18px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    .drawer-label {
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      color: #52525B;
+      margin: 1.25rem 0 0.5rem 0.5rem;
+    }
+
+    .drawer-label:first-child {
+      margin-top: 0;
+    }
+
+    .mobile-drawer a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: #D4D4D8;
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 0.85rem 0.75rem;
+      border-radius: 10px;
+      transition: background 0.18s ease, color 0.18s ease;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .mobile-drawer a:last-of-type {
+      border-bottom: none;
+    }
+
+    .mobile-drawer a:hover,
+    .mobile-drawer a:active {
+      background: rgba(255,255,255,0.07);
+      color: #fff;
+    }
+
+    .drawer-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #3F3F46;
+      flex-shrink: 0;
+    }
+
+    .drawer-insta {
+      display: flex !important;
+      align-items: center;
+      gap: 0.75rem;
+      background: #18181D !important;
+      border: 1px solid var(--border-dark) !important;
+      color: #fff !important;
+      border-radius: 10px !important;
+      padding: 0.85rem 1rem !important;
+      margin-top: 1.5rem;
+      font-weight: 700 !important;
     }
 
     .mobile-links {
-      display: none;
-      gap: 0.5rem;
-      overflow-x: auto;
-      padding: 0.5rem 1.25rem;
-      background: #121216;
-      border-bottom: 1px solid var(--border-dark);
-    }
-
-    .mobile-links a {
-      white-space: nowrap;
-      text-decoration: none;
-      color: var(--text-light-muted);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.35rem 0.7rem;
-      border-radius: 6px;
-      background: #1C1C22;
+      display: none; /* Remplacé par le drawer */
     }
 
     /* ZONE PRINCIPALE */
@@ -526,6 +671,168 @@
       margin-top: 0.25rem;
     }
 
+        /* NOTRE BOUTIQUE OFFICIELLE */
+    .boutique-intro {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: #141418;
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .boutique-intro p {
+      font-size: 0.92rem;
+      color: var(--text-light-muted);
+      max-width: 680px;
+      margin: 0;
+    }
+
+    .boutique-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .shop-card {
+      position: relative;
+      z-index: 1;
+      background: var(--bg-dark-card);
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      will-change: transform;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .shop-card:hover,
+    .shop-card:focus-visible {
+      z-index: 5;
+      transform: translateY(-10px) scale(1.025);
+      border-color: rgba(255, 255, 255, 0.55);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.35);
+    }
+
+    .shop-img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 0.75rem;
+    }
+
+    .shop-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .shop-flocage-visual {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #09090B 0%, #1F1F26 100%);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      color: #FFFFFF;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .shop-flocage-visual span.flocage-tag {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border: 2px dashed rgba(255, 255, 255, 0.45);
+      padding: 0.35rem 0.9rem;
+      border-radius: 8px;
+    }
+
+    .shop-flocage-visual small {
+      font-size: 0.74rem;
+      color: #A1A1AA;
+      font-weight: 600;
+    }
+
+    .shop-price-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #09090B;
+      color: #FFFFFF;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      padding: 0.25rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .shop-body {
+      padding: 1.1rem 1.2rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 0.85rem;
+      border-top: 1px solid var(--border-dark);
+      background: linear-gradient(180deg, #18181D 0%, #101014 100%);
+    }
+
+    .shop-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+
+    .shop-desc {
+      font-size: 0.82rem;
+      color: var(--text-light-muted);
+      margin-top: 0.3rem;
+    }
+
+    .shop-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 0.55rem 0.85rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .shop-card:hover .shop-cta {
+      background: #FFFFFF;
+      color: #09090B;
+    }
+
     /* NOTRE SALLE */
     .salle-drawer {
       display: none;
@@ -809,7 +1116,16 @@
       color: var(--text-dark-muted);
     }
 
-    /* PLANNING DU WEEKEND (3 AFFICHES) */
+    #planning-weekend[hidden],
+    #planning[hidden],
+    #resultats[hidden],
+    a[href="#planning-weekend"][hidden],
+    a[href="#planning"][hidden],
+    a[href="#resultats"][hidden] {
+      display: none;
+    }
+
+    /* PLANNING DU WEEKEND */
     .we-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -827,25 +1143,6 @@
     .poster-card:hover {
       transform: translateY(-4px);
       border-color: rgba(255, 255, 255, 0.32);
-    }
-
-    .poster-header {
-      padding: 0.8rem 1.1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border-dark);
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-    }
-
-    .poster-tag {
-      background: rgba(255, 255, 255, 0.1);
-      padding: 0.2rem 0.55rem;
-      border-radius: 5px;
-      font-size: 0.7rem;
     }
 
     .poster-card img {
@@ -867,18 +1164,6 @@
       border-radius: 14px;
       overflow: hidden;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
-    }
-
-    .result-card-light .rc-head {
-      padding: 0.85rem 1.15rem;
-      background: #09090B;
-      color: #FFFFFF;
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      display: flex;
-      justify-content: space-between;
     }
 
     .result-card-light img {
@@ -1014,18 +1299,116 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* BACK TO TOP BUTTON */
+    #back-to-top {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 200;
+      width: 44px;
+      height: 44px;
+      background: #FFFFFF;
+      color: #09090B;
+      border: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.28s ease, transform 0.28s ease, background 0.2s ease;
+      pointer-events: none;
+    }
+
+    #back-to-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    #back-to-top:hover {
+      background: #E4E4E7;
+    }
+
     @media (max-width: 980px) {
       aside.pro-sidebar { display: none; }
       .mobile-header { display: flex; }
-      .mobile-links { display: flex; }
+      .mobile-links { display: none; }
       .pro-main { margin-left: 0; width: 100%; }
-      .hero-pro, .band-light, .band-dark { padding: 2.75rem 1.35rem; }
-      .hero-pro { flex-direction: column-reverse; align-items: flex-start; gap: 1.5rem; }
-      .hero-logo-wrap { align-self: flex-end; }
-      .hero-logo-wrap img { width: 135px; }
+
+      /* Hero mobile */
+      .hero-pro {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.25rem;
+        padding: 2rem 1.1rem;
+        min-height: unset;
+      }
+      .hero-logo-wrap {
+        align-self: center;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+      }
+      .hero-logo-wrap img { width: 110px; }
+      .hero-pro h1 { font-size: clamp(2rem, 7vw, 2.8rem); }
+      .hero-pro p { font-size: 0.95rem; }
+      .hero-cta-row { flex-direction: column; gap: 0.65rem; }
+      .btn-pro { width: 100%; justify-content: center; }
+
+      /* Sections */
+      .band-light, .band-dark { padding: 2.25rem 1.1rem; }
+
+      /* Roster */
       .roster-card { grid-template-columns: 1fr; }
-      .matchday-grid { grid-template-columns: 1fr; }
+      .roster-media { min-height: 240px; }
+      .roster-body { padding: 1.25rem; gap: 1rem; }
+      .roster-title-row h3 { font-size: 1.7rem; }
+
+      /* Matchday */
+      .matchday-grid { grid-template-columns: 1fr; gap: 0.65rem; }
+
+      /* Contact */
       .contact-grid { grid-template-columns: 1fr; }
+
+      /* Trombinoscope */
+      .trombi-grid { grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
+      .trombi-tabs { width: 100%; }
+      .trombi-tab { font-size: 0.78rem; padding: 0.45rem 0.75rem; }
+
+      /* Planning weekend */
+      .we-grid { grid-template-columns: 1fr; gap: 1rem; }
+
+      /* Résultats */
+      .results-grid { grid-template-columns: 1fr; gap: 1.1rem; }
+
+      /* Section headers */
+      .section-head { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+      .section-head h2 { font-size: clamp(1.5rem, 5vw, 2rem); }
+
+      /* Pole selector */
+      .pole-bar { width: 100%; justify-content: flex-start; }
+      .team-pills { gap: 0.4rem; }
+      .team-pill { font-size: 0.8rem; padding: 0.4rem 0.75rem; }
+
+      /* Back to top mobile */
+      #back-to-top {
+        bottom: 1rem;
+        right: 1rem;
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .trombi-grid { grid-template-columns: repeat(2, 1fr); gap: 0.65rem; }
+      .trombi-name { font-size: 1rem; }
+      .trombi-role { font-size: 0.72rem; }
+      .training-row { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+      .hero-pro { padding: 1.75rem 1rem; }
+      .band-light, .band-dark { padding: 1.75rem 1rem; }
     }
   </style>
 </head>
@@ -1037,18 +1420,42 @@
       <img src="images/logo.png" alt="Logo Séméac Olympique">
       <span>Séméac Olympique</span>
     </a>
-    <a href="https://www.instagram.com/semeacolympiquebasket/?hl=fr" target="_blank" rel="noopener noreferrer" style="color:#fff; font-size:0.8rem; font-weight:700; text-decoration:none;">@semeacolympiquebasket</a>
+    <button class="burger-btn" id="burger-btn" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
   </div>
-  <div class="mobile-links">
-    <a href="#accueil">Accueil</a>
-    <a href="#planning-weekend">Planning WE</a>
-    <a href="#equipes">Nos équipes</a>
-    <a href="#resultats">Résultats</a>
-    <a href="#salle">Notre salle</a>
-    <a href="#planning">Planning 26-27</a>
-    <a href="#trombinoscope">Le <span style="color:#000000; font-family:'Segoe UI Symbol','Apple Symbols','Noto Sans Symbols',sans-serif;">&#9829;&#xFE0E;</span> du club</a>
-    <a href="#contact">Réseaux &amp; Contact</a>
-  </div>
+
+  <!-- DRAWER NAVIGATION MOBILE -->
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Navigation mobile">
+    <div class="drawer-label">Club &amp; Matchday</div>
+    <a href="#accueil"><span class="drawer-dot"></span>Accueil</a>
+    <a href="#planning-weekend"><span class="drawer-dot"></span>Planning du week-end</a>
+    <a href="#equipes"><span class="drawer-dot"></span>Nos équipes (17)</a>
+    <a href="#resultats"><span class="drawer-dot"></span>Résultat du week-end</a>
+    <a href="#boutique"><span class="drawer-dot"></span>Notre Boutique</a>
+    <div class="drawer-label">Infrastructures &amp; Infos</div>
+    <a href="#salle"><span class="drawer-dot"></span>Notre salle</a>
+    <a href="#planning"><span class="drawer-dot"></span>Planning 2026-2027</a>
+    <a href="#trombinoscope"><span class="drawer-dot"></span>Le &#9829;&#xFE0E; du club (23)</a>
+    <a href="#contact"><span class="drawer-dot"></span>Réseaux &amp; Contact</a>
+    <a href="https://www.instagram.com/semeacolympiquebasket/?hl=fr" target="_blank" rel="noopener noreferrer" class="drawer-insta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+      </svg>
+      @semeacolympiquebasket
+    </a>
+  </nav>
+
+  <!-- BOUTON BACK TO TOP -->
+  <button id="back-to-top" aria-label="Retour en haut de page" title="Retour en haut">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
 
   <div class="pro-shell">
     <!-- SIDEBAR FIXE CLUB PRO -->
@@ -1065,13 +1472,14 @@
         <nav class="sidebar-nav">
           <div class="sidebar-label">Club &amp; Matchday</div>
           <a href="#accueil"><span class="dot"></span>Accueil</a>
-          <a href="#planning-weekend"><span class="dot"></span>Planning du weekend</a>
+          <a href="#planning-weekend" hidden><span class="dot"></span>Planning du weekend</a>
           <a href="#equipes"><span class="dot"></span>Nos équipes (17)</a>
-          <a href="#resultats"><span class="dot"></span>Résultat du weekend</a>
+          <a href="#resultats" hidden><span class="dot"></span>Résultat du weekend</a>
+          <a href="#boutique"><span class="dot"></span>Notre Boutique (8)</a>
 
           <div class="sidebar-label">Infrastructures &amp; Infos</div>
           <a href="#salle"><span class="dot"></span>Notre salle</a>
-          <a href="#planning"><span class="dot"></span>Planning 2026-2027</a>
+          <a href="#planning" hidden><span class="dot"></span>Planning 2026-2027</a>
           <a href="#trombinoscope"><span class="dot"></span>Le <span style="display:inline-flex;align-items:center;justify-content:center;background:#FFFFFF;color:#000000;border-radius:4px;padding:0 4px;margin:0 3px;line-height:1.1;font-family:'Segoe UI Symbol','Apple Symbols','Noto Sans Symbols',sans-serif;">&#9829;&#xFE0E;</span> du club (23)</a>
           <a href="#contact"><span class="dot"></span>Réseaux &amp; Contact</a>
         </nav>
@@ -1100,7 +1508,7 @@
           <p>Des premiers Dribbles aux plus beaux souvenirs.</p>
           <div class="hero-cta-row">
             <a href="#equipes" class="btn-pro primary">Explorer nos équipes</a>
-            <a href="#planning-weekend" class="btn-pro ghost">Matchs du week-end</a>
+            <a href="#planning-weekend" class="btn-pro ghost" hidden>Matchs du week-end</a>
           </div>
         </div>
         <div class="hero-logo-wrap">
@@ -1109,40 +1517,15 @@
       </section>
 
       <!-- PLANNING DU WEEKEND -->
-      <section class="band-dark" id="planning-weekend">
+      <section class="band-dark" id="planning-weekend" hidden>
         <div class="band-container">
           <div class="section-head">
             <div>
-              <span class="section-kicker">Programme officiel • Week-end</span>
               <h2>Planning du weekend</h2>
             </div>
           </div>
 
-          <div class="we-grid" id="we-grid">
-            <div class="poster-card">
-              <div class="poster-header">
-                <span>Samedi — Domicile</span>
-                <span class="poster-tag">Domicile</span>
-              </div>
-              <img src="images/samedi-domicile.jpg" alt="Planning du weekend samedi à domicile">
-            </div>
-
-            <div class="poster-card">
-              <div class="poster-header">
-                <span>Samedi — Extérieur</span>
-                <span class="poster-tag">Extérieur</span>
-              </div>
-              <img src="images/samedi-exterieur.jpg" alt="Planning du weekend samedi à l'extérieur">
-            </div>
-
-            <div class="poster-card">
-              <div class="poster-header">
-                <span>Dimanche — Domicile</span>
-                <span class="poster-tag">Domicile</span>
-              </div>
-              <img src="images/dimanche-domicile.jpg" alt="Planning du weekend dimanche à domicile">
-            </div>
-          </div>
+          <div class="we-grid" id="we-grid"></div>
         </div>
       </section>
 
@@ -1175,33 +1558,153 @@
 
 
       <!-- RESULTAT DU WEEK-END -->
-      <section class="band-light" id="resultats">
+      <section class="band-light" id="resultats" hidden>
         <div class="band-container">
           <div class="section-head">
             <div>
-              <span class="section-kicker" id="results-kicker">Scores officiels • Week-end du 21/11/2026</span>
+              <span class="section-kicker" id="results-kicker"></span>
               <h2>Résultat du weekend</h2>
             </div>
           </div>
 
           <div class="results-archive-bar" id="results-archive-bar" style="display:none;"></div>
 
-          <div class="results-grid" id="results-grid">
-            <div class="result-card-light">
-              <div class="rc-head">
-                <span>Matchs à domicile</span>
-                <span>21/11/2026</span>
-              </div>
-              <img src="images/2026-11-21/domicile.jpg" alt="Résultats du week-end à domicile">
-            </div>
+          <div class="results-grid" id="results-grid"></div>
+        </div>
+      </section>
 
-            <div class="result-card-light">
-              <div class="rc-head">
-                <span>Matchs à l'extérieur</span>
-                <span>21/11/2026</span>
-              </div>
-              <img src="images/2026-11-21/exterieur.jpg" alt="Résultats du week-end à l'extérieur">
+
+
+      <!-- NOTRE BOUTIQUE OFFICIELLE (HELLOASSO) -->
+      <section class="band-dark" id="boutique">
+        <div class="band-container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">Collection Officielle 2026–2027 • HelloAsso</span>
+              <h2>Notre Boutique</h2>
             </div>
+            <a href="https://www.helloasso.com/associations/semeac-olympique-basket/boutiques/boutique-so-basket-2026-2027" target="_blank" rel="noopener noreferrer" class="btn-pro primary">Commander sur HelloAsso &rarr;</a>
+          </div>
+
+          <div class="boutique-intro">
+            <p>Retrouvez toute la collection officielle du Séméac Olympique Basket (du 4 ans au 4XL) avec option de flocage prénom. Cliquez sur un article pour accéder directement à la boutique en ligne HelloAsso.</p>
+          </div>
+
+          <div class="boutique-grid">
+            <a href="https://www.helloasso.com/associations/semeac-olympique-basket/boutiques/boutique-so-basket-2026-2027" target="_blank" rel="noopener noreferrer" class="shop-card">
+              <div class="shop-img-wrap">
+                <span class="shop-price-badge">36 €</span>
+                <img src="https://cdn.helloasso.com/img/photos/items/shops/cropped-image-558e07e32eb0409092d43466e0f6e9dc.jpeg" alt="Sweat à capuche gris floqué" loading="lazy">
+              </div>
+              <div class="shop-body">
+                <div>
+                  <div class="shop-title">Sweat à capuche gris floqué</div>
+                  <div class="shop-desc">Coton • Du 4 ans au 4XL</div>
+                </div>
+                <span class="shop-cta"><span>Voir sur HelloAsso</span><span>&rarr;</span></span>
+              </div>
+            </a>
+
+            <a href="https://www.helloasso.com/associations/semeac-olympique-basket/boutiques/boutique-so-basket-2026-2027" target="_blank" rel="noopener noreferrer" class="shop-card">
+              <div class="shop-img-wrap">
+                <span class="shop-price-badge">29 €</span>
+                <img src="https://cdn.helloasso.com/img/photos/items/shops/cropped-image-88a73dbeb77f47ba9a95408feb627339.jpeg" alt="Sweat col zippé gris floqué" loading="lazy">
+              </div>
+              <div class="shop-body">
+                <div>
+                  <div class="shop-title">Sweat col zippé gris floqué</div>
+                  <div class="shop-desc">Synthétique • Du 4 ans au 4XL</div>
+                </div>
+                <span class="shop-cta"><span>Voir sur HelloAsso</span><span>&rarr;</span></span>
+              </div>
+            </a>
+
+            <a href="https://www.helloasso.com/associations/semeac-olympique-basket/boutiques/boutique-so-basket-2026-2027" target="_blank" rel="noopener noreferrer" class="shop-card">
+              <div class="shop-img-wrap">
+                <span class="shop-price-badge">31 €</span>
+                <img src="https://cdn.helloasso.com/img/photos/items/shops/cropped-image-6ddcd4ffe9be4b50a0f7030b20818816.jpeg" alt="Veste à capuche noire floqué" loading="lazy">
+              </div>
+              <div class="shop-body">
+                <div>
+                  <div class="shop-title">Veste à capuche noire floqué</div>
+                  <div class="shop-desc">Synthétique • Du 4 ans au 4XL</div>
+                </div>
+                <span class="shop-cta"><span>Voir sur HelloAsso</span><span>&rarr;</span></span>
+              </div>
+            </a>
+
+            <a href="https://www.helloasso.com/associations/semeac-olympique-basket/boutiques/boutique-so-basket-2026-2027" target="_blank" rel="noopener noreferrer" class="shop-card">
+              <div class="shop-img-wrap">
+                <span class="shop-price-badge">15 €</span>
+                <img src="https://cdn.helloasso.com/img/photos/items/shops/cropped-image-d76f5140475e446893833610eb75f889.jpeg" alt="Tee-shirt gris floqué" loading="lazy">
+              </div>
+              <div class="shop-body">
+                <div>
+                  <div class="shop-title">Tee-shirt gris floqué</div>
+                  <div class="shop-desc">Synthétique • Du 4 ans au 4XL</div>
+                </div>
+                <span class="shop-cta"><span>Voir sur HelloAsso</span><span>&rarr;</span></span>
+              </div>
+            </a>
+
+            <a href="https://www.helloasso.com/associations/semeac-olympique-basket/boutiques/boutique-so-basket-2026-2027" target="_blank" rel="noopener noreferrer" class="shop-card">
+              <div class="shop-img-wrap">
+                <span class="shop-price-badge">15 €</span>
+                <img src="https://cdn.helloasso.com/img/photos/items/shops/cropped-image-1d8ddacca081439a9825787081ef5030.jpeg" alt="Tee-shirt noir floqué" loading="lazy">
+              </div>
+              <div class="shop-body">
+                <div>
+                  <div class="shop-title">Tee-shirt noir floqué</div>
+                  <div class="shop-desc">Coton • Du 4 ans au 4XL</div>
+                </div>
+                <span class="shop-cta"><span>Voir sur HelloAsso</span><span>&rarr;</span></span>
+              </div>
+            </a>
+
+            <a href="https://www.helloasso.com/associations/semeac-olympique-basket/boutiques/boutique-so-basket-2026-2027" target="_blank" rel="noopener noreferrer" class="shop-card">
+              <div class="shop-img-wrap">
+                <span class="shop-price-badge">6 €</span>
+                <img src="https://cdn.helloasso.com/img/photos/items/shops/croppedimage-64cdf2fe0baa4a8cadd02a07f0eaceb2.png" alt="Gourde Séméac Olympique Basket" loading="lazy">
+              </div>
+              <div class="shop-body">
+                <div>
+                  <div class="shop-title">Gourde</div>
+                  <div class="shop-desc">Accessoire officiel du club</div>
+                </div>
+                <span class="shop-cta"><span>Voir sur HelloAsso</span><span>&rarr;</span></span>
+              </div>
+            </a>
+
+            <a href="https://www.helloasso.com/associations/semeac-olympique-basket/boutiques/boutique-so-basket-2026-2027" target="_blank" rel="noopener noreferrer" class="shop-card">
+              <div class="shop-img-wrap">
+                <span class="shop-price-badge">2 €</span>
+                <img src="https://cdn.helloasso.com/img/photos/items/shops/cropped-image-64e0ea625623416781e4efcc5b04b8b5.png" alt="Tour de cou noir" loading="lazy">
+              </div>
+              <div class="shop-body">
+                <div>
+                  <div class="shop-title">Tour de cou</div>
+                  <div class="shop-desc">Noir • Accessoire officiel</div>
+                </div>
+                <span class="shop-cta"><span>Voir sur HelloAsso</span><span>&rarr;</span></span>
+              </div>
+            </a>
+
+            <a href="https://www.helloasso.com/associations/semeac-olympique-basket/boutiques/boutique-so-basket-2026-2027" target="_blank" rel="noopener noreferrer" class="shop-card">
+              <div class="shop-img-wrap" style="background: #09090B;">
+                <span class="shop-price-badge">4 €</span>
+                <div class="shop-flocage-visual">
+                  <span class="flocage-tag">VOTRE PRÉNOM</span>
+                  <small>Option personnalisation textile</small>
+                </div>
+              </div>
+              <div class="shop-body">
+                <div>
+                  <div class="shop-title">Flocage prénom</div>
+                  <div class="shop-desc">Personnalisation au prénom de votre choix</div>
+                </div>
+                <span class="shop-cta"><span>Voir sur HelloAsso</span><span>&rarr;</span></span>
+              </div>
+            </a>
           </div>
         </div>
       </section>
@@ -1230,7 +1733,7 @@
 
 
       <!-- PLANNING ENTRAINEMENTS 2026-2027 -->
-      <section class="band-dark" id="planning">
+      <section class="band-dark" id="planning" hidden>
         <div class="band-container">
           <div class="section-head">
             <div>
@@ -1239,9 +1742,7 @@
             </div>
           </div>
 
-          <div class="planning-frame">
-            <img src="images/planning.png" alt="Planning des entraînements 2026-2027">
-          </div>
+          <div class="planning-frame" id="training-planning-frame"></div>
           <p class="planning-note">* Planning indicatif 2026-2027, sous réserve de modifications par le club.</p>
         </div>
       </section>
@@ -1687,17 +2188,11 @@
     const SUPABASE_URL = 'https://eoiappvukpazvrdbgucr.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_10CxD1Th9r8PaO2OcnDgzw_fOM22T75';
 
-    const PLANNING_PRESETS = {
-      'samedi-domicile': { title: 'Samedi — Domicile', tag: 'Domicile', order: 1 },
-      'samedi-exterieur': { title: 'Samedi — Extérieur', tag: 'Extérieur', order: 2 },
-      'dimanche-domicile': { title: 'Dimanche — Domicile', tag: 'Domicile', order: 3 },
-      'dimanche-exterieur': { title: 'Dimanche — Extérieur', tag: 'Extérieur', order: 4 }
-    };
-
-    const RESULTAT_PRESETS = {
-      'domicile': { title: 'Matchs à domicile', order: 1 },
-      'exterieur': { title: "Matchs à l'extérieur", order: 2 }
-    };
+    const WEEKEND_POSTERS = [
+      'planning-weekend-1.jpeg',
+      'planning-weekend-2.jpeg',
+      'planning-weekend-3.jpeg'
+    ];
 
     function escapeHtml(str) {
       return String(str ?? '').replace(/[&<>"']/g, ch => ({
@@ -1709,18 +2204,13 @@
       return item && item.id !== null && /\.(jpg|jpeg|png|webp|gif)$/i.test(item.name || '');
     }
 
-    function baseName(filename) {
-      return String(filename || '').replace(/\.[^.]+$/, '').toLowerCase();
-    }
+    function parseResultsFolder(name) {
+      const frenchDate = name.match(/^(\d{2})-(\d{2})-(\d{4})$/);
+      const isoDate = name.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!frenchDate && !isoDate) return null;
 
-    function formatLabelFromFilename(filename) {
-      const clean = String(filename || '').replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim();
-      return clean ? clean.charAt(0).toUpperCase() + clean.slice(1) : 'Affiche';
-    }
-
-    function formatFolderDate(folderName) {
-      const m = String(folderName || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
-      return m ? `${m[3]}/${m[2]}/${m[1]}` : folderName;
+      const [day, month, year] = frenchDate ? frenchDate.slice(1) : isoDate.slice(1).reverse();
+      return { name, dateLabel: `${day}-${month}-${year}`, sortKey: `${year}-${month}-${day}` };
     }
 
     function publicStorageUrl(bucket, path, version) {
@@ -1749,127 +2239,212 @@
       return res.json();
     }
 
+    function loadStorageImage(bucket, path, version, alt) {
+      return new Promise(resolve => {
+        const image = new Image();
+        image.alt = alt;
+        image.onload = () => resolve(image);
+        image.onerror = () => resolve(null);
+        image.src = publicStorageUrl(bucket, path, version);
+      });
+    }
+
+    function showSection(id) {
+      document.getElementById(id).hidden = false;
+      document.querySelectorAll(`a[href="#${id}"]`).forEach(link => {
+        link.hidden = false;
+      });
+    }
+
+    async function renderTrainingPlanning(file) {
+      const image = await loadStorageImage('planning', file.name, file.updated_at || file.created_at, 'Planning des entraînements 2026-2027');
+      if (!image) return;
+
+      document.getElementById('training-planning-frame').append(image);
+      showSection('planning');
+    }
+
+    async function renderWeekendPlanning(files) {
+      const cards = await Promise.all(WEEKEND_POSTERS.map(async name => {
+        const file = files.find(item => item.name === name) ?? { name };
+        const image = await loadStorageImage('planning', file.name, file.updated_at || file.created_at, 'Planning du weekend');
+        if (!image) return null;
+
+        const card = document.createElement('div');
+        card.className = 'poster-card';
+        card.append(image);
+        return card;
+      }));
+
+      const visibleCards = cards.filter(Boolean);
+      if (visibleCards.length === 0) return;
+
+      document.getElementById('we-grid').append(...visibleCards);
+      showSection('planning-weekend');
+    }
+
     async function loadPlanningFromSupabase() {
-      try {
-        const items = await listSupabaseBucket('planning', '');
-        const files = items.filter(isImageFile);
-        if (files.length === 0) return;
-
-        files.sort((a, b) => {
-          const pa = PLANNING_PRESETS[baseName(a.name)]?.order ?? 99;
-          const pb = PLANNING_PRESETS[baseName(b.name)]?.order ?? 99;
-          if (pa !== pb) return pa - pb;
-          return a.name.localeCompare(b.name);
-        });
-
-        const grid = document.getElementById('we-grid');
-        if (!grid) return;
-
-        grid.innerHTML = files.map(file => {
-          const key = baseName(file.name);
-          const preset = PLANNING_PRESETS[key];
-          const title = preset ? preset.title : formatLabelFromFilename(file.name);
-          const tag = preset ? preset.tag : 'Matchs';
-          const imgUrl = publicStorageUrl('planning', file.name, file.updated_at || file.created_at);
-          return `
-            <div class="poster-card">
-              <div class="poster-header">
-                <span>${escapeHtml(title)}</span>
-                <span class="poster-tag">${escapeHtml(tag)}</span>
-              </div>
-              <img src="${escapeHtml(imgUrl)}" alt="Planning du weekend — ${escapeHtml(title)}">
-            </div>
-          `;
-        }).join('');
-      } catch (_err) {
-        // Repli sur les affiches locales par defaut
-      }
+      const images = await listSupabaseBucket('planning')
+        .then(items => items.filter(isImageFile))
+        .catch(() => []);
+      const trainingFilename = 'planning.png';
+      const trainingFile = images.find(file => file.name === trainingFilename) ?? { name: trainingFilename };
+      // Les URL publiques restent accessibles même si le bucket ne permet pas le listage.
+      await Promise.all([renderTrainingPlanning(trainingFile), renderWeekendPlanning(images)]);
     }
 
     const resultsCache = new Map();
 
-    async function renderResultsFolder(folderName) {
-      const grid = document.getElementById('results-grid');
-      const kicker = document.getElementById('results-kicker');
-      if (!grid) return;
+    async function loadResultsImages({ name, dateLabel }) {
+      if (resultsCache.has(name)) return resultsCache.get(name);
 
-      const dateLabel = formatFolderDate(folderName);
-      if (kicker) {
-        kicker.textContent = `Scores officiels • Week-end du ${dateLabel}`;
-      }
+      const items = await listSupabaseBucket('resultats', name);
+      const files = items.filter(item => {
+        if (!item?.id || !item.name) return false;
+        const type = item.metadata?.mimetype?.toLowerCase();
+        return !type || type === 'application/octet-stream' || type.startsWith('image/');
+      }).sort((a, b) => (a.created_at || '').localeCompare(b.created_at || ''));
 
-      try {
-        let files = resultsCache.get(folderName);
-        if (!files) {
-          const items = await listSupabaseBucket('resultats', folderName);
-          files = items.filter(isImageFile).sort((a, b) => {
-            const pa = RESULTAT_PRESETS[baseName(a.name)]?.order ?? 99;
-            const pb = RESULTAT_PRESETS[baseName(b.name)]?.order ?? 99;
-            if (pa !== pb) return pa - pb;
-            return a.name.localeCompare(b.name);
-          });
-          resultsCache.set(folderName, files);
-        }
+      const images = await Promise.all(files.map(file => loadStorageImage(
+        'resultats', `${name}/${file.name}`, file.updated_at || file.created_at,
+        `Résultats du week-end ${dateLabel}`
+      )));
+      const loaded = images.filter(Boolean);
+      resultsCache.set(name, loaded);
+      return loaded;
+    }
 
-        if (files.length === 0) return;
+    function renderResultsFolder({ dateLabel }, images) {
+      const cards = images.map(image => {
+        const card = document.createElement('div');
+        card.className = 'result-card-light';
+        card.append(image);
+        return card;
+      });
+      document.getElementById('results-grid').replaceChildren(...cards);
+      document.getElementById('results-kicker').textContent = `Scores officiels • Week-end du ${dateLabel}`;
+    }
 
-        grid.innerHTML = files.map(file => {
-          const preset = RESULTAT_PRESETS[baseName(file.name)];
-          const title = preset ? preset.title : formatLabelFromFilename(file.name);
-          const imgUrl = publicStorageUrl('resultats', `${folderName}/${file.name}`, file.updated_at || file.created_at);
-          return `
-            <div class="result-card-light">
-              <div class="rc-head">
-                <span>${escapeHtml(title)}</span>
-                <span>${escapeHtml(dateLabel)}</span>
-              </div>
-              <img src="${escapeHtml(imgUrl)}" alt="Résultats du week-end ${escapeHtml(dateLabel)} — ${escapeHtml(title)}">
-            </div>
-          `;
-        }).join('');
-      } catch (_err) {
-        // Repli silencieux
-      }
+    function renderResultsArchives(folders) {
+      if (folders.length < 2) return;
+      const archiveBar = document.getElementById('results-archive-bar');
+      archiveBar.style.display = 'flex';
+      archiveBar.innerHTML = `
+        <span class="results-archive-label">Archives :</span>
+        ${folders.map((folder, idx) => `
+          <button type="button" class="archive-pill ${idx === 0 ? 'active' : ''}">
+            ${escapeHtml(folder.dateLabel)}${idx === 0 ? ' (Dernier)' : ''}
+          </button>
+        `).join('')}
+      `;
+
+      let selection = 0;
+      archiveBar.querySelectorAll('.archive-pill').forEach((button, idx) => {
+        button.addEventListener('click', async () => {
+          const request = ++selection;
+          const folder = folders[idx];
+          const images = await loadResultsImages(folder).catch(() => null);
+          if (request !== selection || !images) return;
+          if (images.length === 0) {
+            button.remove();
+            if (archiveBar.querySelectorAll('.archive-pill').length === 1) archiveBar.style.display = 'none';
+            return;
+          }
+          renderResultsFolder(folder, images);
+          archiveBar.querySelector('.archive-pill.active')?.classList.remove('active');
+          button.classList.add('active');
+        });
+      });
     }
 
     async function loadResultsFromSupabase() {
       try {
         const items = await listSupabaseBucket('resultats', '');
         const folders = items
-          .filter(item => item && item.id === null && item.name && !item.name.startsWith('.'))
-          .sort((a, b) => b.name.localeCompare(a.name));
+          .filter(item => item && item.id === null && item.name)
+          .map(item => parseResultsFolder(item.name))
+          .filter(Boolean)
+          .sort((a, b) => b.sortKey.localeCompare(a.sortKey));
 
-        if (folders.length === 0) return;
-
-        const archiveBar = document.getElementById('results-archive-bar');
-        if (archiveBar && folders.length > 1) {
-          archiveBar.style.display = 'flex';
-          archiveBar.innerHTML = `
-            <span class="results-archive-label">Archives :</span>
-            ${folders.map((f, idx) => `
-              <button type="button" class="archive-pill ${idx === 0 ? 'active' : ''}" data-folder="${escapeHtml(f.name)}">
-                ${escapeHtml(formatFolderDate(f.name))}${idx === 0 ? ' (Dernier)' : ''}
-              </button>
-            `).join('')}
-          `;
-
-          archiveBar.querySelectorAll('.archive-pill').forEach(btn => {
-            btn.addEventListener('click', () => {
-              archiveBar.querySelectorAll('.archive-pill').forEach(b => b.classList.remove('active'));
-              btn.classList.add('active');
-              renderResultsFolder(btn.dataset.folder);
-            });
-          });
+        for (const [index, folder] of folders.entries()) {
+          const images = await loadResultsImages(folder).catch(() => []);
+          if (images.length === 0) continue;
+          renderResultsFolder(folder, images);
+          renderResultsArchives(folders.slice(index));
+          showSection('resultats');
+          return;
         }
-
-        await renderResultsFolder(folders[0].name);
       } catch (_err) {
-        // Repli sur les resultats locaux par defaut
+        // La section reste masquée si Supabase ne répond pas.
       }
     }
 
     loadPlanningFromSupabase();
     loadResultsFromSupabase();
+
+    // ═══════════════════════════════════════
+    // BURGER MENU MOBILE
+    // ═══════════════════════════════════════
+    (function() {
+      const burgerBtn  = document.getElementById('burger-btn');
+      const drawer     = document.getElementById('mobile-drawer');
+      const drawerLinks = drawer ? drawer.querySelectorAll('a') : [];
+
+      function openDrawer() {
+        drawer.classList.add('open');
+        burgerBtn.classList.add('open');
+        burgerBtn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove('open');
+        burgerBtn.classList.remove('open');
+        burgerBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
+
+      if (burgerBtn && drawer) {
+        burgerBtn.addEventListener('click', () => {
+          drawer.classList.contains('open') ? closeDrawer() : openDrawer();
+        });
+
+        // Fermer le drawer en cliquant sur un lien
+        drawerLinks.forEach(link => {
+          link.addEventListener('click', closeDrawer);
+        });
+
+        // Fermer avec Escape
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
+        });
+      }
+    })();
+
+    // ═══════════════════════════════════════
+    // BOUTON BACK TO TOP
+    // ═══════════════════════════════════════
+    (function() {
+      const btn = document.getElementById('back-to-top');
+      if (!btn) return;
+
+      let ticking = false;
+      function onScroll() {
+        if (!ticking) {
+          requestAnimationFrame(() => {
+            btn.classList.toggle('visible', window.scrollY > 300);
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      btn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
   </script>
 
 </body>
