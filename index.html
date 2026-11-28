@@ -58,7 +58,7 @@
       --accent-red-soft: rgba(220, 38, 38, 0.14);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+- { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
     body {
@@ -1434,6 +1434,7 @@
     <a href="#planning-weekend"><span class="drawer-dot"></span>Planning du week-end</a>
     <a href="#equipes"><span class="drawer-dot"></span>Nos équipes (17)</a>
     <a href="#resultats"><span class="drawer-dot"></span>Résultat du week-end</a>
+    <a href="#classements"><span class="drawer-dot"></span>Classements FFBB</a>
     <a href="#boutique"><span class="drawer-dot"></span>Notre Boutique</a>
     <div class="drawer-label">Infrastructures &amp; Infos</div>
     <a href="#salle"><span class="drawer-dot"></span>Notre salle</a>
@@ -1475,6 +1476,7 @@
           <a href="#planning-weekend" hidden><span class="dot"></span>Planning du weekend</a>
           <a href="#equipes"><span class="dot"></span>Nos équipes (17)</a>
           <a href="#resultats" hidden><span class="dot"></span>Résultat du weekend</a>
+          <a href="#classements"><span class="dot"></span>Classements FFBB</a>
           <a href="#boutique"><span class="dot"></span>Notre Boutique (8)</a>
 
           <div class="sidebar-label">Infrastructures &amp; Infos</div>
@@ -1573,6 +1575,25 @@
         </div>
       </section>
 
+
+      <!-- CLASSEMENTS OFFICIELS FFBB -->
+      <section class="band-dark" id="classements">
+        <div class="band-container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">Données Officielles FFBB</span>
+              <h2>Classements des Équipes</h2>
+            </div>
+            <div id="ffbb-update-time" style="font-size: 0.8rem; color: var(--text-light-muted);">Chargement...</div>
+          </div>
+
+          <!-- Sélecteur d'équipe -->
+          <div id="ffbb-tabs" style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem;"></div>
+
+          <!-- Tableau de classement -->
+          <div id="ffbb-table-container" style="background: var(--bg-dark-card); border: 1px solid var(--border-dark); border-radius: 14px; overflow-x: auto;"></div>
+        </div>
+      </section>
 
 
       <!-- NOTRE BOUTIQUE OFFICIELLE (HELLOASSO) -->
@@ -2381,6 +2402,91 @@
 
     loadPlanningFromSupabase();
     loadResultsFromSupabase();
+
+    // ═══════════════════════════════════════
+    // CLASSEMENTS OFFICIELS FFBB
+    // ═══════════════════════════════════════
+    async function loadClassementsFFBB() {
+      const container = document.getElementById('ffbb-table-container');
+      const tabsContainer = document.getElementById('ffbb-tabs');
+      const updateTimeEl = document.getElementById('ffbb-update-time');
+      if (!container || !tabsContainer || !updateTimeEl) return;
+
+      try {
+        const response = await fetch('./classements.json?t=' + Date.now());
+        if (!response.ok) throw new Error('Fichier non trouvé');
+        const data = await response.json();
+
+        updateTimeEl.textContent = 'Synchronisé FFBB le ' + data.updated_at;
+
+        if (!data.equipes || data.equipes.length === 0) {
+          container.innerHTML = '<p style="padding: 2rem; text-align: center; color: #A1A1AA;">Aucun classement disponible pour le moment.</p>';
+          return;
+        }
+
+        function renderTable(index) {
+          const eq = data.equipes[index];
+          Array.from(tabsContainer.children).forEach((btn, i) => {
+            btn.style.background = i === index ? '#FFFFFF' : '#18181D';
+            btn.style.color = i === index ? '#09090B' : '#FFFFFF';
+            btn.style.borderColor = i === index ? '#FFFFFF' : 'rgba(255, 255, 255, 0.14)';
+          });
+
+          let rowsHtml = eq.classement.map(row => {
+            const highlight = row.is_semeac
+              ? 'background: #FFFFFF; color: #09090B; font-weight: 800;'
+              : 'border-bottom: 1px solid rgba(255, 255, 255, 0.08); color: #E4E4E7;';
+            return `
+              <tr style="${highlight}">
+                <td style="padding: 0.85rem 1rem; text-align: center; font-weight: 800;">${escapeHtml(row.rang)}</td>
+                <td style="padding: 0.85rem 1rem;">${escapeHtml(row.equipe)}</td>
+                <td style="padding: 0.85rem 1rem; text-align: center; font-weight: 900;">${escapeHtml(row.pts)}</td>
+                <td style="padding: 0.85rem 1rem; text-align: center;">${escapeHtml(row.j)}</td>
+                <td style="padding: 0.85rem 1rem; text-align: center;">${escapeHtml(row.g)}</td>
+                <td style="padding: 0.85rem 1rem; text-align: center;">${escapeHtml(row.p)}</td>
+                <td style="padding: 0.85rem 1rem; text-align: center;">${escapeHtml(row.diff)}</td>
+              </tr>
+            `;
+          }).join('');
+
+          container.innerHTML = `
+            <div style="padding: 1rem 1.25rem; background: #141418; border-bottom: 1px solid rgba(255, 255, 255, 0.12); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+              <strong style="font-family: 'Oswald', sans-serif; font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.5px;">${escapeHtml(eq.categorie)}</strong>
+              <a href="${escapeHtml(eq.url_ffbb)}" target="_blank" rel="noopener noreferrer" style="font-size: 0.8rem; color: #FFFFFF; text-decoration: underline;">Voir la feuille officielle FFBB &nearr;</a>
+            </div>
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: left;">
+              <thead>
+                <tr style="background: #101014; color: #A1A1AA; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid rgba(255, 255, 255, 0.12);">
+                  <th style="padding: 0.75rem 1rem; text-align: center; width: 50px;">Pos</th>
+                  <th style="padding: 0.75rem 1rem;">Équipe</th>
+                  <th style="padding: 0.75rem 1rem; text-align: center;">Pts</th>
+                  <th style="padding: 0.75rem 1rem; text-align: center;">J</th>
+                  <th style="padding: 0.75rem 1rem; text-align: center;">G</th>
+                  <th style="padding: 0.75rem 1rem; text-align: center;">P</th>
+                  <th style="padding: 0.75rem 1rem; text-align: center;">Diff</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          `;
+        }
+
+        data.equipes.forEach((eq, index) => {
+          const btn = document.createElement('button');
+          btn.textContent = eq.categorie;
+          btn.style.cssText = 'padding: 0.5rem 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.14); font-family: Inter, sans-serif; font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: all 0.2s;';
+          btn.onclick = () => renderTable(index);
+          tabsContainer.appendChild(btn);
+        });
+
+        renderTable(0);
+      } catch (_err) {
+        updateTimeEl.textContent = 'En attente de synchronisation';
+        container.innerHTML = '<p style="padding: 2rem; text-align: center; color: #A1A1AA;">Les classements seront affichés dès la première synchronisation FFBB.</p>';
+      }
+    }
+
+    loadClassementsFFBB();
 
     // ═══════════════════════════════════════
     // BURGER MENU MOBILE
