@@ -3,154 +3,134 @@ import re
 from datetime import datetime
 from playwright.sync_api import sync_playwright
 
-CLUB_URL = "https://competitions.ffbb.com/ligues/occ/comites/0065/clubs/occ0065013"
-OUTPUT_FILE = "classements.json"
+URL_CLUB = "https://competitions.ffbb.com/ligues/occ/comites/0065/clubs/occ0065013"
+FICHIER_DE_SORTIE = "classements.json"
 
 def scrape_ffbb_club():
-    data = {
+    donnees = {
         "updated_at": datetime.now().strftime("%d/%m/%Y à %H:%M"),
         "club": "Séméac Olympique Basket",
         "equipes": []
     }
 
+    reponses_api = []
+
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         context = browser.new_context(
             user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-            viewport={"width": 1280, "height": 900},
+            viewport={"width": 1440, "height": 900},
             locale="fr-FR"
         )
         page = context.new_page()
 
-        print(f"1. Ouverture de la page club : {CLUB_URL}")
-        page.goto(CLUB_URL, wait_until="domcontentloaded", timeout=60000)
+        # Intercepter toutes les réponses JSON chargées par la page FFBB
+        def on_response(response):
+            try:
+                ct = response.headers.get("content-type", "")
+                if "application/json" in ct or "/api/" in response.url or "_next/data" in response.url:
+                    data = response.json()
+                    reponses_api.append({"url": response.url, "data": data})
+            except Exception:
+                pass
+
+        page.on("response", on_response)
+
+        print(f"1. Ouverture de la page club : {URL_CLUB}")
+        page.goto(URL_CLUB, wait_until="networkidle", timeout=60000)
         page.wait_for_timeout(4000)
 
-        # Accepter les cookies si bannière Didomi / Axeptio / autre
-        for btn_text in ["Tout accepter", "Accepter", "Continuer sans accepter", "J'accepte"]:
+        # Accepter les cookies si présent
+        for btn_txt in ["Tout accepter", "Accepter", "Continuer sans accepter"]:
             try:
-                btn = page.locator(f"button:has-text('{btn_text}')").first
+                btn = page.locator(f"button:has-text('{btn_txt}')").first
                 if btn.is_visible(timeout=1500):
                     btn.click()
-                    page.wait_for_timeout(1000)
+                    page.wait_for_timeout(1500)
                     break
             except Exception:
                 pass
 
-        # Cliquer sur l'onglet Équipes / Compétitions / Engagements s'il existe
-        for tab_name in ["Équipes", "Equipes", "Compétitions", "Competitions", "Engagements"]:
+        # Cliquer sur les onglets possibles de la fiche club
+        for onglet in ["Engagements", "Équipes", "Equipes", "Compétitions", "Competitions"]:
             try:
-                tab = page.locator(f"button:has-text('{tab_name}'), a:has-text('{tab_name}'), [role='tab']:has-text('{tab_name}')").first
-                if tab.is_visible(timeout=1500):
-                    print(f"Clic sur l'onglet : {tab_name}")
-                    tab.click()
+                el = page.get_by_text(onglet, exact=False).first
+                if el.is_visible(timeout=1500):
+                    print(f"   Clic sur l'onglet : {onglet}")
+                    el.click()
                     page.wait_for_timeout(3000)
-                    break
             except Exception:
                 pass
 
-        # Scroller un peu pour déclencher le chargement paresseux (lazy-load)
-        page.mouse.wheel(0, 1500)
-        page.wait_for_timeout(2000)
+        # Afficher le titre et un aperçu du texte visible pour diagnostic
+        print("Titre page :", page.title())
+        texte_page = page.inner_text("body")
+        lignes_visibles = [l.strip() for l in texte_page.splitlines() if l.strip()]
+        print("Aperçu texte visible :", " | ".join(lignes_visibles[:20]))
 
-        # Lister tous les liens de la page pour repérer ceux des poules/compétitions
-        all_links = page.locator("a").all()
-        poule_urls = []
-        seen_urls = set()
+        # Chercher tous les liens ou attributs contenant un chemin FFBB
+        html = page.content()
+        chemins = set(re.findall(r'/(?:ligues|comites|competitions|engagements|poules)/[a-zA-Z0-9/_-]+', html))
+        print(f"2. {len(chemins)} chemins FFBB détectés dans le DOM :", list(chemins)[:15])
+        print(f"   {len(reponses_api)} réponses API JSON interceptées.")
 
-        for link in all_links:
+        for rep in reponses_api:
+            print("   API ->", rep["url"])
+
+        # Filtrer les URLs d'engagements ou de poules
+        urls_cibles = []
+        for c in sorted(chemins):
+            if ("/engagements/" in c or "/poules/" in c) and "occ0065013" not in c.rstrip("/"):
+                urls_cibles.append("https://competitions.ffbb.com" + c)
+
+        print(f"3. {len(urls_cibles)} URLs d'engagements/poules retenues.")
+
+        for url_eng in urls_cibles:
             try:
-                href = link.get_attribute("href")
-                text = " ".join(link.inner_text().split())
-                if not href:
-                    continue
-                full_url = href if href.startswith("http") else f"https://competitions.ffbb.com{href}"
-                
-                # On cible les URLs de compétitions / poules (en excluant la page club elle-même)
-                if (
-                    "competitions.ffbb.com" in full_url
-                    and "/clubs/" not in full_url
-                    and any(k in full_url for k in ["/competitions/", "/poule", "/phase", "/ligues/", "/comites/"])
-                    and len(full_url.rstrip("/").split("/")) >= 6
-                ):
-                    if full_url not in seen_urls:
-                        seen_urls.add(full_url)
-                        poule_urls.append({"titre_brut": text, "url": full_url})
-            except Exception:
-                continue
+                print(f"   -> Analyse de : {url_eng}")
+                page.goto(url_eng, wait_until="networkidle", timeout=45000)
+                page.wait_for_timeout(2500)
 
-        print(f"2. {len(poule_urls)} liens de compétitions trouvés :")
-        for u in poule_urls:
-            print(f"   - {u['titre_brut']} -> {u['url']}")
-
-        # Visiter chaque poule pour extraire le classement
-        for idx, item in enumerate(poule_urls):
-            url = item["url"]
-            print(f"\n3. [{idx+1}/{len(poule_urls)}] Analyse de : {url}")
-            try:
-                page.goto(url, wait_until="domcontentloaded", timeout=45000)
-                page.wait_for_timeout(3500)
-
-                # Cliquer sur l'onglet Classement si disponible
                 try:
-                    tab_cl = page.locator("button:has-text('Classement'), a:has-text('Classement'), [role='tab']:has-text('Classement')").first
-                    if tab_cl.is_visible(timeout=2000):
-                        tab_cl.click()
-                        page.wait_for_timeout(2500)
+                    cl_tab = page.get_by_text("Classement", exact=False).first
+                    if cl_tab.is_visible(timeout=2000):
+                        cl_tab.click()
+                        page.wait_for_timeout(2000)
                 except Exception:
                     pass
 
-                # Récupérer le nom de la compétition / équipe
-                titre = item["titre_brut"]
-                for selector in ["h1", "h2"]:
-                    if page.locator(selector).count() > 0:
-                        cand = " ".join(page.locator(selector).first.inner_text().split())
-                        if cand and len(cand) > 3:
-                            titre = cand
-                            break
-
-                # Lecture des lignes du tableau (table standard ou grille ARIA)
-                rows = page.locator("table tbody tr, [role='row']").all()
-                classement = []
-
-                for row in rows:
-                    cells = [ " ".join(c.inner_text().split()) for c in row.locator("td, [role='cell']").all() ]
-                    if len(cells) >= 6:
-                        rang = re.sub(r"\D", "", cells[0]) or cells[0]
-                        equipe = cells[1]
-                        # Ignorer l'en-tête si capturé
-                        if not rang.isdigit() or "équipe" in equipe.lower():
-                            continue
-                        classement.append({
-                            "rang": rang,
-                            "equipe": equipe,
-                            "pts": cells[2],
-                            "j": cells[3],
-                            "g": cells[4],
-                            "p": cells[5],
-                            "diff": cells[-1] if len(cells) > 6 else "",
-                            "is_semeac": "semeac" in equipe.lower() or "séméac" in equipe.lower()
+                lignes = page.eval_on_selector_all(
+                    "table tr",
+                    "rows => rows.map(r => Array.from(r.querySelectorAll('th, td')).map(c => c.innerText.trim()))"
+                )
+                lignes_valides = [r for r in lignes if len(r) >= 4 and r[0].isdigit()]
+                if lignes_valides:
+                    titre = page.locator("h1, h2").first.inner_text().strip() or page.title()
+                    classement_equipe = []
+                    for r in lignes_valides:
+                        classement_equipe.append({
+                            "pos": r[0],
+                            "equipe": r[1],
+                            "pts": r[2] if len(r) > 2 else "-",
+                            "j": r[3] if len(r) > 3 else "-",
+                            "g": r[4] if len(r) > 4 else "-",
+                            "p": r[5] if len(r) > 5 else "-"
                         })
-
-                if classement:
-                    data["equipes"].append({
+                    donnees["equipes"].append({
                         "categorie": titre,
-                        "url_ffbb": url,
-                        "classement": classement
+                        "url": page.url,
+                        "classement": classement_equipe
                     })
-                    print(f"   -> SUCCÈS : {len(classement)} équipes extraites pour '{titre}'")
-                else:
-                    print("   -> Aucun tableau détecté sur cette page.")
-
+                    print(f"      OK : {len(classement_equipe)} équipes extraites pour {titre}")
             except Exception as e:
-                print(f"   -> Erreur : {e}")
+                print(f"      Erreur sur {url_eng} : {e}")
 
         browser.close()
 
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
+    with open(FICHIER_DE_SORTIE, "w", encoding="utf-8") as f:
+        json.dump(donnees, f, ensure_ascii=False, indent=2)
 
-    print(f"\nTerminé : {len(data['equipes'])} classements enregistrés.")
+    print(f"4. Terminé : {len(donnees['equipes'])} classements enregistrés.")
 
 if __name__ == "__main__":
     scrape_ffbb_club()
