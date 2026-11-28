@@ -24,7 +24,6 @@ def scrape_ffbb_club():
         )
         page = context.new_page()
 
-        # Intercepter toutes les réponses JSON chargées par la page FFBB
         def on_response(response):
             try:
                 ct = response.headers.get("content-type", "")
@@ -40,7 +39,6 @@ def scrape_ffbb_club():
         page.goto(URL_CLUB, wait_until="networkidle", timeout=60000)
         page.wait_for_timeout(4000)
 
-        # Accepter les cookies si présent
         for btn_txt in ["Tout accepter", "Accepter", "Continuer sans accepter"]:
             try:
                 btn = page.locator(f"button:has-text('{btn_txt}')").first
@@ -51,7 +49,6 @@ def scrape_ffbb_club():
             except Exception:
                 pass
 
-        # Cliquer sur les onglets possibles de la fiche club
         for onglet in ["Engagements", "Équipes", "Equipes", "Compétitions", "Competitions"]:
             try:
                 el = page.get_by_text(onglet, exact=False).first
@@ -62,13 +59,11 @@ def scrape_ffbb_club():
             except Exception:
                 pass
 
-        # Afficher le titre et un aperçu du texte visible pour diagnostic
         print("Titre page :", page.title())
         texte_page = page.inner_text("body")
         lignes_visibles = [l.strip() for l in texte_page.splitlines() if l.strip()]
         print("Aperçu texte visible :", " | ".join(lignes_visibles[:20]))
 
-        # Chercher tous les liens ou attributs contenant un chemin FFBB
         html = page.content()
         chemins = set(re.findall(r'/(?:ligues|comites|competitions|engagements|poules)/[a-zA-Z0-9/_-]+', html))
         print(f"2. {len(chemins)} chemins FFBB détectés dans le DOM :", list(chemins)[:15])
@@ -77,7 +72,6 @@ def scrape_ffbb_club():
         for rep in reponses_api:
             print("   API ->", rep["url"])
 
-        # Filtrer les URLs d'engagements ou de poules
         urls_cibles = []
         for c in sorted(chemins):
             if ("/engagements/" in c or "/poules/" in c) and "occ0065013" not in c.rstrip("/"):
