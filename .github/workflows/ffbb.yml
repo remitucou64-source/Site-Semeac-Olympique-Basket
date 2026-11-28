@@ -1,0 +1,39 @@
+name: Mise à jour Classements FFBB
+
+on:
+  schedule:
+    # Tous les dimanches à 21h00 UTC (22h00 France) et lundis à 07h00 UTC (08h00 France)
+    - cron: '0 21 * * 0'
+    - cron: '0 7 * * 1'
+  # Permet de lancer la mise à jour manuellement depuis l'onglet Actions de GitHub
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-ffbb:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Installer Playwright et Chromium
+        run: |
+          pip install playwright
+          playwright install chromium
+
+      - name: Exécuter le script de récupération FFBB
+        run: python update_classements.py
+
+      - name: Sauvegarder classements.json sur GitHub (déclenche Netlify)
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add classements.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "MAJ auto classements FFBB" && git push)
