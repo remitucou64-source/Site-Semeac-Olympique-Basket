@@ -1396,7 +1396,7 @@
       /* Back to top mobile */
       #back-to-top {
         bottom: 1rem;
-        right: 1rem;
+        left: 1rem;
         width: 40px;
         height: 40px;
       }
@@ -1798,8 +1798,7 @@
               <h3>Coordonnées officielles</h3>
               <div class="contact-list">
                 <div><strong>Adresse de la salle :</strong> 2 rue Théophile Gauthier, 65600 Séméac</div>
-                <div><strong>E-mail correspondant :</strong> <a href="mailto:sobasket65@gmail.com">sobasketcorrespondant@gmail.com</a></div>
-                
+                <div><strong>E-mail correspondant :</strong> <a href="mailto:sobasket65@gmail.com">sobasket65@gmail.com</a></div>
               </div>
             </div>
           </div>
@@ -2328,124 +2327,4 @@
     function renderResultsArchives(folders) {
       if (folders.length < 2) return;
       const archiveBar = document.getElementById('results-archive-bar');
-      archiveBar.style.display = 'flex';
-      archiveBar.innerHTML = `
-        <span class="results-archive-label">Archives :</span>
-        ${folders.map((folder, idx) => `
-          <button type="button" class="archive-pill ${idx === 0 ? 'active' : ''}">
-            ${escapeHtml(folder.dateLabel)}${idx === 0 ? ' (Dernier)' : ''}
-          </button>
-        `).join('')}
-      `;
-
-      let selection = 0;
-      archiveBar.querySelectorAll('.archive-pill').forEach((button, idx) => {
-        button.addEventListener('click', async () => {
-          const request = ++selection;
-          const folder = folders[idx];
-          const images = await loadResultsImages(folder).catch(() => null);
-          if (request !== selection || !images) return;
-          if (images.length === 0) {
-            button.remove();
-            if (archiveBar.querySelectorAll('.archive-pill').length === 1) archiveBar.style.display = 'none';
-            return;
-          }
-          renderResultsFolder(folder, images);
-          archiveBar.querySelector('.archive-pill.active')?.classList.remove('active');
-          button.classList.add('active');
-        });
-      });
-    }
-
-    async function loadResultsFromSupabase() {
-      try {
-        const items = await listSupabaseBucket('resultats', '');
-        const folders = items
-          .filter(item => item && item.id === null && item.name)
-          .map(item => parseResultsFolder(item.name))
-          .filter(Boolean)
-          .sort((a, b) => b.sortKey.localeCompare(a.sortKey));
-
-        for (const [index, folder] of folders.entries()) {
-          const images = await loadResultsImages(folder).catch(() => []);
-          if (images.length === 0) continue;
-          renderResultsFolder(folder, images);
-          renderResultsArchives(folders.slice(index));
-          showSection('resultats');
-          return;
-        }
-      } catch (_err) {
-        // La section reste masquée si Supabase ne répond pas.
-      }
-    }
-
-    loadPlanningFromSupabase();
-    loadResultsFromSupabase();
-
-    // ═══════════════════════════════════════
-    // BURGER MENU MOBILE
-    // ═══════════════════════════════════════
-    (function() {
-      const burgerBtn  = document.getElementById('burger-btn');
-      const drawer     = document.getElementById('mobile-drawer');
-      const drawerLinks = drawer ? drawer.querySelectorAll('a') : [];
-
-      function openDrawer() {
-        drawer.classList.add('open');
-        burgerBtn.classList.add('open');
-        burgerBtn.setAttribute('aria-expanded', 'true');
-        document.body.style.overflow = 'hidden';
-      }
-
-      function closeDrawer() {
-        drawer.classList.remove('open');
-        burgerBtn.classList.remove('open');
-        burgerBtn.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
-      }
-
-      if (burgerBtn && drawer) {
-        burgerBtn.addEventListener('click', () => {
-          drawer.classList.contains('open') ? closeDrawer() : openDrawer();
-        });
-
-        // Fermer le drawer en cliquant sur un lien
-        drawerLinks.forEach(link => {
-          link.addEventListener('click', closeDrawer);
-        });
-
-        // Fermer avec Escape
-        document.addEventListener('keydown', e => {
-          if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
-        });
-      }
-    })();
-
-    // ═══════════════════════════════════════
-    // BOUTON BACK TO TOP
-    // ═══════════════════════════════════════
-    (function() {
-      const btn = document.getElementById('back-to-top');
-      if (!btn) return;
-
-      let ticking = false;
-      function onScroll() {
-        if (!ticking) {
-          requestAnimationFrame(() => {
-            btn.classList.toggle('visible', window.scrollY > 300);
-            ticking = false;
-          });
-          ticking = true;
-        }
-      }
-
-      window.addEventListener('scroll', onScroll, { passive: true });
-
-      btn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    })();
-  </script>
-
-</body>
-</html>
+      archiveBar.style.display = '
