@@ -28,7 +28,7 @@
       "postalCode": "65600",
       "addressCountry": "FR"
     },
-    "email": "sobasket65@gmail.com",
+    "email": "sobasketcorrespondant@gmail.com",
     "sameAs": [
       "https://www.instagram.com/semeacolympiquebasket/"
     ]
@@ -365,7 +365,7 @@
     }
 
     .mobile-links {
-      display: none;
+      display: none; /* Remplacé par le drawer */
     }
 
     /* ZONE PRINCIPALE */
@@ -549,6 +549,7 @@
       line-height: 1.1;
     }
 
+
     /* TROMBINOSCOPE — LE COEUR DU CLUB */
     .trombi-tabs {
       display: inline-flex;
@@ -670,7 +671,7 @@
       margin-top: 0.25rem;
     }
 
-    /* NOTRE BOUTIQUE OFFICIELLE */
+        /* NOTRE BOUTIQUE OFFICIELLE */
     .boutique-intro {
       display: flex;
       align-items: center;
@@ -1124,7 +1125,7 @@
       display: none;
     }
 
-    /* PLANNING DU WEEKEND & ACTUALITES */
+    /* PLANNING DU WEEKEND */
     .we-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -1430,14 +1431,13 @@
   <nav class="mobile-drawer" id="mobile-drawer" aria-label="Navigation mobile">
     <div class="drawer-label">Club &amp; Matchday</div>
     <a href="#accueil"><span class="drawer-dot"></span>Accueil</a>
-    <a href="#actualites"><span class="drawer-dot"></span>Actualités</a>
-    <a href="#planning-weekend" hidden><span class="drawer-dot"></span>Planning du week-end</a>
+    <a href="#planning-weekend"><span class="drawer-dot"></span>Planning du week-end</a>
     <a href="#equipes"><span class="drawer-dot"></span>Nos équipes (17)</a>
-    <a href="#resultats" hidden><span class="drawer-dot"></span>Résultat du week-end</a>
+    <a href="#resultats"><span class="drawer-dot"></span>Résultat du week-end</a>
     <a href="#boutique"><span class="drawer-dot"></span>Notre Boutique</a>
     <div class="drawer-label">Infrastructures &amp; Infos</div>
     <a href="#salle"><span class="drawer-dot"></span>Notre salle</a>
-    <a href="#planning" hidden><span class="drawer-dot"></span>Planning 2026-2027</a>
+    <a href="#planning"><span class="drawer-dot"></span>Planning 2026-2027</a>
     <a href="#trombinoscope"><span class="drawer-dot"></span>Le &#9829;&#xFE0E; du club (23)</a>
     <a href="#contact"><span class="drawer-dot"></span>Réseaux &amp; Contact</a>
     <a href="https://www.instagram.com/semeacolympiquebasket/?hl=fr" target="_blank" rel="noopener noreferrer" class="drawer-insta">
@@ -1472,7 +1472,6 @@
         <nav class="sidebar-nav">
           <div class="sidebar-label">Club &amp; Matchday</div>
           <a href="#accueil"><span class="dot"></span>Accueil</a>
-          <a href="#actualites"><span class="dot"></span>Actualités</a>
           <a href="#planning-weekend" hidden><span class="dot"></span>Planning du weekend</a>
           <a href="#equipes"><span class="dot"></span>Nos équipes (17)</a>
           <a href="#resultats" hidden><span class="dot"></span>Résultat du weekend</a>
@@ -1514,24 +1513,6 @@
         </div>
         <div class="hero-logo-wrap">
           <img src="images/logo-hero.png" alt="Logo Officiel Séméac Olympique Basket-ball">
-        </div>
-      </section>
-
-      <!-- ACTUALITES DU CLUB -->
-      <section class="band-dark" id="actualites">
-        <div class="band-container">
-          <div class="section-head">
-            <div>
-              <span class="section-kicker">Vie du club &amp; Événements</span>
-              <h2>Actualités</h2>
-            </div>
-          </div>
-
-          <div class="we-grid" id="actualites-grid">
-            <div id="actualites-empty" style="background: var(--bg-dark-card); border: 1px solid var(--border-dark); border-radius: 14px; padding: 2.2rem; text-align: center; color: var(--text-light-muted); grid-column: 1 / -1;">
-              Aucune actualité publiée pour le moment. Les prochains événements du club apparaîtront ici.
-            </div>
-          </div>
         </div>
       </section>
 
@@ -1626,13 +1607,13 @@
 
             <a href="https://www.helloasso.com/associations/semeac-olympique-basket/boutiques/boutique-so-basket-2026-2027" target="_blank" rel="noopener noreferrer" class="shop-card">
               <div class="shop-img-wrap">
-                <span class="shop-price-badge">35 €</span>
-                <img src="https://cdn.helloasso.com/img/photos/items/shops/cropped-image-4e3f6e409c17471bb13004c756c37041.jpeg" alt="Veste zippée noire floquée" loading="lazy">
+                <span class="shop-price-badge">29 €</span>
+                <img src="https://cdn.helloasso.com/img/photos/items/shops/cropped-image-88a73dbeb77f47ba9a95408feb627339.jpeg" alt="Sweat col zippé gris floqué" loading="lazy">
               </div>
               <div class="shop-body">
                 <div>
-                  <div class="shop-title">Veste zippée noire floquée</div>
-                  <div class="shop-desc">100% polyester • Du 4 ans au 4XL</div>
+                  <div class="shop-title">Sweat col zippé gris floqué</div>
+                  <div class="shop-desc">Synthétique • Du 4 ans au 4XL</div>
                 </div>
                 <span class="shop-cta"><span>Voir sur HelloAsso</span><span>&rarr;</span></span>
               </div>
@@ -1640,13 +1621,13 @@
 
             <a href="https://www.helloasso.com/associations/semeac-olympique-basket/boutiques/boutique-so-basket-2026-2027" target="_blank" rel="noopener noreferrer" class="shop-card">
               <div class="shop-img-wrap">
-                <span class="shop-price-badge">20 €</span>
-                <img src="https://cdn.helloasso.com/img/photos/items/shops/cropped-image-c849f8a6ff914373b8f915cf5224c830.jpeg" alt="T-shirt noir" loading="lazy">
+                <span class="shop-price-badge">31 €</span>
+                <img src="https://cdn.helloasso.com/img/photos/items/shops/cropped-image-6ddcd4ffe9be4b50a0f7030b20818816.jpeg" alt="Veste à capuche noire floqué" loading="lazy">
               </div>
               <div class="shop-body">
                 <div>
-                  <div class="shop-title">T-shirt noir</div>
-                  <div class="shop-desc">100% coton • Du 4 ans au 4XL</div>
+                  <div class="shop-title">Veste à capuche noire floqué</div>
+                  <div class="shop-desc">Synthétique • Du 4 ans au 4XL</div>
                 </div>
                 <span class="shop-cta"><span>Voir sur HelloAsso</span><span>&rarr;</span></span>
               </div>
@@ -1654,13 +1635,13 @@
 
             <a href="https://www.helloasso.com/associations/semeac-olympique-basket/boutiques/boutique-so-basket-2026-2027" target="_blank" rel="noopener noreferrer" class="shop-card">
               <div class="shop-img-wrap">
-                <span class="shop-price-badge">24 €</span>
-                <img src="https://cdn.helloasso.com/img/photos/items/shops/cropped-image-5eb3c9f58f484487aa0581b684dfef15.jpeg" alt="Short blanc" loading="lazy">
+                <span class="shop-price-badge">15 €</span>
+                <img src="https://cdn.helloasso.com/img/photos/items/shops/cropped-image-d76f5140475e446893833610eb75f889.jpeg" alt="Tee-shirt gris floqué" loading="lazy">
               </div>
               <div class="shop-body">
                 <div>
-                  <div class="shop-title">Short blanc</div>
-                  <div class="shop-desc">100% polyester • Du 4 ans au 4XL</div>
+                  <div class="shop-title">Tee-shirt gris floqué</div>
+                  <div class="shop-desc">Synthétique • Du 4 ans au 4XL</div>
                 </div>
                 <span class="shop-cta"><span>Voir sur HelloAsso</span><span>&rarr;</span></span>
               </div>
@@ -1668,27 +1649,13 @@
 
             <a href="https://www.helloasso.com/associations/semeac-olympique-basket/boutiques/boutique-so-basket-2026-2027" target="_blank" rel="noopener noreferrer" class="shop-card">
               <div class="shop-img-wrap">
-                <span class="shop-price-badge">27 €</span>
-                <img src="https://cdn.helloasso.com/img/photos/items/shops/cropped-image-531f3a60e3dc4d628c16c1b448fe0cd2.jpeg" alt="Maillot d'entraînement réversible" loading="lazy">
+                <span class="shop-price-badge">15 €</span>
+                <img src="https://cdn.helloasso.com/img/photos/items/shops/cropped-image-1d8ddacca081439a9825787081ef5030.jpeg" alt="Tee-shirt noir floqué" loading="lazy">
               </div>
               <div class="shop-body">
                 <div>
-                  <div class="shop-title">Maillot d'entraînement réversible</div>
-                  <div class="shop-desc">Noir / Blanc • Du 4 ans au 4XL</div>
-                </div>
-                <span class="shop-cta"><span>Voir sur HelloAsso</span><span>&rarr;</span></span>
-              </div>
-            </a>
-
-            <a href="https://www.helloasso.com/associations/semeac-olympique-basket/boutiques/boutique-so-basket-2026-2027" target="_blank" rel="noopener noreferrer" class="shop-card">
-              <div class="shop-img-wrap">
-                <span class="shop-price-badge">36 €</span>
-                <img src="https://cdn.helloasso.com/img/photos/items/shops/cropped-image-de0eb4524c944948a8fb59609e7fe9c4.jpeg" alt="Sac à dos noir floqué" loading="lazy">
-              </div>
-              <div class="shop-body">
-                <div>
-                  <div class="shop-title">Sac à dos noir floqué</div>
-                  <div class="shop-desc">Compartiment ballon • Modèle unique</div>
+                  <div class="shop-title">Tee-shirt noir floqué</div>
+                  <div class="shop-desc">Coton • Du 4 ans au 4XL</div>
                 </div>
                 <span class="shop-cta"><span>Voir sur HelloAsso</span><span>&rarr;</span></span>
               </div>
@@ -1697,12 +1664,12 @@
             <a href="https://www.helloasso.com/associations/semeac-olympique-basket/boutiques/boutique-so-basket-2026-2027" target="_blank" rel="noopener noreferrer" class="shop-card">
               <div class="shop-img-wrap">
                 <span class="shop-price-badge">6 €</span>
-                <img src="https://cdn.helloasso.com/img/photos/items/shops/cropped-image-18d99c7224fb415a8584a0200b32332a.jpeg" alt="Chaussettes blanches" loading="lazy">
+                <img src="https://cdn.helloasso.com/img/photos/items/shops/croppedimage-64cdf2fe0baa4a8cadd02a07f0eaceb2.png" alt="Gourde Séméac Olympique Basket" loading="lazy">
               </div>
               <div class="shop-body">
                 <div>
-                  <div class="shop-title">Chaussettes blanches</div>
-                  <div class="shop-desc">Pointures du 31/34 au 46/48</div>
+                  <div class="shop-title">Gourde</div>
+                  <div class="shop-desc">Accessoire officiel du club</div>
                 </div>
                 <span class="shop-cta"><span>Voir sur HelloAsso</span><span>&rarr;</span></span>
               </div>
@@ -1710,7 +1677,21 @@
 
             <a href="https://www.helloasso.com/associations/semeac-olympique-basket/boutiques/boutique-so-basket-2026-2027" target="_blank" rel="noopener noreferrer" class="shop-card">
               <div class="shop-img-wrap">
-                <span class="shop-price-badge">5 €</span>
+                <span class="shop-price-badge">2 €</span>
+                <img src="https://cdn.helloasso.com/img/photos/items/shops/cropped-image-64e0ea625623416781e4efcc5b04b8b5.png" alt="Tour de cou noir" loading="lazy">
+              </div>
+              <div class="shop-body">
+                <div>
+                  <div class="shop-title">Tour de cou</div>
+                  <div class="shop-desc">Noir • Accessoire officiel</div>
+                </div>
+                <span class="shop-cta"><span>Voir sur HelloAsso</span><span>&rarr;</span></span>
+              </div>
+            </a>
+
+            <a href="https://www.helloasso.com/associations/semeac-olympique-basket/boutiques/boutique-so-basket-2026-2027" target="_blank" rel="noopener noreferrer" class="shop-card">
+              <div class="shop-img-wrap" style="background: #09090B;">
+                <span class="shop-price-badge">4 €</span>
                 <div class="shop-flocage-visual">
                   <span class="flocage-tag">VOTRE PRÉNOM</span>
                   <small>Option personnalisation textile</small>
@@ -1718,91 +1699,93 @@
               </div>
               <div class="shop-body">
                 <div>
-                  <div class="shop-title">Flocage Prénom</div>
-                  <div class="shop-desc">À ajouter en supplément sur le vêtement choisi</div>
+                  <div class="shop-title">Flocage prénom</div>
+                  <div class="shop-desc">Personnalisation au prénom de votre choix</div>
                 </div>
-                <span class="shop-cta"><span>Personnaliser sur HelloAsso</span><span>&rarr;</span></span>
+                <span class="shop-cta"><span>Voir sur HelloAsso</span><span>&rarr;</span></span>
               </div>
             </a>
           </div>
         </div>
       </section>
 
+
       <!-- NOTRE SALLE -->
-      <section class="band-light" id="salle">
+      <section class="band-light" id="salle" style="background: var(--bg-offwhite);">
         <div class="band-container">
-          <div class="section-head">
+          <div class="section-head" style="margin-bottom: 0;">
             <div>
               <span class="section-kicker">Infrastructures</span>
               <h2>Notre salle</h2>
             </div>
-            <button class="btn-pro dark-outline" id="btn-salle" type="button">Afficher notre salle</button>
+            <button class="btn-pro dark-outline" id="btn-salle" aria-expanded="false">Afficher la photo de notre salle</button>
           </div>
-          <p style="color: var(--text-dark-muted); max-width: 650px;">Gymnase du Séméac Olympique Basket — 2 rue Théophile Gauthier, 65600 Séméac.</p>
 
-          <div class="salle-drawer" id="salle-drawer">
-            <img src="images/salle.jpg" alt="Gymnase Séméac Olympique Basket">
+          <div class="salle-drawer" id="panel-salle">
+            <img src="images/salle.jpg" alt="Gymnase du Séméac Olympique Basket">
             <div class="salle-meta">
+              <span>Gymnase du Séméac Olympique Basket</span>
               <span>2 rue Théophile Gauthier, 65600 Séméac</span>
-              <span>Terrain principal • Entraînements & Rencontres officielles</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- PLANNING 2026-2027 -->
+
+      <!-- PLANNING ENTRAINEMENTS 2026-2027 -->
       <section class="band-dark" id="planning" hidden>
         <div class="band-container">
           <div class="section-head">
             <div>
-              <span class="section-kicker">Organisation Hebdomadaire</span>
-              <h2>Planning des entraînements 2026–2027</h2>
+              <span class="section-kicker">Organisation hebdomadaire</span>
+              <h2>Planning entraînements 2026-2027</h2>
             </div>
           </div>
 
-          <div class="planning-frame">
-            <img src="images/planning.png" alt="Planning des entraînements 2026-2027">
-          </div>
-          <p class="planning-note">* Créneaux sous réserve de modifications ponctuelles par l'équipe technique.</p>
+          <div class="planning-frame" id="training-planning-frame"></div>
+          <p class="planning-note">* Planning indicatif 2026-2027, sous réserve de modifications par le club.</p>
         </div>
       </section>
 
-      <!-- TROMBINOSCOPE — LE COEUR DU CLUB -->
+
+      <!-- LE COEUR DU CLUB — TROMBINOSCOPE 2026-2027 -->
       <section class="band-dark" id="trombinoscope">
         <div class="band-container">
           <div class="section-head">
             <div>
-              <span class="section-kicker">Bureau, Dirigeants &amp; Éducateurs</span>
-              <h2>Le <span style="display:inline-flex;align-items:center;justify-content:center;background:#FFFFFF;color:#000000;border-radius:6px;padding:0 7px;margin:0 4px;line-height:1.15;font-family:'Segoe UI Symbol','Apple Symbols','Noto Sans Symbols',sans-serif;">&#9829;&#xFE0E;</span> du club</h2>
+              <span class="section-kicker">Co-Présidents, Bureau & Dirigeants • Saison 2026–2027</span>
+              <h2>Le <span style="display:inline-flex;align-items:center;justify-content:center;background:#FFFFFF;color:#000000;border-radius:6px;padding:0 7px;margin:0 4px;line-height:1.1;font-family:'Segoe UI Symbol','Apple Symbols','Noto Sans Symbols',sans-serif;">&#9829;&#xFE0E;</span> du club — Trombinoscope</h2>
             </div>
           </div>
 
-          <div class="trombi-tabs" id="trombi-tabs">
+          <div class="trombi-tabs" id="trombi-filters">
             <button class="trombi-tab active" data-filter="all">Tout le club (23)</button>
-            <button class="trombi-tab" data-filter="presidence">Co-Présidents (3)</button>
-            <button class="trombi-tab" data-filter="dirigeants">Dirigeant(e)s (20)</button>
+            <button class="trombi-tab" data-filter="copresidents">Co-Présidents (3)</button>
+            <button class="trombi-tab" data-filter="bureau">Bureau & Resp. Tech. (7)</button>
+            <button class="trombi-tab" data-filter="dirigeants">Dirigeants (13)</button>
           </div>
 
           <div class="trombi-grid" id="trombi-grid"></div>
         </div>
       </section>
 
-      <!-- RESEAUX & CONTACT -->
+
+      <!-- RESEAUX SOCIAUX & CONTACT -->
       <section class="band-light" id="contact">
         <div class="band-container">
           <div class="section-head">
             <div>
               <span class="section-kicker">Restons connectés</span>
-              <h2>Réseaux & Contact</h2>
+              <h2>Réseaux &amp; Contact</h2>
             </div>
           </div>
 
           <div class="contact-grid">
             <div class="contact-card">
-              <h3>Suivez la saison</h3>
-              <p style="color: var(--text-dark-muted); font-size: 0.92rem;">Coulisses des matchs, résultats en direct et vie du club sur Instagram :</p>
+              <h3>Suivre le club</h3>
+              <p style="color: var(--text-dark-muted); font-size: 0.92rem;">Retrouvez toute l'actualité, les résultats en direct et la vie du club sur notre compte Instagram officiel :</p>
               <a href="https://www.instagram.com/semeacolympiquebasket/?hl=fr" target="_blank" rel="noopener noreferrer" class="insta-pro-btn">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                   <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
                   <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
@@ -1814,9 +1797,9 @@
             <div class="contact-card">
               <h3>Coordonnées officielles</h3>
               <div class="contact-list">
-                <div><strong>Gymnase :</strong> 2 rue Théophile Gauthier, 65600 Séméac</div>
-                <div><strong>Email Correspondant :</strong> <a href="mailto:sobasket65@gmail.com">sobasket65@gmail.com</a></div>
-                <div><strong>Email Présidence :</strong> <a href="mailto:sobasketpresi@gmail.com">sobasketpresi@gmail.com</a></div>
+                <div><strong>Adresse de la salle :</strong> 2 rue Théophile Gauthier, 65600 Séméac</div>
+                <div><strong>E-mail correspondant :</strong> <a href="mailto:sobasket65@gmail.com">sobasket65@gmail.com</a></div>
+                
               </div>
             </div>
           </div>
@@ -1824,493 +1807,645 @@
       </section>
 
       <footer class="pro-footer">
-        &copy; 2026–2027 Séméac Olympique Basket — Tous droits réservés • 65600 Séméac
+        &copy; 2026 Séméac Olympique Basket — Tous droits réservés • Portail Officiel
       </footer>
     </main>
   </div>
 
   <script>
-    // BASE DE DONNEES COMPLETE DES 17 EQUIPES (HORAIRES + DERNIERS RESULTATS + PROCHAINS MATCHS)
-    const TEAMS_DATA = [
-      // POLE JEUNES (U13 - U18)
-      {
-        id: 'u13f1', pole: 'jeunes', name: 'U13 F1', category: 'U13 Féminin • Équipe 1',
-        photo: 'images/u13f1.jpg',
-        trainings: [
-          { day: 'Mercredi', time: '14h30 – 16h00', place: 'Gymnase Séméac' },
-          { day: 'Vendredi', time: '17h00 – 18h30', place: 'Gymnase Séméac' }
-        ],
-        lastResult: { status: 'win', text: 'Victoire 48 – 42 vs Juillan', detail: 'Samedi 21/11 • Championnat' },
-        nextMatch: { date: 'Dimanche 29 Nov • 13h30', opponent: 'Séméac vs Ossun', place: 'Domicile (Séméac)' }
-      },
-      {
-        id: 'u13f2', pole: 'jeunes', name: 'U13 F2', category: 'U13 Féminin • Équipe 2',
-        photo: 'images/u13f2.jpg',
-        trainings: [
-          { day: 'Mardi', time: '17h00 – 18h15', place: 'Gymnase Séméac' },
-          { day: 'Jeudi', time: '17h00 – 18h15', place: 'Gymnase Séméac' }
-        ],
-        lastResult: { status: 'loss', text: 'Défaite 23 – 42 à Lavedan', detail: 'Samedi 21/11 • Championnat' },
-        nextMatch: { date: 'Samedi 28 Nov • 11h00', opponent: 'Séméac vs Juillan', place: 'Domicile (Séméac)' }
-      },
-      {
-        id: 'u13g1', pole: 'jeunes', name: 'U13 G1', category: 'U13 Masculin • Équipe 1',
-        photo: 'images/u13g1.jpg',
-        trainings: [
-          { day: 'Lundi', time: '17h00 – 18h30', place: 'Gymnase Séméac' },
-          { day: 'Mercredi', time: '14h30 – 16h00', place: 'Gymnase Séméac' }
-        ],
-        lastResult: { status: 'loss', text: 'Défaite 39 – 82 vs Coteaux du Luy', detail: 'Samedi 21/11 • Championnat' },
-        nextMatch: { date: 'Samedi 28 Nov • 14h00', opponent: 'Val d’Albret vs Séméac', place: 'Extérieur (Val d’Albret)' }
-      },
-      {
-        id: 'u13g2', pole: 'jeunes', name: 'U13 G2', category: 'U13 Masculin • Équipe 2',
-        photo: 'images/u13g2.jpg',
-        trainings: [
-          { day: 'Mercredi', time: '16h00 – 17h30', place: 'Gymnase Séméac' },
-          { day: 'Vendredi', time: '17h00 – 18h30', place: 'Gymnase Séméac' }
-        ],
-        lastResult: { status: 'win', text: 'Victoire 48 – 39 à Tarbes Union', detail: 'Samedi 21/11 • Championnat' },
-        nextMatch: { date: 'Samedi 28 Nov • 13h00', opponent: 'Séméac vs Juillan', place: 'Domicile (Séméac)' }
-      },
-      {
-        id: 'u15f1', pole: 'jeunes', name: 'U15 F1', category: 'U15 Féminin • Équipe 1',
-        photo: 'images/u15f1.jpg',
-        trainings: [
-          { day: 'Mardi', time: '18h15 – 19h45', place: 'Gymnase Séméac' },
-          { day: 'Vendredi', time: '18h30 – 20h00', place: 'Gymnase Séméac' }
-        ],
-        lastResult: { status: 'win', text: 'Victoire 75 – 38 vs St-Girons Couserans', detail: 'Samedi 21/11 • Championnat' },
-        nextMatch: { date: 'Dimanche 29 Nov • 13h30', opponent: 'Valence Condom vs Séméac', place: 'Extérieur (Valence)' }
-      },
-      {
-        id: 'u15f2', pole: 'jeunes', name: 'U15 F2', category: 'U15 Féminin • Équipe 2',
-        photo: 'images/u15f2.jpg',
-        trainings: [
-          { day: 'Lundi', time: '18h30 – 19h45', place: 'Gymnase Séméac' },
-          { day: 'Mercredi', time: '17h30 – 19h00', place: 'Gymnase Séméac' }
-        ],
-        lastResult: { status: 'none', text: 'Exempt / Repos', detail: 'Week-end du 21/11' },
-        nextMatch: { date: 'Samedi 28 Nov • 15h00', opponent: 'Séméac vs Ossun', place: 'Domicile (Séméac)' }
-      },
-      {
-        id: 'u15g1', pole: 'jeunes', name: 'U15 G1', category: 'U15 Masculin • Équipe 1',
-        photo: 'images/u15g1.jpg',
-        trainings: [
-          { day: 'Mercredi', time: '16h00 – 17h30', place: 'Gymnase Séméac' },
-          { day: 'Jeudi', time: '18h15 – 19h45', place: 'Gymnase Séméac' }
-        ],
-        lastResult: { status: 'loss', text: 'Défaite 53 – 62 à Bordères', detail: 'Samedi 21/11 • Championnat' },
-        nextMatch: { date: 'Samedi 28 Nov • 17h00', opponent: 'Séméac vs Lavedan', place: 'Domicile (Séméac)' }
-      },
-      {
-        id: 'u15g2', pole: 'jeunes', name: 'U15 G2', category: 'U15 Masculin • Équipe 2',
-        photo: 'images/u15g2.jpg',
-        trainings: [
-          { day: 'Lundi', time: '18h30 – 19h45', place: 'Gymnase Séméac' },
-          { day: 'Mercredi', time: '17h30 – 19h00', place: 'Gymnase Séméac' }
-        ],
-        lastResult: { status: 'none', text: 'Exempt / Repos', detail: 'Week-end du 21/11' },
-        nextMatch: { date: 'Dimanche 29 Nov • 15h30', opponent: 'Séméac vs Ossun', place: 'Domicile (Séméac)' }
-      },
-      {
-        id: 'u18f1', pole: 'jeunes', name: 'U18 F1', category: 'U18 Féminin • Équipe 1',
-        photo: 'images/u18f1.jpg',
-        trainings: [
-          { day: 'Mardi', time: '19h45 – 21h15', place: 'Gymnase Séméac' },
-          { day: 'Jeudi', time: '19h45 – 21h15', place: 'Gymnase Séméac' }
-        ],
-        lastResult: { status: 'loss', text: 'Défaite 57 – 64 à Juillan', detail: 'Samedi 21/11 • Championnat' },
-        nextMatch: { date: 'Samedi 28 Nov • 19h00', opponent: 'Séméac vs Lavedan', place: 'Domicile (Séméac)' }
-      },
-      {
-        id: 'u18f2', pole: 'jeunes', name: 'U18 F2', category: 'U18 Féminin • Équipe 2',
+    // Base de donnees complete (Horaires 26-27 + Dernier resultat 21/11 + Prochain match 28-29/11)
+    const donneesEquipes = {
+      "U7": {
+        pole: "ecole",
+        categorie: "École de Basket",
         photo: null,
-        trainings: [
-          { day: 'Mardi', time: '19h45 – 21h15', place: 'Gymnase Séméac' },
-          { day: 'Jeudi', time: '19h45 – 21h15', place: 'Gymnase Séméac' }
-        ],
-        lastResult: { status: 'win', text: 'Victoire 56 – 41 à Lourdes', detail: 'Samedi 21/11 • Championnat' },
-        nextMatch: { date: 'Dimanche 29 Nov • 11h00', opponent: 'Séméac vs Ossun', place: 'Domicile (Séméac)' }
+        notePhoto: "Photo d'équipe U7 / Baby Basket à venir.",
+        dernierResultat: { statut: "none", badge: "Plateau", titre: "Pas de match officiel", detail: "Week-end du 21/11" },
+        prochainMatch: { badge: "Repos", titre: "Pas de match programmé", detail: "Week-end des 28–29/11" },
+        horaires: [
+          { jour: "Mardi", heure: "17h30 – 18h30", lieu: "Salle principale (Baby Basket)" }
+        ]
       },
-      {
-        id: 'u18g1', pole: 'jeunes', name: 'U18 G1', category: 'U18 Masculin • Équipe 1',
-        photo: 'images/u18g1.jpg',
-        trainings: [
-          { day: 'Mercredi', time: '19h00 – 20h30', place: 'Gymnase Séméac' },
-          { day: 'Vendredi', time: '20h00 – 21h30', place: 'Gymnase Séméac' }
-        ],
-        lastResult: { status: 'loss', text: 'Défaite 49 – 60 à Ossun', detail: 'Samedi 21/11 • Championnat' },
-        nextMatch: { date: 'Samedi 28 Nov • 16h00', opponent: 'Tarbes Union vs Séméac', place: 'Extérieur (Tarbes)' }
+      "U9 F": {
+        pole: "ecole",
+        categorie: "École de Basket",
+        photo: "images/u9-f.jpg",
+        dernierResultat: { statut: "loss", badge: "Défaite", titre: "Séméac 1 – 3 J.A.B", detail: "Domicile • 21/11 à 10h00" },
+        prochainMatch: { badge: "Domicile", titre: "vs UAL Basket", detail: "Samedi 28/11 à 9h30" },
+        horaires: [
+          { jour: "Mercredi", heure: "15h30 – 16h30", lieu: "Salle principale (avec U11 F)" },
+          { jour: "Jeudi", heure: "18h00 – 19h00", lieu: "Salle principale" }
+        ]
       },
-
-      // POLE SENIORS
-      {
-        id: 'sf', pole: 'seniors', name: 'Seniors Filles (SF)', category: 'Seniors Féminin',
-        photo: 'images/sf.jpg',
-        trainings: [
-          { day: 'Mardi', time: '20h00 – 21h30', place: 'Gymnase Séméac' },
-          { day: 'Vendredi', time: '20h00 – 21h30', place: 'Gymnase Séméac' }
-        ],
-        lastResult: { status: 'loss', text: 'Défaite 50 – 53 vs BC Ossunois', detail: 'Dimanche 22/11 • Championnat' },
-        nextMatch: { date: 'Samedi 28 Nov • 21h00', opponent: 'Séméac vs Salies du Salat', place: 'Domicile (Séméac)' }
+      "U9 G": {
+        pole: "ecole",
+        categorie: "École de Basket",
+        photo: "images/u9-g.jpg",
+        dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 4 – 0 Tarbes", detail: "Extérieur • 21/11 à 12h00" },
+        prochainMatch: { badge: "Repos", titre: "Pas de match programmé", detail: "Week-end des 28–29/11" },
+        horaires: [
+          { jour: "Mercredi", heure: "14h00 – 15h30", lieu: "Salle principale (avec U11 G)" },
+          { jour: "Vendredi", heure: "17h30 – 18h30", lieu: "Salle principale (avec U11 G)" }
+        ]
       },
-      {
-        id: 'sg1', pole: 'seniors', name: 'Seniors Garçons 1 (SG1)', category: 'Seniors Masculin • Équipe 1',
-        photo: 'images/sg1.jpg',
-        trainings: [
-          { day: 'Mardi', time: '21h15 – 22h45', place: 'Gymnase Séméac' },
-          { day: 'Jeudi', time: '21h15 – 22h45', place: 'Gymnase Séméac' }
-        ],
-        lastResult: { status: 'loss', text: 'Défaite 74 – 82 vs Stade Toulousain', detail: 'Samedi 21/11 • Championnat' },
-        nextMatch: { date: 'Samedi 28 Nov • 20h00', opponent: 'Jégun vs Séméac', place: 'Extérieur (Jégun)' }
+      "U11 F": {
+        pole: "ecole",
+        categorie: "École de Basket",
+        photo: "images/u11-f.jpg",
+        dernierResultat: { statut: "loss", badge: "Défaite", titre: "Séméac 0 – 20 TBF", detail: "Extérieur • 21/11 à 10h30" },
+        prochainMatch: { badge: "Extérieur", titre: "vs TBF (Tarbes Basket Féminin)", detail: "Samedi 28/11 à 11h00" },
+        horaires: [
+          { jour: "Mercredi", heure: "15h30 – 16h30", lieu: "Salle principale (avec U9 F)" },
+          { jour: "Jeudi", heure: "17h30 – 19h00", lieu: "Salle principale" }
+        ]
       },
-      {
-        id: 'sg2', pole: 'seniors', name: 'Seniors Garçons 2 (SG2)', category: 'Seniors Masculin • Équipe 2',
-        photo: 'images/sg2.jpg',
-        trainings: [
-          { day: 'Lundi', time: '20h30 – 22h00', place: 'Gymnase Séméac' },
-          { day: 'Mercredi', time: '20h30 – 22h00', place: 'Gymnase Séméac' }
-        ],
-        lastResult: { status: 'win', text: 'Victoire 82 – 64 vs VPB', detail: 'Samedi 21/11 • Championnat' },
-        nextMatch: { date: 'Samedi 28 Nov • 20h00', opponent: 'Coteaux du Luy vs Séméac', place: 'Extérieur (Monségur)' }
+      "U11 G": {
+        pole: "ecole",
+        categorie: "École de Basket",
+        photo: "images/u11-g.jpg",
+        dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 46 – 40 Tarbes", detail: "Domicile • 21/11 à 11h00" },
+        prochainMatch: { badge: "Domicile", titre: "vs CAP Basket", detail: "Samedi 28/11 à 9h30" },
+        horaires: [
+          { jour: "Mercredi", heure: "14h00 – 15h30", lieu: "Salle principale (avec U9 G)" },
+          { jour: "Vendredi", heure: "17h30 – 18h30", lieu: "Salle principale (avec U9 G)" }
+        ]
       },
-
-      // POLE ECOLE DE BASKET (U7 - U11)
-      {
-        id: 'u7', pole: 'ecole', name: 'Baby Basket (U7)', category: 'École de Basket • Éveil',
-        photo: 'images/u7.jpg',
-        trainings: [
-          { day: 'Mercredi', time: '10h30 – 11h30', place: 'Gymnase Séméac' }
-        ],
-        lastResult: { status: 'none', text: 'Plateaux & Ateliers ludiques', detail: 'École Française de MiniBasket' },
-        nextMatch: { date: 'Selon calendrier Comité 65', opponent: 'Plateaux Mini-Basket U7', place: 'Départemental' }
+      "U13 G": {
+        pole: "jeunes",
+        categorie: "Pôle Jeunes",
+        photo: "images/u13-g.jpg",
+        dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 79 – 46 Adversaire", detail: "Extérieur • 21/11 à 14h00" },
+        prochainMatch: { badge: "Domicile", titre: "vs Auch Basket Club", detail: "Samedi 28/11 à 11h00" },
+        horaires: [
+          { jour: "Mardi", heure: "17h30 – 19h00", lieu: "Salle principale (U13G1)" },
+          { jour: "Jeudi", heure: "17h30 – 18h30", lieu: "Collège (U13G1)" }
+        ]
       },
-      {
-        id: 'u9', pole: 'ecole', name: 'Mini-Poussins (U9)', category: 'École de Basket • U9',
-        photo: 'images/u9.jpg',
-        trainings: [
-          { day: 'Mercredi', time: '13h30 – 14h30', place: 'Gymnase Séméac' },
-          { day: 'Samedi', time: '10h00 – 11h15', place: 'Gymnase Séméac' }
-        ],
-        lastResult: { status: 'none', text: 'Plateaux Mini-Basket', detail: 'École Française de MiniBasket' },
-        nextMatch: { date: 'Samedi matin (selon convocation)', opponent: 'Plateau U9 Comité 65', place: 'Séméac / Extérieur' }
+      "U13 F": {
+        pole: "jeunes",
+        categorie: "Pôle Jeunes",
+        photo: "images/u13-f.jpg",
+        dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 54 – 32 BC Lavedan", detail: "Extérieur • 21/11 à 13h00" },
+        prochainMatch: { badge: "Domicile", titre: "vs BC Condom", detail: "Samedi 28/11 à 13h00" },
+        horaires: [
+          { jour: "Lundi", heure: "17h30 – 19h00", lieu: "Salle principale (avec U15 F)" },
+          { jour: "Jeudi", heure: "18h30 – 19h30", lieu: "Collège" }
+        ]
       },
-      {
-        id: 'u11', pole: 'ecole', name: 'Poussins (U11)', category: 'École de Basket • U11',
-        photo: 'images/u11.jpg',
-        trainings: [
-          { day: 'Mercredi', time: '13h30 – 14h30', place: 'Gymnase Séméac' },
-          { day: 'Vendredi', time: '17h00 – 18h15', place: 'Gymnase Séméac' }
-        ],
-        lastResult: { status: 'none', text: 'Rencontres U11', detail: 'École Française de MiniBasket' },
-        nextMatch: { date: 'Samedi (selon convocation)', opponent: 'Plateau / Rencontre U11', place: 'Séméac / Extérieur' }
+      "U15 G1": {
+        pole: "jeunes",
+        categorie: "Pôle Jeunes",
+        photo: "images/u15-g1.jpg",
+        dernierResultat: { statut: "none", badge: "Repos", titre: "Exempt le 21/11", detail: "Aucun score enregistré le 21/11" },
+        prochainMatch: { badge: "Extérieur", titre: "vs Ossun Basket", detail: "Samedi 28/11 à 12h00" },
+        horaires: [
+          { jour: "Mercredi", heure: "18h00 – 19h30", lieu: "Salle principale (avec U15 G2)" },
+          { jour: "Vendredi", heure: "17h30 – 18h45", lieu: "Collège" }
+        ]
+      },
+      "U15 G2": {
+        pole: "jeunes",
+        categorie: "Pôle Jeunes",
+        photo: "images/u15-g2.jpg",
+        dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 61 – 53 Lourdes", detail: "Domicile • 21/11 à 14h30" },
+        prochainMatch: { badge: "Extérieur", titre: "vs Piranhas Basket", detail: "Samedi 28/11 à 15h30" },
+        horaires: [
+          { jour: "Lundi", heure: "19h00 – 20h00", lieu: "Salle principale" },
+          { jour: "Mercredi", heure: "18h00 – 19h30", lieu: "Salle principale (avec U15 G1)" }
+        ]
+      },
+      "U15 F": {
+        pole: "jeunes",
+        categorie: "Pôle Jeunes",
+        photo: "images/u15-f.jpg",
+        dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 61 – 57 Vicoise", detail: "Extérieur • 21/11 à 15h00" },
+        prochainMatch: { badge: "Domicile", titre: "vs Basket Club", detail: "Samedi 28/11 à 17h00" },
+        horaires: [
+          { jour: "Lundi", heure: "17h30 – 19h00", lieu: "Salle principale (avec U13 F)" },
+          { jour: "Jeudi", heure: "19h30 – 20h30", lieu: "Collège" }
+        ]
+      },
+      "U18 G1": {
+        pole: "jeunes",
+        categorie: "Pôle Jeunes",
+        photo: "images/u18-g1.jpg",
+        dernierResultat: { statut: "none", badge: "Repos", titre: "Exempt le 21/11", detail: "Aucun score enregistré le 21/11" },
+        prochainMatch: { badge: "Domicile", titre: "vs ASLB", detail: "Dimanche 29/11 à 13h00" },
+        horaires: [
+          { jour: "Lundi", heure: "20h00 – 21h30", lieu: "Salle principale (avec U18 G2 + SG2)" },
+          { jour: "Mardi", heure: "19h00 – 21h00", lieu: "Salle principale (avec SG1 + SG2)" },
+          { jour: "Mercredi", heure: "17h00 – 19h00", lieu: "Pradeau La Sède (avec U18 G2)" },
+          { jour: "Vendredi", heure: "19h30 – 20h30", lieu: "Salle principale" }
+        ]
+      },
+      "U18 G2": {
+        pole: "jeunes",
+        categorie: "Pôle Jeunes",
+        photo: "images/u18-g2.jpg",
+        dernierResultat: { statut: "none", badge: "Repos", titre: "Exempt le 21/11", detail: "Aucun score enregistré le 21/11" },
+        prochainMatch: { badge: "Domicile", titre: "vs Astro BC Toulouse", detail: "Dimanche 29/11 à 11h00" },
+        horaires: [
+          { jour: "Lundi", heure: "20h00 – 21h30", lieu: "Salle principale (avec U18 G1 + SG2)" },
+          { jour: "Mercredi", heure: "17h00 – 19h00", lieu: "Pradeau La Sède (avec U18 G1)" },
+          { jour: "Vendredi", heure: "18h30 – 19h30", lieu: "Salle principale" }
+        ]
+      },
+      "U18 G3": {
+        pole: "jeunes",
+        categorie: "Pôle Jeunes",
+        photo: "images/u18-g3.jpg",
+        dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 68 – 40 Pamiers", detail: "Extérieur • 21/11 à 14h30" },
+        prochainMatch: { badge: "Domicile", titre: "vs ASM Basket", detail: "Samedi 28/11 à 15h00" },
+        horaires: [
+          { jour: "Lundi", heure: "19h30 – 21h00", lieu: "Usine Tarbes" },
+          { jour: "Jeudi", heure: "19h00 – 20h30", lieu: "Salle principale" }
+        ]
+      },
+      "U18 F": {
+        pole: "jeunes",
+        categorie: "Pôle Jeunes",
+        photo: null,
+        notePhoto: "Photo d'équipe U18 F à venir.",
+        dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 80 – 61 UAL Basket", detail: "Domicile • 21/11 à 16h30" },
+        prochainMatch: { badge: "Repos", titre: "Pas de match programmé", detail: "Week-end des 28–29/11" },
+        horaires: [
+          { jour: "Lundi", heure: "19h00 – 20h30", lieu: "Collège ou Usine (avec SF1)" },
+          { jour: "Mercredi", heure: "16h30 – 18h00", lieu: "Salle principale" },
+          { jour: "Vendredi", heure: "18h45 – 20h00", lieu: "Collège" }
+        ]
+      },
+      "SG 1": {
+        pole: "seniors",
+        categorie: "Pôle Seniors",
+        photo: "images/sg1.jpg",
+        dernierResultat: { statut: "none", badge: "Repos", titre: "Exempt le 21/11", detail: "Aucun score enregistré le 21/11" },
+        prochainMatch: { badge: "Extérieur", titre: "vs Basket Club Léguevinois", detail: "Samedi 28/11 à 20h00" },
+        horaires: [
+          { jour: "Mardi", heure: "19h00 – 21h00", lieu: "Salle principale (avec SG2 + U18 G1)" },
+          { jour: "Vendredi", heure: "20h30 – 22h00", lieu: "Salle principale" }
+        ]
+      },
+      "SG 2": {
+        pole: "seniors",
+        categorie: "Pôle Seniors",
+        photo: null,
+        notePhoto: "Photo d'équipe SG 2 à venir.",
+        dernierResultat: { statut: "none", badge: "Repos", titre: "Exempt le 21/11", detail: "Aucun score enregistré le 21/11" },
+        prochainMatch: { badge: "Domicile", titre: "vs Hornets Basket", detail: "Samedi 28/11 à 20h30" },
+        horaires: [
+          { jour: "Lundi", heure: "20h00 – 21h30", lieu: "Salle principale (avec U18 G1 + U18 G2)" },
+          { jour: "Mardi", heure: "19h00 – 21h00", lieu: "Salle principale (avec SG1 + U18 G1)" },
+          { jour: "Mercredi", heure: "19h30 – 21h00", lieu: "Salle principale" }
+        ]
+      },
+      "SF": {
+        pole: "seniors",
+        categorie: "Pôle Seniors",
+        photo: "images/sf.jpg",
+        dernierResultat: { statut: "none", badge: "Repos", titre: "Exempt le 21/11", detail: "Aucun score enregistré le 21/11" },
+        prochainMatch: { badge: "Domicile", titre: "vs J.A.B Basket (SF1)", detail: "Dimanche 29/11 à 15h30" },
+        horaires: [
+          { jour: "Lundi", heure: "19h00 – 20h30", lieu: "Collège ou Usine (avec U18 F)" },
+          { jour: "Jeudi", heure: "20h30 – 22h00", lieu: "Salle principale (SF1)" }
+        ]
       }
-    ];
+    };
 
-    let currentPole = 'jeunes';
-    let currentTeamId = 'u13f1';
+    const polesMap = {
+      "jeunes": ["U13 G", "U13 F", "U15 G1", "U15 G2", "U15 F", "U18 G1", "U18 G2", "U18 G3", "U18 F"],
+      "seniors": ["SG 1", "SG 2", "SF"],
+      "ecole": ["U7", "U9 F", "U9 G", "U11 F", "U11 G"]
+    };
 
-    const poleButtons = document.querySelectorAll('.pole-btn');
-    const teamPillsContainer = document.getElementById('team-pills');
-    const rosterDisplay = document.getElementById('roster-display');
+    // Bouton "Notre salle"
+    const btnSalle = document.getElementById('btn-salle');
+    const panelSalle = document.getElementById('panel-salle');
+    btnSalle.addEventListener('click', () => {
+      const isOpen = panelSalle.classList.toggle('open');
+      btnSalle.setAttribute('aria-expanded', isOpen);
+      btnSalle.textContent = isOpen ? 'Masquer la photo de notre salle' : 'Afficher la photo de notre salle';
+    });
 
-    function renderTeamPills() {
-      const filtered = TEAMS_DATA.filter(t => t.pole === currentPole);
-      if (!filtered.some(t => t.id === currentTeamId)) {
-        currentTeamId = filtered[0].id;
-      }
-
-      teamPillsContainer.innerHTML = filtered.map(team => `
-        <button type="button" class="team-pill ${team.id === currentTeamId ? 'active' : ''}" data-team="${team.id}">
-          ${team.name}
-        </button>
-      `).join('');
-
-      teamPillsContainer.querySelectorAll('.team-pill').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentTeamId = btn.dataset.team;
-          renderTeamPills();
-          renderRosterCard();
-        });
-      });
-    }
-
-    function renderRosterCard() {
-      const team = TEAMS_DATA.find(t => t.id === currentTeamId);
+    function renderTeamCard(teamName) {
+      const container = document.getElementById('roster-display');
+      const team = donneesEquipes[teamName];
       if (!team) return;
 
-      const statusBadge =
-        team.lastResult.status === 'win'
-          ? '<span class="pill-status pill-win">Victoire</span>'
-          : team.lastResult.status === 'loss'
-            ? '<span class="pill-status pill-loss">Défaite</span>'
-            : '<span class="pill-status pill-none">Info</span>';
+      const mediaHtml = team.photo
+        ? `<img src="${team.photo}" alt="Équipe ${teamName}">`
+        : `<div class="roster-no-photo">${team.notePhoto || "Photo à venir."}</div>`;
 
-      const photoHtml = team.photo
-        ? `<img src="${team.photo}" alt="Équipe ${team.name} - Séméac Olympique Basket">`
-        : `<div class="roster-no-photo">Photo officielle ${team.name} à venir</div>`;
+      let resBadgeClass = 'pill-none';
+      if (team.dernierResultat.statut === 'win') resBadgeClass = 'pill-win';
+      if (team.dernierResultat.statut === 'loss') resBadgeClass = 'pill-loss';
 
-      const trainingsHtml = team.trainings.map(tr => `
-        <div class="training-row">
-          <strong>${tr.day}</strong>
-          <span class="training-time">${tr.time}</span>
-          <span class="training-place">${tr.place}</span>
-        </div>
-      `).join('');
-
-      rosterDisplay.innerHTML = `
-        <article class="roster-card">
-          <div class="roster-media">
-            <span class="roster-badge-overlay">Effectif 2026–2027</span>
-            ${photoHtml}
+      let trainingsHtml = '<div class="training-list">';
+      team.horaires.forEach(h => {
+        trainingsHtml += `
+          <div class="training-row">
+            <strong>${h.jour}</strong>
+            <span class="training-time">${h.heure}</span>
+            <span class="training-place">${h.lieu}</span>
           </div>
+        `;
+      });
+      trainingsHtml += '</div>';
+
+      container.innerHTML = `
+        <div class="roster-card">
+          <div class="roster-media">
+            <span class="roster-badge-overlay">${team.categorie}</span>
+            ${mediaHtml}
+          </div>
+
           <div class="roster-body">
             <div>
               <div class="roster-title-row">
-                <h3>${team.name}</h3>
-                <span class="roster-cat-tag">${team.category}</span>
+                <h3>${teamName}</h3>
+                <span class="roster-cat-tag">Saison 2026–2027</span>
               </div>
 
-              <div class="matchday-grid" style="margin-top: 1.25rem;">
+              <!-- DERNIER RESULTAT & PROCHAIN MATCH -->
+              <div class="matchday-grid" style="margin-top: 1.15rem;">
                 <div class="match-box">
                   <div class="match-box-label">
                     <span>Dernier résultat</span>
-                    ${statusBadge}
+                    <span class="pill-status ${resBadgeClass}">${team.dernierResultat.badge}</span>
                   </div>
-                  <div class="match-main-info">${team.lastResult.text}</div>
-                  <div class="match-sub-info">${team.lastResult.detail}</div>
+                  <div class="match-main-info">${team.dernierResultat.titre}</div>
+                  <div class="match-sub-info">${team.dernierResultat.detail}</div>
                 </div>
 
                 <div class="match-box">
                   <div class="match-box-label">
                     <span>Prochain match</span>
-                    <span class="pill-status pill-next">À venir</span>
+                    <span class="pill-status pill-next">${team.prochainMatch.badge}</span>
                   </div>
-                  <div class="match-main-info">${team.nextMatch.opponent}</div>
-                  <div class="match-sub-info">${team.nextMatch.date} • ${team.nextMatch.place}</div>
+                  <div class="match-main-info">${team.prochainMatch.titre}</div>
+                  <div class="match-sub-info">${team.prochainMatch.detail}</div>
                 </div>
               </div>
             </div>
 
+            <!-- HORAIRES ENTRAINEMENTS -->
             <div class="training-block">
               <h4>Créneaux d'entraînement</h4>
-              <div class="training-list">
-                ${trainingsHtml}
-              </div>
+              ${trainingsHtml}
             </div>
           </div>
-        </article>
+        </div>
       `;
     }
 
-    poleButtons.forEach(btn => {
+    function selectPole(poleKey, defaultTeam) {
+      const pillsContainer = document.getElementById('team-pills');
+      const teams = polesMap[poleKey] || [];
+      const activeTeam = defaultTeam || teams[0];
+
+      pillsContainer.innerHTML = teams.map(t => `
+        <button class="team-pill ${t === activeTeam ? 'active' : ''}" data-team="${t}">${t}</button>
+      `).join('');
+
+      pillsContainer.querySelectorAll('.team-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          pillsContainer.querySelectorAll('.team-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderTeamCard(btn.dataset.team);
+        });
+      });
+
+      renderTeamCard(activeTeam);
+    }
+
+    document.querySelectorAll('#pole-selector .pole-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        poleButtons.forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('#pole-selector .pole-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        currentPole = btn.dataset.pole;
-        renderTeamPills();
-        renderRosterCard();
+        selectPole(btn.dataset.pole);
       });
     });
 
-    // INITIALISATION DU ROSTER AU CHARGEMENT
-    renderTeamPills();
-    renderRosterCard();
 
-    // TROMBINOSCOPE — LE COEUR DU CLUB (23 MEMBRES)
-    const TROMBI_DATA = [
-      // CO-PRESIDENTS (3)
-      { name: 'Philippe', role: 'Co-Président', pole: 'presidence', badge: 'Co-Président', photo: 'images/trombi/philippe.png' },
-      { name: 'Manon', role: 'Co-Présidente', pole: 'presidence', badge: 'Co-Présidente', photo: 'images/trombi/manon.png' },
-      { name: 'Yann', role: 'Co-Président', pole: 'presidence', badge: 'Co-Président', photo: 'images/trombi/yann.png' },
-
-      // DIRIGEANT(E)S (20)
-      { name: 'Sylvain', role: 'Dirigeant', pole: 'dirigeants', badge: 'Dirigeant(e)', photo: 'images/trombi/sylvain.png' },
-      { name: 'Nathalie', role: 'Dirigeante', pole: 'dirigeants', badge: 'Dirigeant(e)', photo: 'images/trombi/nathalie.png' },
-      { name: 'Séverine', role: 'Dirigeante', pole: 'dirigeants', badge: 'Dirigeant(e)', photo: 'images/trombi/severine.png' },
-      { name: 'Guillaume', role: 'Dirigeant', pole: 'dirigeants', badge: 'Dirigeant(e)', photo: 'images/trombi/guillaume.png' },
-      { name: 'Laure', role: 'Dirigeante', pole: 'dirigeants', badge: 'Dirigeant(e)', photo: 'images/trombi/laure.png' },
-      { name: 'Magali', role: 'Dirigeante', pole: 'dirigeants', badge: 'Dirigeant(e)', photo: 'images/trombi/magali.png' },
-      { name: 'Claire', role: 'Dirigeante', pole: 'dirigeants', badge: 'Dirigeant(e)', photo: 'images/trombi/claire.png' },
-      { name: 'Hervé', role: 'Dirigeant', pole: 'dirigeants', badge: 'Dirigeant(e)', photo: 'images/trombi/herve.png' },
-      { name: 'Marion', role: 'Dirigeante', pole: 'dirigeants', badge: 'Dirigeant(e)', photo: 'images/trombi/marion.png' },
-      { name: 'Cédric', role: 'Dirigeant', pole: 'dirigeants', badge: 'Dirigeant(e)', photo: 'images/trombi/cedric.png' },
-      { name: 'Damien', role: 'Dirigeant', pole: 'dirigeants', badge: 'Dirigeant(e)', photo: 'images/trombi/damien.png' },
-      { name: 'Cécile', role: 'Dirigeante', pole: 'dirigeants', badge: 'Dirigeant(e)', photo: 'images/trombi/cecile.png' },
-      { name: 'Sébastien', role: 'Dirigeant', pole: 'dirigeants', badge: 'Dirigeant(e)', photo: 'images/trombi/sebastien.png' },
-      { name: 'Karine', role: 'Dirigeante', pole: 'dirigeants', badge: 'Dirigeant(e)', photo: 'images/trombi/karine.png' },
-      { name: 'Léna', role: 'Dirigeante', pole: 'dirigeants', badge: 'Dirigeant(e)', photo: 'images/trombi/lena.png' },
-      { name: 'Baptiste', role: 'Dirigeant', pole: 'dirigeants', badge: 'Dirigeant(e)', photo: 'images/trombi/baptiste.png' },
-      { name: 'Chloé', role: 'Dirigeante', pole: 'dirigeants', badge: 'Dirigeant(e)', photo: 'images/trombi/chloe.png' },
-      { name: 'Julien', role: 'Dirigeant', pole: 'dirigeants', badge: 'Dirigeant(e)', photo: 'images/trombi/julien.png' },
-      { name: 'Stéphanie', role: 'Dirigeante', pole: 'dirigeants', badge: 'Dirigeant(e)', photo: 'images/trombi/stephanie.png' },
-      { name: 'Maxime', role: 'Dirigeant', pole: 'dirigeants', badge: 'Dirigeant(e)', photo: 'images/trombi/maxime.png' }
+    // Données du Trombinoscope (Le Coeur du Club - Saison 2026-2027)
+    const membresClub = [
+      { nom: "Philippe", role: "Co - Président", pole: "copresidents", poleLabel: "Co-Président", photo: "images/trombi-philippe.jpg" },
+      { nom: "Manon", role: "Co - Présidente", pole: "copresidents", poleLabel: "Co-Présidente", photo: "images/trombi-manon.jpg" },
+      { nom: "Yann", role: "Co - Président", pole: "copresidents", poleLabel: "Co-Président", photo: "images/trombi-yann.jpg" },
+      { nom: "Gérard", role: "Vice - Président", pole: "bureau", poleLabel: "Bureau", photo: "images/trombi-gerard.jpg" },
+      { nom: "Pierre", role: "Trésorier", pole: "bureau", poleLabel: "Bureau", photo: "images/trombi-pierre.jpg" },
+      { nom: "Christine", role: "Trésorière adjointe", pole: "bureau", poleLabel: "Bureau", photo: "images/trombi-christine.jpg" },
+      { nom: "Céline", role: "Secrétaire", pole: "bureau", poleLabel: "Bureau", photo: "images/trombi-celine.jpg" },
+      { nom: "Marine", role: "Secrétaire adjointe", pole: "bureau", poleLabel: "Bureau", photo: "images/trombi-marine.jpg" },
+      { nom: "Rémi", role: "Resp. technique", pole: "bureau", poleLabel: "Technique", photo: "images/trombi-remi-tech.jpg" },
+      { nom: "Clément", role: "Resp. tech. adjoint", pole: "bureau", poleLabel: "Technique", photo: "images/trombi-clement.jpg" },
+      { nom: "Delphine", role: "Dirigeante", pole: "dirigeants", poleLabel: "Dirigeante", photo: "images/trombi-delphine.jpg" },
+      { nom: "Anne-Marie", role: "Dirigeante", pole: "dirigeants", poleLabel: "Dirigeante", photo: "images/trombi-anne-marie.jpg" },
+      { nom: "Patricia", role: "Dirigeante", pole: "dirigeants", poleLabel: "Dirigeante", photo: "images/trombi-patricia.jpg" },
+      { nom: "Yannick", role: "Dirigeant", pole: "dirigeants", poleLabel: "Dirigeant", photo: "images/trombi-yannick.jpg" },
+      { nom: "Xavier", role: "Dirigeant", pole: "dirigeants", poleLabel: "Dirigeant", photo: "images/trombi-xavier.jpg" },
+      { nom: "Jérôme", role: "Dirigeant", pole: "dirigeants", poleLabel: "Dirigeant", photo: "images/trombi-jerome.jpg" },
+      { nom: "Fabrice", role: "Dirigeant", pole: "dirigeants", poleLabel: "Dirigeant", photo: "images/trombi-fabrice.jpg" },
+      { nom: "Véronique", role: "Dirigeante", pole: "dirigeants", poleLabel: "Dirigeante", photo: "images/trombi-veronique.jpg" },
+      { nom: "Sarah", role: "Dirigeante", pole: "dirigeants", poleLabel: "Dirigeante", photo: "images/trombi-sarah.jpg" },
+      { nom: "Charlie", role: "Dirigeant", pole: "dirigeants", poleLabel: "Dirigeant", photo: "images/trombi-charlie.jpg" },
+      { nom: "Mélanie", role: "Dirigeante", pole: "dirigeants", poleLabel: "Dirigeante", photo: "images/trombi-melanie.jpg" },
+      { nom: "Sylvie", role: "Dirigeante", pole: "dirigeants", poleLabel: "Dirigeante", photo: "images/trombi-sylvie.jpg" },
+      { nom: "Maurice", role: "Dirigeant", pole: "dirigeants", poleLabel: "Dirigeant", photo: "images/trombi-maurice.jpg" }
     ];
 
-    const trombiGrid = document.getElementById('trombi-grid');
-    const trombiTabs = document.querySelectorAll('.trombi-tab');
-
-    function renderTrombi(filter = 'all') {
-      const list = filter === 'all' ? TROMBI_DATA : TROMBI_DATA.filter(m => m.pole === filter);
-      trombiGrid.innerHTML = list.map(member => `
+    function renderTrombi(filter = "all") {
+      const grid = document.getElementById("trombi-grid");
+      if (!grid) return;
+      const list = filter === "all" ? membresClub : membresClub.filter(m => m.pole === filter);
+      grid.innerHTML = list.map(m => `
         <article class="trombi-card">
           <div class="trombi-photo-wrap">
-            <span class="trombi-pole-chip">${member.badge}</span>
-            <img src="${member.photo}" alt="${member.name} — ${member.role} Séméac Olympique Basket" loading="lazy">
+            <span class="trombi-pole-chip">${m.poleLabel}</span>
+            <img src="${m.photo}" alt="${m.nom} — ${m.role}" loading="lazy">
           </div>
           <div class="trombi-info">
-            <div class="trombi-name">${member.name}</div>
-            <div class="trombi-role">${member.role}</div>
+            <div class="trombi-name">${m.nom}</div>
+            <div class="trombi-role">${m.role}</div>
           </div>
         </article>
-      `).join('');
+      `).join("");
     }
 
-    trombiTabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        trombiTabs.forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        renderTrombi(tab.dataset.filter);
+    document.querySelectorAll("#trombi-filters .trombi-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#trombi-filters .trombi-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderTrombi(btn.dataset.filter);
       });
     });
 
-    renderTrombi('all');
+    renderTrombi("all");
 
-    // TOGGLE NOTRE SALLE
-    const btnSalle = document.getElementById('btn-salle');
-    const salleDrawer = document.getElementById('salle-drawer');
-    if (btnSalle && salleDrawer) {
-      btnSalle.addEventListener('click', () => {
-        const isOpen = salleDrawer.classList.toggle('open');
-        btnSalle.textContent = isOpen ? 'Masquer notre salle' : 'Afficher notre salle';
+    // Initialisation par defaut : Pole Jeunes -> U13 G
+    selectPole('jeunes', 'U13 G');
+
+    // Chargement dynamique Planning & Resultats depuis Supabase Storage
+    const SUPABASE_URL = 'https://eoiappvukpazvrdbgucr.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_10CxD1Th9r8PaO2OcnDgzw_fOM22T75';
+
+    const WEEKEND_POSTERS = [
+      'planning-weekend-1.jpeg',
+      'planning-weekend-2.jpeg',
+      'planning-weekend-3.jpeg'
+    ];
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function isImageFile(item) {
+      return item && item.id !== null && /\.(jpg|jpeg|png|webp|gif)$/i.test(item.name || '');
+    }
+
+    function parseResultsFolder(name) {
+      const frenchDate = name.match(/^(\d{2})-(\d{2})-(\d{4})$/);
+      const isoDate = name.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!frenchDate && !isoDate) return null;
+
+      const [day, month, year] = frenchDate ? frenchDate.slice(1) : isoDate.slice(1).reverse();
+      return { name, dateLabel: `${day}-${month}-${year}`, sortKey: `${year}-${month}-${day}` };
+    }
+
+    function publicStorageUrl(bucket, path, version) {
+      const encodedPath = path.split('/').map(encodeURIComponent).join('/');
+      const v = version ? `?v=${encodeURIComponent(version)}` : '';
+      return `${SUPABASE_URL}/storage/v1/object/public/${bucket}/${encodedPath}${v}`;
+    }
+
+    async function listSupabaseBucket(bucket, prefix = '') {
+      const res = await fetch(`${SUPABASE_URL}/storage/v1/object/list/${bucket}`, {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Authorization': `Bearer ${SUPABASE_KEY}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          prefix,
+          limit: 100,
+          offset: 0,
+          sortBy: { column: 'name', order: 'asc' }
+        }),
+        cache: 'no-store'
+      });
+      if (!res.ok) throw new Error(`Supabase ${bucket} ${res.status}`);
+      return res.json();
+    }
+
+    function loadStorageImage(bucket, path, version, alt) {
+      return new Promise(resolve => {
+        const image = new Image();
+        image.alt = alt;
+        image.onload = () => resolve(image);
+        image.onerror = () => resolve(null);
+        image.src = publicStorageUrl(bucket, path, version);
       });
     }
 
-    // MENU BURGER MOBILE
-    const burgerBtn = document.getElementById('burger-btn');
-    const mobileDrawer = document.getElementById('mobile-drawer');
-
-    if (burgerBtn && mobileDrawer) {
-      burgerBtn.addEventListener('click', () => {
-        const isOpen = mobileDrawer.classList.toggle('open');
-        burgerBtn.classList.toggle('open', isOpen);
-        burgerBtn.setAttribute('aria-expanded', isOpen);
-        document.body.style.overflow = isOpen ? 'hidden' : '';
+    function showSection(id) {
+      document.getElementById(id).hidden = false;
+      document.querySelectorAll(`a[href="#${id}"]`).forEach(link => {
+        link.hidden = false;
       });
+    }
 
-      mobileDrawer.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-          mobileDrawer.classList.remove('open');
-          burgerBtn.classList.remove('open');
-          burgerBtn.setAttribute('aria-expanded', 'false');
-          document.body.style.overflow = '';
+    async function renderTrainingPlanning(file) {
+      const image = await loadStorageImage('planning', file.name, file.updated_at || file.created_at, 'Planning des entraînements 2026-2027');
+      if (!image) return;
+
+      document.getElementById('training-planning-frame').append(image);
+      showSection('planning');
+    }
+
+    async function renderWeekendPlanning(files) {
+      const cards = await Promise.all(WEEKEND_POSTERS.map(async name => {
+        const file = files.find(item => item.name === name) ?? { name };
+        const image = await loadStorageImage('planning', file.name, file.updated_at || file.created_at, 'Planning du weekend');
+        if (!image) return null;
+
+        const card = document.createElement('div');
+        card.className = 'poster-card';
+        card.append(image);
+        return card;
+      }));
+
+      const visibleCards = cards.filter(Boolean);
+      if (visibleCards.length === 0) return;
+
+      document.getElementById('we-grid').append(...visibleCards);
+      showSection('planning-weekend');
+    }
+
+    async function loadPlanningFromSupabase() {
+      const images = await listSupabaseBucket('planning')
+        .then(items => items.filter(isImageFile))
+        .catch(() => []);
+      const trainingFilename = 'planning.png';
+      const trainingFile = images.find(file => file.name === trainingFilename) ?? { name: trainingFilename };
+      // Les URL publiques restent accessibles même si le bucket ne permet pas le listage.
+      await Promise.all([renderTrainingPlanning(trainingFile), renderWeekendPlanning(images)]);
+    }
+
+    const resultsCache = new Map();
+
+    async function loadResultsImages({ name, dateLabel }) {
+      if (resultsCache.has(name)) return resultsCache.get(name);
+
+      const items = await listSupabaseBucket('resultats', name);
+      const files = items.filter(item => {
+        if (!item?.id || !item.name) return false;
+        const type = item.metadata?.mimetype?.toLowerCase();
+        return !type || type === 'application/octet-stream' || type.startsWith('image/');
+      }).sort((a, b) => (a.created_at || '').localeCompare(b.created_at || ''));
+
+      const images = await Promise.all(files.map(file => loadStorageImage(
+        'resultats', `${name}/${file.name}`, file.updated_at || file.created_at,
+        `Résultats du week-end ${dateLabel}`
+      )));
+      const loaded = images.filter(Boolean);
+      resultsCache.set(name, loaded);
+      return loaded;
+    }
+
+    function renderResultsFolder({ dateLabel }, images) {
+      const cards = images.map(image => {
+        const card = document.createElement('div');
+        card.className = 'result-card-light';
+        card.append(image);
+        return card;
+      });
+      document.getElementById('results-grid').replaceChildren(...cards);
+      document.getElementById('results-kicker').textContent = `Scores officiels • Week-end du ${dateLabel}`;
+    }
+
+    function renderResultsArchives(folders) {
+      if (folders.length < 2) return;
+      const archiveBar = document.getElementById('results-archive-bar');
+      archiveBar.style.display = 'flex';
+      archiveBar.innerHTML = `
+        <span class="results-archive-label">Archives :</span>
+        ${folders.map((folder, idx) => `
+          <button type="button" class="archive-pill ${idx === 0 ? 'active' : ''}">
+            ${escapeHtml(folder.dateLabel)}${idx === 0 ? ' (Dernier)' : ''}
+          </button>
+        `).join('')}
+      `;
+
+      let selection = 0;
+      archiveBar.querySelectorAll('.archive-pill').forEach((button, idx) => {
+        button.addEventListener('click', async () => {
+          const request = ++selection;
+          const folder = folders[idx];
+          const images = await loadResultsImages(folder).catch(() => null);
+          if (request !== selection || !images) return;
+          if (images.length === 0) {
+            button.remove();
+            if (archiveBar.querySelectorAll('.archive-pill').length === 1) archiveBar.style.display = 'none';
+            return;
+          }
+          renderResultsFolder(folder, images);
+          archiveBar.querySelector('.archive-pill.active')?.classList.remove('active');
+          button.classList.add('active');
         });
       });
     }
 
-    // FLECHE RETOUR EN HAUT
-    const backToTopBtn = document.getElementById('back-to-top');
-    if (backToTopBtn) {
-      window.addEventListener('scroll', () => {
-        if (window.scrollY > 320) {
-          backToTopBtn.classList.add('visible');
-        } else {
-          backToTopBtn.classList.remove('visible');
-        }
-      }, { passive: true });
+    async function loadResultsFromSupabase() {
+      try {
+        const items = await listSupabaseBucket('resultats', '');
+        const folders = items
+          .filter(item => item && item.id === null && item.name)
+          .map(item => parseResultsFolder(item.name))
+          .filter(Boolean)
+          .sort((a, b) => b.sortKey.localeCompare(a.sortKey));
 
-      backToTopBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
+        for (const [index, folder] of folders.entries()) {
+          const images = await loadResultsImages(folder).catch(() => []);
+          if (images.length === 0) continue;
+          renderResultsFolder(folder, images);
+          renderResultsArchives(folders.slice(index));
+          showSection('resultats');
+          return;
+        }
+      } catch (_err) {
+        // La section reste masquée si Supabase ne répond pas.
+      }
     }
 
-    // CHARGEMENT DYNAMIQUE SUPABASE (ACTUALITES, PLANNING WEEK-END, RESULTATS, PLANNING GENERAL)
-    (async function loadSupabaseContent() {
-      const SUPABASE_URL = 'https://zslvcvwvhkttzssvzzpp.supabase.co';
-      const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpzbHZjdnd2aGt0dHpzc3Z6enBwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ1MjgxNjcsImV4cCI6MjA5MDEwNDE2N30.8N1wM3X7b9L4p2K6v9R0t5Y8u1I4o7P0a3S6d9F2g5H';
+    loadPlanningFromSupabase();
+    loadResultsFromSupabase();
 
-      async function listBucketFiles(bucketName) {
-        try {
-          const res = await fetch(`${SUPABASE_URL}/storage/v1/object/list/${bucketName}`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'apikey': SUPABASE_ANON_KEY,
-              'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
-            },
-            body: JSON.stringify({
-              prefix: '',
-              limit: 100,
-              offset: 0,
-              sortBy: { column: 'created_at', order: 'desc' }
-            })
+    // ═══════════════════════════════════════
+    // BURGER MENU MOBILE
+    // ═══════════════════════════════════════
+    (function() {
+      const burgerBtn  = document.getElementById('burger-btn');
+      const drawer     = document.getElementById('mobile-drawer');
+      const drawerLinks = drawer ? drawer.querySelectorAll('a') : [];
+
+      function openDrawer() {
+        drawer.classList.add('open');
+        burgerBtn.classList.add('open');
+        burgerBtn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove('open');
+        burgerBtn.classList.remove('open');
+        burgerBtn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
+
+      if (burgerBtn && drawer) {
+        burgerBtn.addEventListener('click', () => {
+          drawer.classList.contains('open') ? closeDrawer() : openDrawer();
+        });
+
+        // Fermer le drawer en cliquant sur un lien
+        drawerLinks.forEach(link => {
+          link.addEventListener('click', closeDrawer);
+        });
+
+        // Fermer avec Escape
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
+        });
+      }
+    })();
+
+    // ═══════════════════════════════════════
+    // BOUTON BACK TO TOP
+    // ═══════════════════════════════════════
+    (function() {
+      const btn = document.getElementById('back-to-top');
+      if (!btn) return;
+
+      let ticking = false;
+      function onScroll() {
+        if (!ticking) {
+          requestAnimationFrame(() => {
+            btn.classList.toggle('visible', window.scrollY > 300);
+            ticking = false;
           });
-          if (!res.ok) return [];
-          const data = await res.json();
-          if (!Array.isArray(data)) return [];
-          return data.filter(item =>
-            item &&
-            item.name &&
-            !item.name.startsWith('.') &&
-            /\.(jpe?g|png|webp|gif)$/i.test(item.name)
-          );
-        } catch (err) {
-          console.warn(`Erreur chargement bucket ${bucketName}:`, err);
-          return [];
+          ticking = true;
         }
       }
 
-      // 1. ACTUALITES (BUCKET: actualites)
-      const actuFiles = await listBucketFiles('actualites');
-      const actuGrid = document.getElementById('actualites-grid');
-      const actuEmpty = document.getElementById('actualites-empty');
-      if (actuGrid && actuFiles.length > 0) {
-        if (actuEmpty) actuEmpty.remove();
-        actuGrid.innerHTML = actuFiles.map(file => {
-          const publicUrl = `${SUPABASE_URL}/storage/v1/object/public/actualites/${encodeURIComponent(file.name)}`;
-          return `
-            <article class="poster-card">
-              <img src="${publicUrl}" alt="Actualité Séméac Olympique Basket" loading="lazy">
-            </article>
-          `;
-        }).join('');
-      }
+      window.addEventListener('scroll', onScroll, { passive: true });
 
-      // 2. PLANNING DU WEEK-END (BUCKET: planning)
-      const planningWeFiles = await listBucketFiles('planning');
-      const weSection = document.getElementById('planning-weekend');
-      const weGrid = document.getElementById('we-grid');
-      if (weSection && weGrid && planningWeFiles.length > 0) {
-        weSection.hidden = false;
-        document.querySelectorAll('a[href="#planning-weekend"]').forEach(a => a.hidden = false);
-        weGrid.innerHTML = planningWeFiles.map(file => {
-          const publicUrl = `${SUPABASE_URL}/storage/v1/object/public/planning/${encodeURIComponent(file.name)}`;
-          return `
-            <article class="poster-card">
-              <img src="${publicUrl}" alt="Planning du week-end Séméac Olympique Basket" loading="lazy">
-            </article>
-          `;
-        }).join('');
-      }
-
-      // 3. RESULTATS DU WEEK-END (BUCKET: resultats)
-      const resultFiles = await listBucketFiles('resultats');
-      const resSection = document.getElementById('resultats');
-      const resGrid = document.getElementById('results-grid');
-      if (resSection && resGrid && resultFiles.length > 0) {
-        resSection.hidden = false;
-        document.querySelectorAll('a[href="#resultats"]').forEach(a => a.hidden = false);
-        resGrid.innerHTML = resultFiles.map(file => {
-          const publicUrl = `${SUPABASE_URL}/storage/v1/object/public/resultats/${encodeURIComponent(file.name)}`;
-          return `
-            <article class="result-card-light">
-              <img src="${publicUrl}" alt="Résultats du week-end Séméac Olympique Basket" loading="lazy">
-            </article>
-          `;
-        }).join('');
-      }
+      btn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
     })();
   </script>
+
 </body>
 </html>
