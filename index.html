@@ -58,6 +58,10 @@
       --accent-green-soft: rgba(22, 163, 74, 0.14);
       --accent-red: #DC2626;
       --accent-red-soft: rgba(220, 38, 38, 0.14);
+
+      --xmas-red: #DC2626;
+      --xmas-gold: #F59E0B;
+      --xmas-gold-light: #FDE68A;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -69,6 +73,118 @@
       color: var(--text-light);
       line-height: 1.5;
       overflow-x: hidden;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       HABILLAGE DE NOEL (RETIRER class="theme-noel" EN JANVIER)
+       ═══════════════════════════════════════════════════════════════ */
+    #snow-canvas {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    body.theme-noel #snow-canvas {
+      display: block;
+    }
+
+    body.theme-noel::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #DC2626 0%, #F59E0B 25%, #16A34A 50%, #F59E0B 75%, #DC2626 100%);
+      z-index: 10000;
+      pointer-events: none;
+    }
+
+    .xmas-hat {
+      display: none;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    body.theme-noel .xmas-hat {
+      display: block;
+    }
+
+    .logo-xmas-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .xmas-hat-sidebar {
+      position: absolute;
+      top: -12px;
+      left: -8px;
+      width: 32px;
+      height: 26px;
+      transform: rotate(-16deg);
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
+      z-index: 2;
+    }
+
+    .xmas-hat-mobile {
+      position: absolute;
+      top: -10px;
+      left: -6px;
+      width: 24px;
+      height: 20px;
+      transform: rotate(-16deg);
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+      z-index: 2;
+    }
+
+    .xmas-hat-hero {
+      position: absolute;
+      top: -26px;
+      left: 10px;
+      width: 78px;
+      height: 62px;
+      transform: rotate(-18deg);
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.65));
+      z-index: 3;
+      transition: transform 0.25s ease;
+    }
+
+    .hero-logo-wrap:hover .xmas-hat-hero {
+      transform: rotate(-12deg) scale(1.04);
+    }
+
+    body.theme-noel .badge-pro {
+      background: linear-gradient(90deg, rgba(220, 38, 38, 0.24), rgba(245, 158, 11, 0.18));
+      border-color: rgba(253, 230, 138, 0.45);
+      color: #FEF3C7;
+      box-shadow: 0 0 20px rgba(220, 38, 38, 0.22);
+    }
+
+    body.theme-noel .sidebar-nav a.active .dot,
+    body.theme-noel .sidebar-nav a:hover .dot {
+      background: var(--xmas-red);
+      box-shadow: 0 0 8px rgba(220, 38, 38, 0.8);
+    }
+
+    body.theme-noel #actualites .section-kicker {
+      color: var(--xmas-gold-light);
+    }
+
+    body.theme-noel #actualites .poster-card {
+      border-color: rgba(245, 158, 11, 0.42);
+      box-shadow: 0 14px 36px rgba(220, 38, 38, 0.16), 0 0 0 1px rgba(253, 230, 138, 0.15);
+    }
+
+    body.theme-noel .band-dark {
+      background-image: radial-gradient(circle at 85% 15%, rgba(220, 38, 38, 0.06), transparent 42%),
+                        radial-gradient(circle at 15% 85%, rgba(245, 158, 11, 0.05), transparent 42%);
     }
 
     /* LAYOUT CLUB PRO : SIDEBAR FIXE DESKTOP + CONTENU PRINCIPAL */
@@ -400,6 +516,7 @@
     }
 
     .hero-logo-wrap {
+      position: relative;
       flex-shrink: 0;
       display: flex;
       align-items: center;
@@ -549,6 +666,14 @@
       font-weight: 700;
       text-transform: uppercase;
       line-height: 1.1;
+    }
+
+    /* ACTUALITES : MEME FORMAT QUE LE PLANNING DU WEEKEND, CENTRE */
+    .actu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 548px));
+      justify-content: center;
+      gap: 1.5rem;
     }
 
     /* TROMBINOSCOPE — LE COEUR DU CLUB */
@@ -1152,7 +1277,7 @@
       border: 1px solid var(--border-dark);
       border-radius: 14px;
       overflow: hidden;
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .poster-card:hover {
@@ -1307,6 +1432,12 @@
         justify-content: center;
       }
       .hero-logo-wrap img { width: 110px; }
+      .xmas-hat-hero {
+        width: 44px;
+        height: 36px;
+        top: -15px;
+        left: calc(50% - 62px);
+      }
       .hero-pro h1 { font-size: clamp(2rem, 7vw, 2.8rem); }
       .hero-pro p { font-size: 0.95rem; }
       .hero-cta-row { flex-direction: column; gap: 0.65rem; }
@@ -1314,6 +1445,9 @@
 
       /* Sections */
       .band-light, .band-dark { padding: 2.25rem 1.1rem; }
+
+      /* Actualités mobile */
+      .actu-grid { grid-template-columns: 1fr; gap: 1rem; }
 
       /* Roster */
       .roster-card { grid-template-columns: 1fr; }
@@ -1351,6 +1485,7 @@
       #back-to-top {
         bottom: 1rem;
         right: 1rem;
+        left: auto;
         width: 40px;
         height: 40px;
       }
@@ -1366,12 +1501,23 @@
     }
   </style>
 </head>
-<body>
+<body class="theme-noel">
+
+  <!-- NEIGE DE NOEL -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
   <!-- EN-TETE MOBILE -->
   <div class="mobile-header">
     <a href="#accueil" class="m-brand">
-      <img src="images/logo.png" alt="Logo Séméac Olympique">
+      <span class="logo-xmas-wrap">
+        <svg class="xmas-hat xmas-hat-mobile" viewBox="0 0 64 52" aria-hidden="true">
+          <path d="M12 36 C16 14, 38 6, 54 14 C46 18, 43 26, 44 36 Z" fill="#DC2626"/>
+          <path d="M12 36 C22 22, 36 14, 54 14 C44 13, 30 16, 12 36 Z" fill="#B91C1C"/>
+          <circle cx="55" cy="14" r="6" fill="#FFFFFF"/>
+          <rect x="8" y="33" width="40" height="10" rx="5" fill="#FFFFFF"/>
+        </svg>
+        <img src="images/logo.png" alt="Logo Séméac Olympique">
+      </span>
       <span>Séméac Olympique</span>
     </a>
     <button class="burger-btn" id="burger-btn" aria-label="Ouvrir le menu" aria-expanded="false">
@@ -1416,7 +1562,15 @@
     <aside class="pro-sidebar">
       <div>
         <a href="#accueil" class="sidebar-brand">
-          <img src="images/logo.png" alt="Logo Séméac Olympique Basket">
+          <span class="logo-xmas-wrap">
+            <svg class="xmas-hat xmas-hat-sidebar" viewBox="0 0 64 52" aria-hidden="true">
+              <path d="M12 36 C16 14, 38 6, 54 14 C46 18, 43 26, 44 36 Z" fill="#DC2626"/>
+              <path d="M12 36 C22 22, 36 14, 54 14 C44 13, 30 16, 12 36 Z" fill="#B91C1C"/>
+              <circle cx="55" cy="14" r="6" fill="#FFFFFF"/>
+              <rect x="8" y="33" width="40" height="10" rx="5" fill="#FFFFFF"/>
+            </svg>
+            <img src="images/logo.png" alt="Logo Séméac Olympique Basket">
+          </span>
           <div>
             <div class="club-name">Séméac Olympique</div>
             <div class="club-season">Saison 2026–2027</div>
@@ -1466,6 +1620,12 @@
           </div>
         </div>
         <div class="hero-logo-wrap">
+          <svg class="xmas-hat xmas-hat-hero" viewBox="0 0 64 52" aria-hidden="true">
+            <path d="M12 36 C16 14, 38 6, 54 14 C46 18, 43 26, 44 36 Z" fill="#DC2626"/>
+            <path d="M12 36 C22 22, 36 14, 54 14 C44 13, 30 16, 12 36 Z" fill="#B91C1C"/>
+            <circle cx="55" cy="14" r="6" fill="#FFFFFF"/>
+            <rect x="8" y="33" width="40" height="10" rx="5" fill="#FFFFFF"/>
+          </svg>
           <img src="images/logo-hero.png" alt="Logo Officiel Séméac Olympique Basket-ball">
         </div>
       </section>
@@ -1480,7 +1640,7 @@
             </div>
           </div>
 
-          <div class="we-grid" id="actualites-grid">
+          <div class="actu-grid" id="actualites-grid">
             <div class="poster-card">
               <img src="images/actualites/actualites.jpeg" alt="Le Noël du Club — Samedi 19 décembre" loading="lazy">
             </div>
@@ -2255,6 +2415,65 @@
       btn.addEventListener('click', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
+    })();
+
+    // ═══════════════════════════════════════
+    // ANIMATION FLOCONS DE NEIGE (THEME NOEL)
+    // ═══════════════════════════════════════
+    (function() {
+      if (!document.body.classList.contains('theme-noel')) return;
+      const canvas = document.getElementById('snow-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+      const flakeCount = width < 768 ? 42 : 75;
+
+      const flakes = Array.from({ length: flakeCount }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.6 + 1.4,
+        speedY: Math.random() * 0.85 + 0.45,
+        speedX: (Math.random() - 0.5) * 0.45,
+        wobble: Math.random() * Math.PI * 2,
+        wobbleSpeed: Math.random() * 0.02 + 0.008,
+        opacity: Math.random() * 0.45 + 0.45
+      }));
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      function animateSnow() {
+        ctx.clearRect(0, 0, width, height);
+        ctx.save();
+        ctx.shadowColor = 'rgba(15, 23, 42, 0.35)';
+        ctx.shadowBlur = 4;
+
+        for (const f of flakes) {
+          f.wobble += f.wobbleSpeed;
+          f.y += f.speedY;
+          f.x += f.speedX + Math.sin(f.wobble) * 0.35;
+
+          if (f.y > height + 6) {
+            f.y = -6;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width + 6) f.x = -6;
+          if (f.x < -6) f.x = width + 6;
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+          ctx.fill();
+        }
+        ctx.restore();
+        requestAnimationFrame(animateSnow);
+      }
+
+      animateSnow();
     })();
   </script>
 
