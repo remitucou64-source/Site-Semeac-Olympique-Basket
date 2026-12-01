@@ -5,13 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Séméac Olympique Basket — Site Officiel (65600)</title>
-  <!-- Balise Google Search Console : remplacez VOTRE_CODE_GOOGLE_ICI par le code fourni par Google -->
-  <meta name="google-site-verification" content="VOTRE_CODE_GOOGLE_ICI">
   <meta name="description" content="Site officiel du Séméac Olympique Basket (65600 Séméac, Hautes-Pyrénées). Équipes de l'école de basket (U7 à U11) aux seniors, horaires d'entraînement, résultats du week-end et boutique officielle.">
   <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://semeac-olympique-basket.pages.dev/">
   <link rel="icon" type="image/png" href="images/logo.png">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://semeac-olympique-basket.pages.dev/">
   <meta property="og:site_name" content="Séméac Olympique Basket">
   <meta property="og:title" content="Séméac Olympique Basket — Site Officiel">
   <meta property="og:description" content="Des premiers dribbles aux plus beaux souvenirs. Équipes, résultats, entraînements et boutique du Séméac Olympique Basket (65600 Séméac).">
@@ -21,6 +21,7 @@
     "@context": "https://schema.org",
     "@type": "SportsClub",
     "name": "Séméac Olympique Basket",
+    "url": "https://semeac-olympique-basket.pages.dev/",
     "sport": "Basketball",
     "address": {
       "@type": "PostalAddress",
@@ -29,7 +30,7 @@
       "postalCode": "65600",
       "addressCountry": "FR"
     },
-    "email": "sobasketcorrespondant@gmail.com",
+    "email": "sobasket65@gmail.com",
     "sameAs": [
       "https://www.instagram.com/semeacolympiquebasket/"
     ]
@@ -366,7 +367,7 @@
     }
 
     .mobile-links {
-      display: none; /* Remplacé par le drawer */
+      display: none;
     }
 
     /* ZONE PRINCIPALE */
@@ -549,7 +550,6 @@
       text-transform: uppercase;
       line-height: 1.1;
     }
-
 
     /* TROMBINOSCOPE — LE COEUR DU CLUB */
     .trombi-tabs {
@@ -1029,6 +1029,9 @@
       border: 1px solid var(--border-light);
       border-radius: 10px;
       padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .match-box-label {
@@ -1069,6 +1072,26 @@
       font-size: 0.78rem;
       color: var(--text-dark-muted);
       margin-top: 0.25rem;
+    }
+
+    .match-poster-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-top: 0.55rem;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(9, 9, 11, 0.28);
+      padding-bottom: 1px;
+      align-self: flex-start;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .match-poster-link:hover {
+      opacity: 0.72;
+      border-color: #09090B;
     }
 
     /* HORAIRES ENTRAINEMENTS */
@@ -1470,7 +1493,7 @@
         <div class="band-container">
           <div class="section-head">
             <div>
-              <span class="section-kicker">Week-end du 05–06/12</span>
+              <span class="section-kicker" id="planning-kicker">Week-end du 05–06/12</span>
               <h2>Planning du weekend</h2>
             </div>
           </div>
@@ -1485,7 +1508,6 @@
           </div>
         </div>
       </section>
-
 
       <!-- NOS EQUIPES & ECOLE DE BASKET (SELECTEUR ROSTER PRO) -->
       <section class="band-light" id="equipes">
@@ -1512,8 +1534,6 @@
         </div>
       </section>
 
-
-
       <!-- RESULTAT DU WEEK-END -->
       <section class="band-light" id="resultats">
         <div class="band-container">
@@ -1534,8 +1554,6 @@
           </div>
         </div>
       </section>
-
-
 
       <!-- NOTRE BOUTIQUE OFFICIELLE (HELLOASSO) -->
       <section class="band-dark" id="boutique">
@@ -1671,7 +1689,6 @@
         </div>
       </section>
 
-
       <!-- NOTRE SALLE -->
       <section class="band-light" id="salle" style="background: var(--bg-offwhite);">
         <div class="band-container">
@@ -1693,7 +1710,6 @@
         </div>
       </section>
 
-
       <!-- LE COEUR DU CLUB — TROMBINOSCOPE 2026-2027 -->
       <section class="band-dark" id="trombinoscope">
         <div class="band-container">
@@ -1714,7 +1730,6 @@
           <div class="trombi-grid" id="trombi-grid"></div>
         </div>
       </section>
-
 
       <!-- RESEAUX SOCIAUX & CONTACT -->
       <section class="band-light" id="contact">
@@ -1758,15 +1773,61 @@
   </div>
 
   <script>
-    // Base de donnees complete (Horaires 26-27 + Dernier resultat + Prochain match)
+    // ═══════════════════════════════════════════════════════════════════
+    // 1. SYNCHRONISATION CENTRALE : AFFICHES WEEK-END <-> FICHES EQUIPES
+    // ═══════════════════════════════════════════════════════════════════
+    const synchronisationWeekend = {
+      planning: {
+        periode: "Week-end du 05–06/12",
+        affiches: [
+          { src: "images/planning-weekend/planning-weekend-1.jpeg", alt: "Planning du weekend 05-06/12 — Partie 1" },
+          { src: "images/planning-weekend/planning-weekend-2.jpeg", alt: "Planning du weekend 05-06/12 — Partie 2" }
+        ]
+      },
+      resultats: {
+        periode: "Scores officiels • Week-end des 28–29/11",
+        affiches: [
+          { src: "images/28-11-2026/28-11-2026 1.jpeg", alt: "Résultats du week-end 28/11" },
+          { src: "images/28-11-2026/28-11-2026 3.jpeg", alt: "Résultats du week-end 29/11" }
+        ]
+      }
+    };
+
+    function renderWeekendSections() {
+      const planningKicker = document.getElementById('planning-kicker');
+      const weGrid = document.getElementById('we-grid');
+      if (planningKicker) planningKicker.textContent = synchronisationWeekend.planning.periode;
+      if (weGrid) {
+        weGrid.innerHTML = synchronisationWeekend.planning.affiches.map(img => `
+          <div class="poster-card">
+            <img src="${img.src}" alt="${img.alt}" loading="lazy">
+          </div>
+        `).join('');
+      }
+
+      const resultsKicker = document.getElementById('results-kicker');
+      const resultsGrid = document.getElementById('results-grid');
+      if (resultsKicker) resultsKicker.textContent = synchronisationWeekend.resultats.periode;
+      if (resultsGrid) {
+        resultsGrid.innerHTML = synchronisationWeekend.resultats.affiches.map(img => `
+          <div class="result-card-light">
+            <img src="${img.src}" alt="${img.alt}" loading="lazy">
+          </div>
+        `).join('');
+      }
+    }
+
+    // ═══════════════════════════════════════════════════════════════════
+    // 2. BASE DE DONNEES EQUIPES (HORAIRES + DERNIER RESULTAT + PROCHAIN MATCH)
+    // ═══════════════════════════════════════════════════════════════════
     const donneesEquipes = {
       "U7": {
         pole: "ecole",
         categorie: "École de Basket",
         photo: null,
         notePhoto: "Photo d'équipe U7 / Baby Basket à venir.",
-        dernierResultat: { statut: "none", badge: "Plateau", titre: "Pas de match officiel", detail: "Week-end du 21/11" },
-        prochainMatch: { badge: "Repos", titre: "Pas de match programmé", detail: "Week-end des 28–29/11" },
+        dernierResultat: { statut: "none", badge: "Plateau", titre: "Pas de match officiel", detail: "Week-end des 28–29/11" },
+        prochainMatch: { badge: "Repos", titre: "Pas de match programmé", detail: "Week-end des 05–06/12" },
         horaires: [
           { jour: "Mardi", heure: "17h30 – 18h30", lieu: "Salle principale (Baby Basket)" }
         ]
@@ -1776,7 +1837,7 @@
         categorie: "École de Basket",
         photo: "images/u9-f.jpg",
         dernierResultat: { statut: "loss", badge: "Défaite", titre: "Séméac 1 – 3 J.A.B", detail: "Domicile • 21/11 à 10h00" },
-        prochainMatch: { badge: "Domicile", titre: "vs UAL Basket", detail: "Samedi 28/11 à 9h30" },
+        prochainMatch: { badge: "Repos", titre: "Pas de match programmé", detail: "Week-end des 05–06/12" },
         horaires: [
           { jour: "Mercredi", heure: "15h30 – 16h30", lieu: "Salle principale (avec U11 F)" },
           { jour: "Jeudi", heure: "18h00 – 19h00", lieu: "Salle principale" }
@@ -1787,7 +1848,7 @@
         categorie: "École de Basket",
         photo: "images/u9-g.jpg",
         dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 4 – 0 Tarbes", detail: "Extérieur • 21/11 à 12h00" },
-        prochainMatch: { badge: "Repos", titre: "Pas de match programmé", detail: "Week-end des 28–29/11" },
+        prochainMatch: { badge: "Repos", titre: "Pas de match programmé", detail: "Week-end des 05–06/12" },
         horaires: [
           { jour: "Mercredi", heure: "14h00 – 15h30", lieu: "Salle principale (avec U11 G)" },
           { jour: "Vendredi", heure: "17h30 – 18h30", lieu: "Salle principale (avec U11 G)" }
@@ -1797,8 +1858,8 @@
         pole: "ecole",
         categorie: "École de Basket",
         photo: "images/u11-f.jpg",
-        dernierResultat: { statut: "loss", badge: "Défaite", titre: "Séméac 0 – 20 TBF", detail: "Extérieur • 21/11 à 10h30" },
-        prochainMatch: { badge: "Extérieur", titre: "vs TBF (Tarbes Basket Féminin)", detail: "Samedi 28/11 à 11h00" },
+        dernierResultat: { statut: "loss", badge: "Défaite", titre: "Défaite vs TBF", detail: "Extérieur • 28/11 à 11h00" },
+        prochainMatch: { badge: "Repos", titre: "Pas de match programmé", detail: "Week-end des 05–06/12" },
         horaires: [
           { jour: "Mercredi", heure: "15h30 – 16h30", lieu: "Salle principale (avec U9 F)" },
           { jour: "Jeudi", heure: "17h30 – 19h00", lieu: "Salle principale" }
@@ -1809,7 +1870,7 @@
         categorie: "École de Basket",
         photo: "images/u11-g.jpg",
         dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 46 – 40 Tarbes", detail: "Domicile • 21/11 à 11h00" },
-        prochainMatch: { badge: "Domicile", titre: "vs CAP Basket", detail: "Samedi 28/11 à 9h30" },
+        prochainMatch: { badge: "Repos", titre: "Pas de match programmé", detail: "Week-end des 05–06/12" },
         horaires: [
           { jour: "Mercredi", heure: "14h00 – 15h30", lieu: "Salle principale (avec U9 G)" },
           { jour: "Vendredi", heure: "17h30 – 18h30", lieu: "Salle principale (avec U9 G)" }
@@ -1820,7 +1881,7 @@
         categorie: "Pôle Jeunes",
         photo: "images/u13-g.jpg",
         dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 79 – 46 Adversaire", detail: "Extérieur • 21/11 à 14h00" },
-        prochainMatch: { badge: "Domicile", titre: "vs Auch Basket Club", detail: "Samedi 28/11 à 11h00" },
+        prochainMatch: { badge: "Domicile", titre: "vs Basket Club Lourdais", detail: "Samedi 05/12 à 11h00" },
         horaires: [
           { jour: "Mardi", heure: "17h30 – 19h00", lieu: "Salle principale (U13G1)" },
           { jour: "Jeudi", heure: "17h30 – 18h30", lieu: "Collège (U13G1)" }
@@ -1831,7 +1892,7 @@
         categorie: "Pôle Jeunes",
         photo: "images/u13-f.jpg",
         dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 54 – 32 BC Lavedan", detail: "Extérieur • 21/11 à 13h00" },
-        prochainMatch: { badge: "Domicile", titre: "vs BC Condom", detail: "Samedi 28/11 à 13h00" },
+        prochainMatch: { badge: "Extérieur", titre: "vs Auch Basket Club", detail: "Samedi 05/12 à 9h45" },
         horaires: [
           { jour: "Lundi", heure: "17h30 – 19h00", lieu: "Salle principale (avec U15 F)" },
           { jour: "Jeudi", heure: "18h30 – 19h30", lieu: "Collège" }
@@ -1841,8 +1902,8 @@
         pole: "jeunes",
         categorie: "Pôle Jeunes",
         photo: "images/u15-g1.jpg",
-        dernierResultat: { statut: "none", badge: "Repos", titre: "Exempt le 21/11", detail: "Aucun score enregistré le 21/11" },
-        prochainMatch: { badge: "Extérieur", titre: "vs Ossun Basket", detail: "Samedi 28/11 à 12h00" },
+        dernierResultat: { statut: "loss", badge: "Défaite", titre: "Séméac 77 – 88 Ossun", detail: "Extérieur • 28/11 à 12h00" },
+        prochainMatch: { badge: "Domicile", titre: "vs Avenir Muretain", detail: "Samedi 05/12 à 15h00" },
         horaires: [
           { jour: "Mercredi", heure: "18h00 – 19h30", lieu: "Salle principale (avec U15 G2)" },
           { jour: "Vendredi", heure: "17h30 – 18h45", lieu: "Collège" }
@@ -1852,8 +1913,8 @@
         pole: "jeunes",
         categorie: "Pôle Jeunes",
         photo: "images/u15-g2.jpg",
-        dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 61 – 53 Lourdes", detail: "Domicile • 21/11 à 14h30" },
-        prochainMatch: { badge: "Extérieur", titre: "vs Piranhas Basket", detail: "Samedi 28/11 à 15h30" },
+        dernierResultat: { statut: "loss", badge: "Défaite", titre: "Séméac 26 – 68 Piranhas", detail: "Extérieur • 28/11 à 15h30" },
+        prochainMatch: { badge: "Extérieur", titre: "Match à l'extérieur", detail: "Samedi 05/12 à 16h30" },
         horaires: [
           { jour: "Lundi", heure: "19h00 – 20h00", lieu: "Salle principale" },
           { jour: "Mercredi", heure: "18h00 – 19h30", lieu: "Salle principale (avec U15 G1)" }
@@ -1864,7 +1925,7 @@
         categorie: "Pôle Jeunes",
         photo: "images/u15-f.jpg",
         dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 61 – 57 Vicoise", detail: "Extérieur • 21/11 à 15h00" },
-        prochainMatch: { badge: "Domicile", titre: "vs Basket Club", detail: "Samedi 28/11 à 17h00" },
+        prochainMatch: { badge: "Repos", titre: "Pas de match programmé", detail: "Week-end des 05–06/12" },
         horaires: [
           { jour: "Lundi", heure: "17h30 – 19h00", lieu: "Salle principale (avec U13 F)" },
           { jour: "Jeudi", heure: "19h30 – 20h30", lieu: "Collège" }
@@ -1874,8 +1935,8 @@
         pole: "jeunes",
         categorie: "Pôle Jeunes",
         photo: "images/u18-g1.jpg",
-        dernierResultat: { statut: "none", badge: "Repos", titre: "Exempt le 21/11", detail: "Aucun score enregistré le 21/11" },
-        prochainMatch: { badge: "Domicile", titre: "vs ASLB", detail: "Dimanche 29/11 à 13h00" },
+        dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 123 – 64 ASLB", detail: "Domicile • 29/11 à 13h00" },
+        prochainMatch: { badge: "Extérieur", titre: "vs UO Pamiers Basket", detail: "Dimanche 06/12 à 11h00" },
         horaires: [
           { jour: "Lundi", heure: "20h00 – 21h30", lieu: "Salle principale (avec U18 G2 + SG2)" },
           { jour: "Mardi", heure: "19h00 – 21h00", lieu: "Salle principale (avec SG1 + SG2)" },
@@ -1887,8 +1948,8 @@
         pole: "jeunes",
         categorie: "Pôle Jeunes",
         photo: "images/u18-g2.jpg",
-        dernierResultat: { statut: "none", badge: "Repos", titre: "Exempt le 21/11", detail: "Aucun score enregistré le 21/11" },
-        prochainMatch: { badge: "Domicile", titre: "vs Astro BC Toulouse", detail: "Dimanche 29/11 à 11h00" },
+        dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 84 – 73 Astro BC Toulouse", detail: "Domicile • 29/11 à 11h00" },
+        prochainMatch: { badge: "Domicile", titre: "vs USBL Basket", detail: "Dimanche 06/12 à 13h00" },
         horaires: [
           { jour: "Lundi", heure: "20h00 – 21h30", lieu: "Salle principale (avec U18 G1 + SG2)" },
           { jour: "Mercredi", heure: "17h00 – 19h00", lieu: "Pradeau La Sède (avec U18 G1)" },
@@ -1900,7 +1961,7 @@
         categorie: "Pôle Jeunes",
         photo: "images/u18-g3.jpg",
         dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 68 – 40 Pamiers", detail: "Extérieur • 21/11 à 14h30" },
-        prochainMatch: { badge: "Domicile", titre: "vs ASM Basket", detail: "Samedi 28/11 à 15h00" },
+        prochainMatch: { badge: "Repos", titre: "Pas de match programmé", detail: "Week-end des 05–06/12" },
         horaires: [
           { jour: "Lundi", heure: "19h30 – 21h00", lieu: "Usine Tarbes" },
           { jour: "Jeudi", heure: "19h00 – 20h30", lieu: "Salle principale" }
@@ -1912,7 +1973,7 @@
         photo: null,
         notePhoto: "Photo d'équipe U18 F à venir.",
         dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 80 – 61 UAL Basket", detail: "Domicile • 21/11 à 16h30" },
-        prochainMatch: { badge: "Repos", titre: "Pas de match programmé", detail: "Week-end des 28–29/11" },
+        prochainMatch: { badge: "Domicile", titre: "vs J.A.B Basket", detail: "Samedi 05/12 à 13h00" },
         horaires: [
           { jour: "Lundi", heure: "19h00 – 20h30", lieu: "Collège ou Usine (avec SF1)" },
           { jour: "Mercredi", heure: "16h30 – 18h00", lieu: "Salle principale" },
@@ -1923,8 +1984,8 @@
         pole: "seniors",
         categorie: "Pôle Seniors",
         photo: "images/sg1.jpg",
-        dernierResultat: { statut: "none", badge: "Repos", titre: "Exempt le 21/11", detail: "Aucun score enregistré le 21/11" },
-        prochainMatch: { badge: "Extérieur", titre: "vs Basket Club Léguevinois", detail: "Samedi 28/11 à 20h00" },
+        dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 73 – 60 BC Léguevinois", detail: "Extérieur • 28/11 à 15h30" },
+        prochainMatch: { badge: "Extérieur", titre: "vs Auch Basket Club", detail: "Samedi 05/12 à 20h00" },
         horaires: [
           { jour: "Mardi", heure: "19h00 – 21h00", lieu: "Salle principale (avec SG2 + U18 G1)" },
           { jour: "Vendredi", heure: "20h30 – 22h00", lieu: "Salle principale" }
@@ -1935,8 +1996,8 @@
         categorie: "Pôle Seniors",
         photo: null,
         notePhoto: "Photo d'équipe SG 2 à venir.",
-        dernierResultat: { statut: "none", badge: "Repos", titre: "Exempt le 21/11", detail: "Aucun score enregistré le 21/11" },
-        prochainMatch: { badge: "Domicile", titre: "vs Hornets Basket", detail: "Samedi 28/11 à 20h30" },
+        dernierResultat: { statut: "none", badge: "Repos", titre: "Exempt le 28–29/11", detail: "Aucun score enregistré ce week-end" },
+        prochainMatch: { badge: "Repos", titre: "Pas de match programmé", detail: "Week-end des 05–06/12" },
         horaires: [
           { jour: "Lundi", heure: "20h00 – 21h30", lieu: "Salle principale (avec U18 G1 + U18 G2)" },
           { jour: "Mardi", heure: "19h00 – 21h00", lieu: "Salle principale (avec SG1 + U18 G1)" },
@@ -1947,8 +2008,8 @@
         pole: "seniors",
         categorie: "Pôle Seniors",
         photo: "images/sf.jpg",
-        dernierResultat: { statut: "none", badge: "Repos", titre: "Exempt le 21/11", detail: "Aucun score enregistré le 21/11" },
-        prochainMatch: { badge: "Domicile", titre: "vs J.A.B Basket (SF1)", detail: "Dimanche 29/11 à 15h30" },
+        dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 48 – 40 SO Maubourguet", detail: "Domicile • 29/11 à 13h00" },
+        prochainMatch: { badge: "Domicile", titre: "vs SO Maubourguet (SF1)", detail: "Samedi 05/12 à 18h00" },
         horaires: [
           { jour: "Lundi", heure: "19h00 – 20h30", lieu: "Collège ou Usine (avec U18 F)" },
           { jour: "Jeudi", heure: "20h30 – 22h00", lieu: "Salle principale (SF1)" }
@@ -2010,24 +2071,30 @@
                 <span class="roster-cat-tag">Saison 2026–2027</span>
               </div>
 
-              <!-- DERNIER RESULTAT & PROCHAIN MATCH -->
+              <!-- DERNIER RESULTAT & PROCHAIN MATCH SYNCHRONISES AVEC LES AFFICHES -->
               <div class="matchday-grid" style="margin-top: 1.15rem;">
                 <div class="match-box">
-                  <div class="match-box-label">
-                    <span>Dernier résultat</span>
-                    <span class="pill-status ${resBadgeClass}">${team.dernierResultat.badge}</span>
+                  <div>
+                    <div class="match-box-label">
+                      <span>Dernier résultat</span>
+                      <span class="pill-status ${resBadgeClass}">${team.dernierResultat.badge}</span>
+                    </div>
+                    <div class="match-main-info">${team.dernierResultat.titre}</div>
+                    <div class="match-sub-info">${team.dernierResultat.detail}</div>
                   </div>
-                  <div class="match-main-info">${team.dernierResultat.titre}</div>
-                  <div class="match-sub-info">${team.dernierResultat.detail}</div>
+                  <a href="#resultats" class="match-poster-link">Affiche résultats &rarr;</a>
                 </div>
 
                 <div class="match-box">
-                  <div class="match-box-label">
-                    <span>Prochain match</span>
-                    <span class="pill-status pill-next">${team.prochainMatch.badge}</span>
+                  <div>
+                    <div class="match-box-label">
+                      <span>Prochain match</span>
+                      <span class="pill-status pill-next">${team.prochainMatch.badge}</span>
+                    </div>
+                    <div class="match-main-info">${team.prochainMatch.titre}</div>
+                    <div class="match-sub-info">${team.prochainMatch.detail}</div>
                   </div>
-                  <div class="match-main-info">${team.prochainMatch.titre}</div>
-                  <div class="match-sub-info">${team.prochainMatch.detail}</div>
+                  <a href="#planning-weekend" class="match-poster-link">Affiche planning &rarr;</a>
                 </div>
               </div>
             </div>
@@ -2070,7 +2137,6 @@
       });
     });
 
-
     // Données du Trombinoscope (Le Coeur du Club - Saison 2026-2027)
     const membresClub = [
       { nom: "Philippe", role: "Co - Président", pole: "copresidents", poleLabel: "Co-Président", photo: "images/trombi-philippe.jpg" },
@@ -2090,11 +2156,11 @@
       { nom: "Xavier", role: "Dirigeant", pole: "dirigeants", poleLabel: "Dirigeant", photo: "images/trombi-xavier.jpg" },
       { nom: "Jérôme", role: "Dirigeant", pole: "dirigeants", poleLabel: "Dirigeant", photo: "images/trombi-jerome.jpg" },
       { nom: "Fabrice", role: "Dirigeant", pole: "dirigeants", poleLabel: "Dirigeant", photo: "images/trombi-fabrice.jpg" },
-      { nom: "Véronique", role: "Dirigeante", pole: "dirigeants", poleLabel: "Dirigeant", photo: "images/trombi-veronique.jpg" },
-      { nom: "Sarah", role: "Dirigeante", pole: "dirigeants", poleLabel: "Dirigeant", photo: "images/trombi-sarah.jpg" },
+      { nom: "Véronique", role: "Dirigeante", pole: "dirigeants", poleLabel: "Dirigeante", photo: "images/trombi-veronique.jpg" },
+      { nom: "Sarah", role: "Dirigeante", pole: "dirigeants", poleLabel: "Dirigeante", photo: "images/trombi-sarah.jpg" },
       { nom: "Charlie", role: "Dirigeant", pole: "dirigeants", poleLabel: "Dirigeant", photo: "images/trombi-charlie.jpg" },
-      { nom: "Mélanie", role: "Dirigeante", pole: "dirigeants", poleLabel: "Dirigeant", photo: "images/trombi-melanie.jpg" },
-      { nom: "Sylvie", role: "Dirigeante", pole: "dirigeants", poleLabel: "Dirigeant", photo: "images/trombi-sylvie.jpg" },
+      { nom: "Mélanie", role: "Dirigeante", pole: "dirigeants", poleLabel: "Dirigeante", photo: "images/trombi-melanie.jpg" },
+      { nom: "Sylvie", role: "Dirigeante", pole: "dirigeants", poleLabel: "Dirigeante", photo: "images/trombi-sylvie.jpg" },
       { nom: "Maurice", role: "Dirigeant", pole: "dirigeants", poleLabel: "Dirigeant", photo: "images/trombi-maurice.jpg" }
     ];
 
@@ -2124,9 +2190,9 @@
       });
     });
 
+    // Initialisation globale
+    renderWeekendSections();
     renderTrombi("all");
-
-    // Initialisation par defaut : Pole Jeunes -> U13 G
     selectPole('jeunes', 'U13 G');
 
     // ═══════════════════════════════════════
@@ -2156,12 +2222,10 @@
           drawer.classList.contains('open') ? closeDrawer() : openDrawer();
         });
 
-        // Fermer le drawer en cliquant sur un lien
         drawerLinks.forEach(link => {
           link.addEventListener('click', closeDrawer);
         });
 
-        // Fermer avec Escape
         document.addEventListener('keydown', e => {
           if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
         });
