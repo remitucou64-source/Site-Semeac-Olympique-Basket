@@ -1265,6 +1265,30 @@
       color: var(--text-dark-muted);
     }
 
+    .training-planning {
+      margin-bottom: 1.5rem;
+    }
+
+    .training-planning summary {
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .training-planning a {
+      display: block;
+      margin-top: 0.75rem;
+      color: var(--text-dark);
+    }
+
+    .training-planning img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+    }
+
     /* PLANNING DU WEEKEND */
     .we-grid {
       display: grid;
@@ -1678,6 +1702,14 @@
               <h2>Nos équipes & École de basket</h2>
             </div>
           </div>
+
+          <details class="training-planning">
+            <summary>Planning des entraînements 2026–2027</summary>
+            <a href="images/planning.png">
+              <img src="images/planning.png" alt="Tableau des entraînements du lundi au vendredi" loading="lazy">
+              Ouvrir le planning en grand
+            </a>
+          </details>
 
           <!-- NIVEAU 1 : CHOIX DU POLE -->
           <div class="pole-bar" id="pole-selector">
@@ -2100,7 +2132,7 @@
         horaires: [
           { jour: "Lundi", heure: "20h00 – 21h30", lieu: "Salle principale (avec U18 G2 + SG2)" },
           { jour: "Mardi", heure: "19h00 – 21h00", lieu: "Salle principale (avec SG1 + SG2)" },
-          { jour: "Mercredi", heure: "17h00 – 19h00", lieu: "Pradeau La Sède (avec U18 G2)" },
+          { jour: "Mercredi", heure: "17h00 – 19h00", avec: "U18 G2" },
           { jour: "Vendredi", heure: "19h30 – 20h30", lieu: "Salle principale" }
         ]
       },
@@ -2112,7 +2144,7 @@
         prochainMatch: { badge: "Domicile", titre: "vs USBL Basket", detail: "Dimanche 06/12 à 13h00" },
         horaires: [
           { jour: "Lundi", heure: "20h00 – 21h30", lieu: "Salle principale (avec U18 G1 + SG2)" },
-          { jour: "Mercredi", heure: "17h00 – 19h00", lieu: "Pradeau La Sède (avec U18 G1)" },
+          { jour: "Mercredi", heure: "17h00 – 19h00", avec: "U18 G1" },
           { jour: "Vendredi", heure: "18h30 – 19h30", lieu: "Salle principale" }
         ]
       },
@@ -2210,7 +2242,7 @@
           <div class="training-row">
             <strong>${h.jour}</strong>
             <span class="training-time">${h.heure}</span>
-            <span class="training-place">${h.lieu}</span>
+            <span class="training-place">${h.lieu ?? `Avec ${h.avec}`}</span>
           </div>
         `;
       });
