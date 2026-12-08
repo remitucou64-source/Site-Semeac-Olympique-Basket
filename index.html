@@ -1677,17 +1677,20 @@
         <div class="band-container">
           <div class="section-head">
             <div>
-              <span class="section-kicker" id="planning-kicker">Week-end du 05–06/12</span>
+              <span class="section-kicker" id="planning-kicker">Week-end du 12–13/12</span>
               <h2>Planning du weekend</h2>
             </div>
           </div>
 
           <div class="we-grid" id="we-grid">
             <div class="poster-card">
-              <img src="images/planning-weekend/planning-weekend-1.jpeg" alt="Planning du weekend 05-06/12 — Partie 1" loading="lazy">
+              <img src="images/planning-weekend/planning-weekend-1.jpeg" alt="Planning du weekend — Partie 1" loading="lazy">
             </div>
             <div class="poster-card">
-              <img src="images/planning-weekend/planning-weekend-2.jpeg" alt="Planning du weekend 05-06/12 — Partie 2" loading="lazy">
+              <img src="images/planning-weekend/planning-weekend-2.jpeg" alt="Planning du weekend — Partie 2" loading="lazy">
+            </div>
+            <div class="poster-card">
+              <img src="images/planning-weekend/planning-weekend-3.jpeg" alt="Planning du weekend — Partie 3" loading="lazy">
             </div>
           </div>
         </div>
@@ -1731,17 +1734,17 @@
         <div class="band-container">
           <div class="section-head">
             <div>
-              <span class="section-kicker" id="results-kicker">Scores officiels • Week-end des 28–29/11</span>
+              <span class="section-kicker" id="results-kicker">Scores officiels • Week-end des 05–06/12</span>
               <h2>Résultat du weekend</h2>
             </div>
           </div>
 
           <div class="results-grid" id="results-grid">
             <div class="result-card-light">
-              <img src="images/28-11-2026/28-11-2026 1.jpeg" alt="Résultats du week-end 28/11" loading="lazy">
+              <img src="images/05-06-12-2026/05-06-12-2026-1.jpeg" alt="Résultats du week-end 05-06/12 — Partie 1" loading="lazy">
             </div>
             <div class="result-card-light">
-              <img src="images/28-11-2026/28-11-2026 3.jpeg" alt="Résultats du week-end 29/11" loading="lazy">
+              <img src="images/05-06-12-2026/05-06-12-2026-2.jpeg" alt="Résultats du week-end 05-06/12 — Partie 2" loading="lazy">
             </div>
           </div>
         </div>
@@ -1970,17 +1973,18 @@
     // ═══════════════════════════════════════════════════════════════════
     const synchronisationWeekend = {
       planning: {
-        periode: "Week-end du 05–06/12",
+        periode: "Week-end du 12–13/12",
         affiches: [
-          { src: "images/planning-weekend/planning-weekend-1.jpeg", alt: "Planning du weekend 05-06/12 — Partie 1" },
-          { src: "images/planning-weekend/planning-weekend-2.jpeg", alt: "Planning du weekend 05-06/12 — Partie 2" }
+          { src: "images/planning-weekend/planning-weekend-1.jpeg", alt: "Planning du weekend — Partie 1" },
+          { src: "images/planning-weekend/planning-weekend-2.jpeg", alt: "Planning du weekend — Partie 2" },
+          { src: "images/planning-weekend/planning-weekend-3.jpeg", alt: "Planning du weekend — Partie 3" }
         ]
       },
       resultats: {
-        periode: "Scores officiels • Week-end des 28–29/11",
+        periode: "Scores officiels • Week-end des 05–06/12",
         affiches: [
-          { src: "images/28-11-2026/28-11-2026 1.jpeg", alt: "Résultats du week-end 28/11" },
-          { src: "images/28-11-2026/28-11-2026 3.jpeg", alt: "Résultats du week-end 29/11" }
+          { src: "images/05-06-12-2026/05-06-12-2026-1.jpeg", alt: "Résultats du week-end 05-06/12 — Partie 1" },
+          { src: "images/05-06-12-2026/05-06-12-2026-2.jpeg", alt: "Résultats du week-end 05-06/12 — Partie 2" }
         ]
       }
     };
@@ -1992,7 +1996,7 @@
       if (weGrid) {
         weGrid.innerHTML = synchronisationWeekend.planning.affiches.map(img => `
           <div class="poster-card">
-            <img src="${img.src}" alt="${img.alt}" loading="lazy">
+            <img src="${img.src}" alt="${img.alt}" loading="lazy" onerror="this.closest('.poster-card')?.remove()">
           </div>
         `).join('');
       }
@@ -2003,10 +2007,204 @@
       if (resultsGrid) {
         resultsGrid.innerHTML = synchronisationWeekend.resultats.affiches.map(img => `
           <div class="result-card-light">
-            <img src="${img.src}" alt="${img.alt}" loading="lazy">
+            <img src="${img.src}" alt="${img.alt}" loading="lazy" onerror="this.closest('.result-card-light')?.remove()">
           </div>
         `).join('');
       }
+    }
+
+    function extractDatesFromOcrText(text) {
+      const found = [];
+      const pad2 = n => String(n).padStart(2, '0');
+      const pushIfValid = (d, m) => {
+        const day = parseInt(d, 10);
+        const month = parseInt(m, 10);
+        if (day >= 1 && day <= 31 && month >= 1 && month <= 12) {
+          found.push(`${pad2(day)}/${pad2(month)}`);
+        }
+      };
+
+      const rangeRe = /(\d{1,2})\s*[-–]\s*(\d{1,2})\s*\/\s*(\d{1,2})/g;
+      let match;
+      while ((match = rangeRe.exec(text)) !== null) {
+        pushIfValid(match[1], match[3]);
+        pushIfValid(match[2], match[3]);
+      }
+
+      const singleRe = /(\d{1,2})\s*\/\s*(\d{1,2})/g;
+      while ((match = singleRe.exec(text)) !== null) {
+        pushIfValid(match[1], match[2]);
+      }
+      return found;
+    }
+
+    function formatWeekendPeriod(dates) {
+      const unique = Array.from(new Set(dates));
+      if (!unique.length) return null;
+
+      const hasDec = unique.some(d => d.endsWith('/12'));
+      const hasJan = unique.some(d => d.endsWith('/01'));
+      const toKey = d => {
+        const [dd, mm] = d.split('/').map(Number);
+        const adjMonth = (hasDec && hasJan && mm === 1) ? 13 : mm;
+        return adjMonth * 100 + dd;
+      };
+
+      unique.sort((a, b) => toKey(a) - toKey(b));
+      if (unique.length === 1) return `Week-end du ${unique[0]}`;
+
+      const first = unique[0];
+      const last = unique[unique.length - 1];
+      const [d1, m1] = first.split('/');
+      const [d2, m2] = last.split('/');
+      if (m1 === m2) return `Week-end du ${d1}–${d2}/${m1}`;
+      return `Week-end du ${first}–${last}`;
+    }
+
+    function preprocessCropForOcr(img, rx, ry, rw, rh) {
+      const scale = 2;
+      const sx = Math.floor(img.naturalWidth * rx);
+      const sy = Math.floor(img.naturalHeight * ry);
+      const sw = Math.max(1, Math.floor(img.naturalWidth * rw));
+      const sh = Math.max(1, Math.floor(img.naturalHeight * rh));
+      const w = sw * scale;
+      const h = sh * scale;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+
+      const imageData = ctx.getImageData(0, 0, w, h);
+      const src = imageData.data;
+      const bin = new Uint8Array(w * h);
+
+      for (let i = 0; i < w * h; i++) {
+        const lum = 0.299 * src[i * 4] + 0.587 * src[i * 4 + 1] + 0.114 * src[i * 4 + 2];
+        bin[i] = lum < 150 ? 0 : 255;
+      }
+
+      // 3x3 min-filter (dilate black pixels) to fill distressed font speckles
+      for (let y = 1; y < h - 1; y++) {
+        for (let x = 1; x < w - 1; x++) {
+          let v = 255;
+          for (let dy = -1; dy <= 1 && v === 255; dy++) {
+            for (let dx = -1; dx <= 1; dx++) {
+              if (bin[(y + dy) * w + (x + dx)] === 0) {
+                v = 0;
+                break;
+              }
+            }
+          }
+          const idx = (y * w + x) * 4;
+          src[idx] = src[idx + 1] = src[idx + 2] = v;
+          src[idx + 3] = 255;
+        }
+      }
+      ctx.putImageData(imageData, 0, 0);
+      return canvas;
+    }
+
+    function loadTesseractScript() {
+      if (window.Tesseract) return Promise.resolve(window.Tesseract);
+      return new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+        s.async = true;
+        s.onload = () => resolve(window.Tesseract);
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    }
+
+    async function syncPlanningDateFromImages() {
+      if (window.location.protocol === 'file:') return;
+      const planningKicker = document.getElementById('planning-kicker');
+      if (!planningKicker) return;
+
+      let meta = null;
+      try {
+        const res = await fetch(`planning_date.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) meta = await res.json();
+      } catch (_) {}
+
+      const candidateSources = (meta && Array.isArray(meta.images) && meta.images.length)
+        ? meta.images.map(i => i.src)
+        : synchronisationWeekend.planning.affiches.map(a => a.src);
+
+      const liveImages = [];
+      for (const src of candidateSources) {
+        try {
+          const r = await fetch(src, { cache: 'no-cache' });
+          if (!r.ok) continue;
+          const buf = await r.arrayBuffer();
+          liveImages.push({ src, bytes: buf.byteLength, blob: new Blob([buf], { type: r.headers.get('content-type') || 'image/jpeg' }) });
+        } catch (_) {}
+      }
+      if (!liveImages.length) return;
+
+      const forceOcr = new URLSearchParams(window.location.search).has('forceOcr');
+
+      if (!forceOcr && meta && meta.periode && Array.isArray(meta.images) &&
+          meta.images.length === liveImages.length &&
+          meta.images.every((m, idx) => m.src === liveImages[idx].src && m.bytes === liveImages[idx].bytes)) {
+        planningKicker.textContent = meta.periode;
+        return;
+      }
+
+      const signature = liveImages.map(i => `${i.src}:${i.bytes}`).join('|');
+      if (!forceOcr) {
+        try {
+          const cached = JSON.parse(localStorage.getItem('sob_planning_date_v1') || 'null');
+          if (cached && cached.signature === signature && cached.periode) {
+            planningKicker.textContent = cached.periode;
+            return;
+          }
+        } catch (_) {}
+      } else {
+        planningKicker.textContent = 'Week-end du …';
+      }
+
+      try {
+        const Tesseract = await loadTesseractScript();
+        const worker = await Tesseract.createWorker('eng');
+        await worker.setParameters({ tessedit_char_whitelist: '0123456789/-' });
+
+        const allDates = [];
+        for (const item of liveImages) {
+          const url = URL.createObjectURL(item.blob);
+          try {
+            const img = await new Promise((resolve, reject) => {
+              const el = new Image();
+              el.onload = () => resolve(el);
+              el.onerror = reject;
+              el.src = url;
+            });
+            const headerCanvas = preprocessCropForOcr(img, 0.20, 0.16, 0.60, 0.18);
+            const { data: headerData } = await worker.recognize(headerCanvas);
+            let dates = extractDatesFromOcrText(headerData.text || '');
+
+            if (!dates.length) {
+              const rightCanvas = preprocessCropForOcr(img, 0.68, 0.30, 0.30, 0.62);
+              const { data: rightData } = await worker.recognize(rightCanvas);
+              dates = extractDatesFromOcrText(rightData.text || '');
+            }
+            allDates.push(...dates);
+          } finally {
+            URL.revokeObjectURL(url);
+          }
+        }
+        await worker.terminate();
+
+        const formatted = formatWeekendPeriod(allDates);
+        if (formatted) {
+          planningKicker.textContent = formatted;
+          try {
+            localStorage.setItem('sob_planning_date_v1', JSON.stringify({ signature, periode: formatted }));
+          } catch (_) {}
+        }
+      } catch (_) {}
     }
 
     // ═══════════════════════════════════════════════════════════════════
@@ -2383,6 +2581,7 @@
 
     // Initialisation globale
     renderWeekendSections();
+    syncPlanningDateFromImages();
     renderTrombi("all");
     selectPole('jeunes', 'U13 G');
 

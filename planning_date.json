@@ -1,0 +1,20 @@
+{
+  "periode": "Week-end du 12–13/12",
+  "images": [
+    {
+      "src": "images/planning-weekend/planning-weekend-1.jpeg",
+      "bytes": 362795,
+      "dates": ["12/12"]
+    },
+    {
+      "src": "images/planning-weekend/planning-weekend-2.jpeg",
+      "bytes": 284711,
+      "dates": ["13/12"]
+    },
+    {
+      "src": "images/planning-weekend/planning-weekend-3.jpeg",
+      "bytes": 367468,
+      "dates": ["12/12"]
+    }
+  ]
+}
