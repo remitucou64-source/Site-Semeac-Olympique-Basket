@@ -8,14 +8,22 @@
   <meta name="description" content="Site officiel du Séméac Olympique Basket (65600 Séméac, Hautes-Pyrénées). Équipes de l'école de basket (U7 à U11) aux seniors, horaires d'entraînement, résultats du week-end et boutique officielle.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://semeac-olympique-basket.pages.dev/">
-  <link rel="icon" type="image/png" href="images/logo.png">
+  <!-- Icônes : onglet du navigateur, écran d'accueil iPhone/iPad, Android -->
+  <link rel="icon" type="image/png" sizes="96x96" href="images/favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="SO Basket">
+  <link rel="manifest" href="manifest.webmanifest">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:url" content="https://semeac-olympique-basket.pages.dev/">
   <meta property="og:site_name" content="Séméac Olympique Basket">
   <meta property="og:title" content="Séméac Olympique Basket — Site Officiel">
   <meta property="og:description" content="Des premiers dribbles aux plus beaux souvenirs. Équipes, résultats, entraînements et boutique du Séméac Olympique Basket (65600 Séméac).">
-  <meta property="og:image" content="images/logo-hero.png">
+  <meta property="og:image" content="https://semeac-olympique-basket.pages.dev/images/icon-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta name="theme-color" content="#09090B">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -62,6 +70,10 @@
       --xmas-red: #DC2626;
       --xmas-gold: #F59E0B;
       --xmas-gold-light: #FDE68A;
+
+      /* Accent "ballon" : la seule couleur ajoutée au noir et blanc du club */
+      --accent: #FF7A1A;
+      --accent-soft: rgba(255, 122, 26, 0.16);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -73,6 +85,44 @@
       color: var(--text-light);
       line-height: 1.5;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: var(--accent); color: #09090B; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    section[id] { scroll-margin-top: 0; }
+
+    .live-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+      animation: livePulse 2.2s infinite;
+    }
+
+    @keyframes livePulse {
+      0%   { box-shadow: 0 0 0 0 rgba(255, 122, 26, 0.55); }
+      70%  { box-shadow: 0 0 0 8px rgba(255, 122, 26, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 122, 26, 0); }
+    }
+
+    /* Apparition douce des sections (activée par JS, ignorée si animations réduites) */
+    .anim .band-container {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .anim .band-container.in {
+      opacity: 1;
+      transform: none;
     }
 
     /* ═══════════════════════════════════════════════════════════════
@@ -291,6 +341,14 @@
       background: #FFFFFF;
     }
 
+    .sidebar-nav a.active {
+      box-shadow: inset 2px 0 0 var(--accent);
+    }
+
+    .sidebar-nav a.active .dot {
+      background: var(--accent);
+    }
+
     .sidebar-footer {
       border-top: 1px solid var(--border-dark);
       padding-top: 1rem;
@@ -496,18 +554,36 @@
     /* HERO CLUB PRO IMMERSIF */
     .hero-pro {
       position: relative;
-      min-height: 440px;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: min(84vh, 680px);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 2.5rem;
-      padding: 4rem 3.5rem;
+      padding: 4.5rem 3.5rem 3.5rem;
       background-image:
-        linear-gradient(95deg, rgba(9, 9, 11, 0.96) 0%, rgba(9, 9, 11, 0.84) 55%, rgba(9, 9, 11, 0.45) 100%),
-        url('images/salle.jpg');
+        linear-gradient(100deg, rgba(9, 9, 11, 0.97) 0%, rgba(9, 9, 11, 0.88) 46%, rgba(9, 9, 11, 0.45) 100%),
+        url('images/salle-hero.jpg');
       background-size: cover;
       background-position: center;
       border-bottom: 1px solid var(--border-dark);
+    }
+
+    /* Rayures de l'écusson, en filigrane sur la droite */
+    .hero-pro::before {
+      content: "";
+      position: absolute;
+      top: -20%;
+      bottom: -20%;
+      right: -8%;
+      width: 54%;
+      z-index: -1;
+      pointer-events: none;
+      background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.055) 0 54px, transparent 54px 108px);
+      transform: skewX(-14deg);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 60%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 60%);
     }
 
     .hero-pro-inner {
@@ -555,19 +631,109 @@
 
     .hero-pro h1 {
       font-family: 'Oswald', sans-serif;
-      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      font-size: clamp(2.8rem, 6.2vw, 5.4rem);
       font-weight: 700;
       text-transform: uppercase;
-      line-height: 1.03;
-      letter-spacing: 0.5px;
-      margin-bottom: 1rem;
+      line-height: 0.98;
+      letter-spacing: -0.5px;
+      margin-bottom: 1.15rem;
+    }
+
+    /* "Basket" en lettres évidées */
+    .h1-outline {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.9);
+    }
+
+    @supports not (-webkit-text-stroke: 1px #fff) {
+      .h1-outline { color: #FFFFFF; }
     }
 
     .hero-pro p {
-      font-size: 1.05rem;
+      font-size: 1.1rem;
       color: #D4D4D8;
       max-width: 600px;
       margin-bottom: 2rem;
+    }
+
+    /* Prochain match à domicile, alimenté par les données FFBB */
+    .hero-next {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.9rem;
+      max-width: 100%;
+      margin-top: 1.6rem;
+      padding: 0.75rem 1.1rem 0.75rem 0.95rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      color: #FFFFFF;
+      text-decoration: none;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .hero-next[hidden] { display: none; }
+
+    .hero-next:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.32);
+      transform: translateY(-1px);
+    }
+
+    .hero-next-label {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      color: var(--accent);
+    }
+
+    .hero-next-main {
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.35;
+      margin-top: 0.15rem;
+    }
+
+    .hero-next-arrow {
+      margin-left: 0.4rem;
+      opacity: 0.7;
+      flex-shrink: 0;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2.4rem;
+      max-width: 600px;
+      margin-top: 2.2rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .hero-stat[hidden] { display: none; }
+
+    .hero-stat strong {
+      display: block;
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-stat span {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--text-light-muted);
     }
 
     .hero-cta-row {
@@ -653,9 +819,21 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 1.6px;
-      margin-bottom: 0.35rem;
-      display: block;
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
     }
+
+    .section-kicker::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .section-kicker.is-live::before { display: none; }
 
     .band-light .section-kicker { color: #71717A; }
     .band-dark .section-kicker { color: #A1A1AA; }
@@ -1063,14 +1241,38 @@
       box-shadow: 0 12px 32px rgba(9, 9, 11, 0.06);
       overflow: hidden;
       display: grid;
-      grid-template-columns: 1.1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       animation: slideFade 0.28s ease;
+    }
+
+    .roster-col {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .roster-col-right {
+      padding: 1.75rem;
+      gap: 1.15rem;
+      border-left: 1px solid var(--border-light);
+    }
+
+    .roster-head,
+    .roster-stand {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .roster-matches {
+      padding: 1.25rem 1.5rem;
     }
 
     .roster-media {
       background: #111115;
       position: relative;
-      min-height: 360px;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1079,9 +1281,13 @@
     .roster-media img {
       width: 100%;
       height: 100%;
-      max-height: 490px;
       object-fit: cover;
       display: block;
+    }
+
+    .roster-training {
+      padding: 1.35rem 1.5rem 1.6rem;
+      border-top: 1px solid var(--border-light);
     }
 
     .roster-no-photo {
@@ -1107,28 +1313,238 @@
       border: 1px solid rgba(255, 255, 255, 0.15);
     }
 
-    .roster-body {
-      padding: 2rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1.5rem;
-    }
-
     .roster-title-row {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
+      gap: 1rem;
       border-bottom: 1px solid var(--border-light);
       padding-bottom: 1rem;
     }
 
     .roster-title-row h3 {
       font-family: 'Oswald', sans-serif;
-      font-size: 2.2rem;
+      font-size: 2.4rem;
       font-weight: 700;
       text-transform: uppercase;
       line-height: 1;
+    }
+
+    .roster-comp {
+      margin-top: 0.45rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-dark-muted);
+      line-height: 1.4;
+    }
+
+    /* Rang au classement */
+    .rank-badge {
+      flex-shrink: 0;
+      min-width: 76px;
+      padding: 0.55rem 0.75rem;
+      border-radius: 12px;
+      background: #09090B;
+      color: #FFFFFF;
+      text-align: center;
+    }
+
+    .rank-badge strong {
+      display: block;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .rank-badge strong sup {
+      font-size: 0.5em;
+      font-weight: 600;
+      margin-left: 1px;
+    }
+
+    .rank-badge span {
+      display: block;
+      margin-top: 0.25rem;
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #A1A1AA;
+    }
+
+    .rank-badge.is-leader {
+      background: var(--accent);
+      color: #09090B;
+    }
+
+    .rank-badge.is-leader span { color: rgba(9, 9, 11, 0.72); }
+
+    /* Forme : 5 derniers matchs */
+    .form-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .form-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-dark-muted);
+      margin-right: 0.35rem;
+    }
+
+    .form-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .form-dot.win { background: var(--accent-green); }
+    .form-dot.loss { background: var(--accent-red); }
+    .form-dot.draw { background: #D4D4D8; color: #3F3F46; }
+
+    .form-record {
+      margin-left: auto;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-dark-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Classement de la poule */
+    .standings {
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    .standings summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.7rem 0.9rem;
+      background: var(--bg-offwhite);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.1px;
+      color: var(--text-dark-muted);
+    }
+
+    .standings summary::-webkit-details-marker { display: none; }
+
+    .standings summary::after,
+    .training-planning summary::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(45deg) translateY(-2px);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .standings[open] summary::after,
+    .training-planning[open] summary::after {
+      transform: rotate(-135deg) translateY(-2px);
+    }
+
+    .standings table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-dark);
+    }
+
+    .standings th {
+      padding: 0.45rem 0.4rem;
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #71717A;
+      text-align: center;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .standings td {
+      padding: 0.42rem 0.4rem;
+      text-align: center;
+      border-bottom: 1px solid #F0F0F2;
+    }
+
+    .standings tr:last-child td { border-bottom: none; }
+
+    .standings th.st-team,
+    .standings td.st-team {
+      text-align: left;
+      width: 100%;
+      max-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .standings td.st-team { font-weight: 600; }
+    .standings td.st-pos { color: #71717A; font-weight: 700; padding-left: 0.8rem; }
+    .standings td.st-pts { font-weight: 800; }
+    .standings td:last-child, .standings th:last-child { padding-right: 0.8rem; }
+
+    .standings tr.is-club td {
+      background: #09090B;
+      color: #FFFFFF;
+      font-weight: 800;
+    }
+
+    /* Liens vers le site de la fédération */
+    .ffbb-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .ffbb-link {
+      flex: 1 1 150px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.62rem 0.9rem;
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      background: #FFFFFF;
+      color: var(--text-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .ffbb-link:hover {
+      border-color: #09090B;
+      background: var(--bg-offwhite);
+    }
+
+    .ffbb-note {
+      font-size: 0.72rem;
+      color: #71717A;
     }
 
     .roster-cat-tag {
@@ -1185,6 +1601,22 @@
     .pill-loss { background: var(--accent-red-soft); color: var(--accent-red); }
     .pill-next { background: #09090B; color: #FFFFFF; }
     .pill-none { background: #E4E4E7; color: #52525B; }
+
+    .match-box.is-today {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .match-score {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .match-score .is-lower { color: #A1A1AA; }
 
     .match-main-info {
       font-weight: 800;
@@ -1266,18 +1698,32 @@
     }
 
     .training-planning {
-      margin-bottom: 1.5rem;
+      margin-top: 1.75rem;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      background: var(--bg-offwhite);
+      overflow: hidden;
     }
 
     .training-planning summary {
+      list-style: none;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
       font-weight: 700;
     }
 
+    .training-planning summary::-webkit-details-marker { display: none; }
+
     .training-planning a {
       display: block;
-      margin-top: 0.75rem;
+      padding: 0 1.25rem 1.1rem;
       color: var(--text-dark);
+      font-size: 0.85rem;
+      font-weight: 700;
     }
 
     .training-planning img {
@@ -1286,7 +1732,231 @@
       height: auto;
       border: 1px solid var(--border-light);
       border-radius: 8px;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.6rem;
+      background: #FFFFFF;
+    }
+
+    /* MATCHS & RESULTATS : bandeau alimenté par les données FFBB */
+    .md-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .md-controls .trombi-tabs { margin-bottom: 0; }
+
+    .rail-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-dark);
+      background: #141418;
+      color: #FFFFFF;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .rail-btn:hover {
+      background: #27272A;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .md-rail {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(248px, 272px);
+      gap: 1rem;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      padding: 0.3rem 0.3rem 1rem;
+      margin: 0 -0.3rem;
+      scrollbar-width: thin;
+      scrollbar-color: #3F3F46 transparent;
+    }
+
+    .md-card {
+      scroll-snap-align: start;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      background: var(--bg-dark-card);
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 1rem 1.05rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .md-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.35);
+      background: #1D1D23;
+    }
+
+    .md-card.is-today { border-color: var(--accent); }
+
+    .md-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--text-light-muted);
+    }
+
+    .md-top .md-when {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .md-card.is-today .md-when { color: var(--accent); }
+
+    .md-tag {
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      padding: 0.16rem 0.5rem;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .md-tag.home { background: #FFFFFF; color: #09090B; }
+    .md-tag.away { background: rgba(255, 255, 255, 0.1); color: #E4E4E7; }
+    .md-tag.win { background: rgba(22, 163, 74, 0.2); color: #4ADE80; }
+    .md-tag.loss { background: rgba(220, 38, 38, 0.2); color: #F87171; }
+    .md-tag.draw { background: rgba(255, 255, 255, 0.1); color: #E4E4E7; }
+
+    .md-mid {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .md-team {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .md-hour,
+    .md-score {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      line-height: 1;
+      color: #E4E4E7;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .md-score .is-lower { color: #71717A; }
+
+    .md-opp {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #E4E4E7;
+      line-height: 1.35;
+      min-height: 2.7em;
+    }
+
+    .md-opp small {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #71717A;
+      margin-right: 0.3rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .md-comp {
+      font-size: 0.7rem;
+      color: #71717A;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding-top: 0.55rem;
+    }
+
+    .md-empty {
+      grid-column: 1 / -1;
+      background: #141418;
+      border: 1px dashed var(--border-dark);
+      border-radius: 14px;
+      padding: 1.4rem 1.5rem;
+      color: var(--text-light-muted);
+      font-size: 0.92rem;
+    }
+
+    .md-empty a,
+    .md-foot a {
+      color: #FFFFFF;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .md-foot {
+      margin-top: 0.6rem;
+      font-size: 0.76rem;
+      color: #71717A;
+    }
+
+    /* Affiches cliquables + visionneuse */
+    .poster-card img,
+    .result-card-light img { cursor: zoom-in; }
+
+    .lightbox {
+      border: none;
+      padding: 0;
+      margin: auto;
+      background: transparent;
+      max-width: min(96vw, 900px);
+      max-height: 94vh;
+      overflow: visible;
+    }
+
+    .lightbox::backdrop {
+      background: rgba(5, 5, 7, 0.9);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+
+    .lightbox img {
+      display: block;
+      max-width: 100%;
+      max-height: 94vh;
+      border-radius: 12px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+      cursor: zoom-out;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(9, 9, 11, 0.75);
+      color: #FFFFFF;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
     }
 
     /* PLANNING DU WEEKEND */
@@ -1392,9 +2062,65 @@
     footer.pro-footer {
       background: #050507;
       color: var(--text-light-muted);
-      text-align: center;
-      padding: 1.8rem;
+      padding: 2.25rem 3.5rem 1.6rem;
       font-size: 0.82rem;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.25rem 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .footer-brand img {
+      width: 42px;
+      height: auto;
+      background: #FFFFFF;
+      border-radius: 8px;
+      padding: 3px;
+    }
+
+    .footer-brand strong {
+      display: block;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #FFFFFF;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.4rem;
+    }
+
+    .footer-links a {
+      color: #D4D4D8;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover { color: #FFFFFF; }
+
+    .footer-legal {
+      max-width: 1120px;
+      margin: 1.2rem auto 0;
+      font-size: 0.76rem;
+      color: #71717A;
     }
 
     @keyframes slideFade {
@@ -1406,7 +2132,7 @@
     #back-to-top {
       position: fixed;
       bottom: 1.5rem;
-      left: 1.5rem;
+      right: 1.5rem;
       z-index: 200;
       width: 44px;
       height: 44px;
@@ -1450,22 +2176,40 @@
         min-height: unset;
       }
       .hero-logo-wrap {
-        align-self: center;
-        width: 100%;
-        display: flex;
-        justify-content: center;
+        order: -1;
+        align-self: flex-start;
+        margin-top: 0.75rem;
       }
-      .hero-logo-wrap img { width: 110px; }
+      .hero-logo-wrap img { width: 88px; }
       .xmas-hat-hero {
-        width: 44px;
-        height: 36px;
-        top: -15px;
-        left: calc(50% - 62px);
+        width: 34px;
+        height: 27px;
+        top: -11px;
+        left: 3px;
       }
-      .hero-pro h1 { font-size: clamp(2rem, 7vw, 2.8rem); }
-      .hero-pro p { font-size: 0.95rem; }
+      .hero-pro::before { width: 90%; right: -30%; }
+      .hero-pro h1 { font-size: clamp(2.5rem, 12vw, 3.6rem); }
+      .hero-pro p { font-size: 0.98rem; margin-bottom: 1.5rem; }
       .hero-cta-row { flex-direction: column; gap: 0.65rem; }
       .btn-pro { width: 100%; justify-content: center; }
+      .hero-next { display: flex; margin-top: 1.25rem; }
+      .hero-next-arrow { margin-left: auto; }
+      .hero-stats { gap: 0.9rem 1.75rem; margin-top: 1.6rem; padding-top: 1.1rem; }
+      .hero-stat strong { font-size: 1.7rem; }
+
+      /* Ancres : on laisse la place de l'en-tête collant */
+      section[id] { scroll-margin-top: 60px; }
+
+      /* Matchs & résultats */
+      .md-controls { width: 100%; }
+      .md-controls .trombi-tabs { flex: 1; }
+      .md-controls .trombi-tab { flex: 1; }
+      .rail-btn { display: none; }
+      .md-rail { grid-auto-columns: minmax(236px, 78%); }
+
+      /* Pied de page */
+      footer.pro-footer { padding: 1.75rem 1.1rem 1.4rem; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
 
       /* Sections */
       .band-light, .band-dark { padding: 2.25rem 1.1rem; }
@@ -1474,10 +2218,15 @@
       .actu-grid { grid-template-columns: 1fr; gap: 1rem; }
 
       /* Roster */
-      .roster-card { grid-template-columns: 1fr; }
-      .roster-media { min-height: 240px; }
-      .roster-body { padding: 1.25rem; gap: 1rem; }
-      .roster-title-row h3 { font-size: 1.7rem; }
+      /* Une seule colonne : photo, titre, matchs, classement, entraînements */
+      .roster-card { display: flex; flex-direction: column; }
+      .roster-col { display: contents; }
+      .roster-media { order: 1; }
+      .roster-head { order: 2; padding: 1.25rem 1.25rem 0; }
+      .roster-matches { order: 3; padding: 1rem 1.25rem 0; }
+      .roster-stand { order: 4; padding: 1rem 1.25rem 1.25rem; }
+      .roster-training { order: 5; padding: 1.25rem; }
+      .roster-title-row h3 { font-size: 1.9rem; }
 
       /* Matchday */
       .matchday-grid { grid-template-columns: 1fr; gap: 0.65rem; }
@@ -1509,7 +2258,6 @@
       #back-to-top {
         bottom: 1rem;
         right: 1rem;
-        left: auto;
         width: 40px;
         height: 40px;
       }
@@ -1522,6 +2270,17 @@
       .training-row { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
       .hero-pro { padding: 1.75rem 1rem; }
       .band-light, .band-dark { padding: 1.75rem 1rem; }
+      .standings .st-diff { display: none; }
+      .standings td:nth-last-child(2), .standings th:nth-last-child(2) { padding-right: 0.8rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
@@ -1555,6 +2314,7 @@
   <nav class="mobile-drawer" id="mobile-drawer" aria-label="Navigation mobile">
     <div class="drawer-label">Club &amp; Matchday</div>
     <a href="#accueil"><span class="drawer-dot"></span>Accueil</a>
+    <a href="#matchday"><span class="drawer-dot"></span>Matchs &amp; résultats</a>
     <a href="#actualites"><span class="drawer-dot"></span>Actualités</a>
     <a href="#planning-weekend"><span class="drawer-dot"></span>Planning du week-end</a>
     <a href="#equipes"><span class="drawer-dot"></span>Nos équipes (17)</a>
@@ -1604,6 +2364,7 @@
         <nav class="sidebar-nav">
           <div class="sidebar-label">Club &amp; Matchday</div>
           <a href="#accueil"><span class="dot"></span>Accueil</a>
+          <a href="#matchday"><span class="dot"></span>Matchs &amp; résultats</a>
           <a href="#actualites"><span class="dot"></span>Actualités</a>
           <a href="#planning-weekend"><span class="dot"></span>Planning du weekend</a>
           <a href="#equipes"><span class="dot"></span>Nos équipes (17)</a>
@@ -1636,11 +2397,20 @@
       <section class="hero-pro" id="accueil">
         <div class="hero-pro-inner">
           <div class="badge-pro">Portail Officiel • Saison 2026–2027</div>
-          <h1>Séméac Olympique<br>Basket</h1>
-          <p>Des premiers Dribbles aux plus beaux souvenirs.</p>
+          <h1>Séméac Olympique <span class="h1-outline">Basket</span></h1>
+          <p>Des premiers dribbles aux plus beaux souvenirs.</p>
           <div class="hero-cta-row">
             <a href="#equipes" class="btn-pro primary">Explorer nos équipes</a>
-            <a href="#planning-weekend" class="btn-pro ghost">Matchs du week-end</a>
+            <a href="#matchday" class="btn-pro ghost">Matchs &amp; résultats</a>
+          </div>
+
+          <!-- Rempli automatiquement à partir de ffbb.json -->
+          <a href="#matchday" class="hero-next" id="hero-next" hidden></a>
+
+          <div class="hero-stats">
+            <div class="hero-stat"><strong>17</strong><span>Équipes</span></div>
+            <div class="hero-stat" id="stat-semaine" hidden><strong>–</strong><span>Matchs sous 7 jours</span></div>
+            <div class="hero-stat" id="stat-victoires" hidden><strong>–</strong><span>Victoires cette saison</span></div>
           </div>
         </div>
         <div class="hero-logo-wrap">
@@ -1651,6 +2421,35 @@
             <rect x="8" y="33" width="40" height="10" rx="5" fill="#FFFFFF"/>
           </svg>
           <img src="images/logo-hero.png" alt="Logo Officiel Séméac Olympique Basket-ball">
+        </div>
+      </section>
+
+      <!-- MATCHS & RESULTATS (DONNEES FFBB, MISES A JOUR AUTOMATIQUEMENT) -->
+      <section class="band-dark" id="matchday">
+        <div class="band-container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker is-live"><span class="live-dot"></span>Données officielles FFBB</span>
+              <h2>Matchs &amp; résultats</h2>
+            </div>
+            <div class="md-controls">
+              <div class="trombi-tabs" id="md-tabs">
+                <button class="trombi-tab active" data-view="avenir">À venir</button>
+                <button class="trombi-tab" data-view="resultats">Résultats</button>
+              </div>
+              <button class="rail-btn" id="md-prev" aria-label="Matchs précédents">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <button class="rail-btn" id="md-next" aria-label="Matchs suivants">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="md-rail" id="md-rail">
+            <div class="md-empty">Calendriers, résultats et classements de toutes nos équipes sur <a href="https://competitions.ffbb.com/ligues/occ/comites/0065/clubs/occ0065013" target="_blank" rel="noopener noreferrer">le site de la FFBB &rarr;</a></div>
+          </div>
+          <p class="md-foot" id="md-foot"></p>
         </div>
       </section>
 
@@ -1701,18 +2500,10 @@
         <div class="band-container">
           <div class="section-head">
             <div>
-              <span class="section-kicker">Effectifs, Résultats & Prochains Matchs</span>
-              <h2>Nos équipes & École de basket</h2>
+              <span class="section-kicker">Classements, résultats &amp; prochains matchs</span>
+              <h2>Nos équipes &amp; École de basket</h2>
             </div>
           </div>
-
-          <details class="training-planning" open>
-            <summary>Planning des entraînements 2026–2027</summary>
-            <a href="images/planning.png">
-              <img src="images/planning.png" alt="Tableau des entraînements du lundi au vendredi" loading="lazy">
-              Ouvrir le planning en grand
-            </a>
-          </details>
 
           <!-- NIVEAU 1 : CHOIX DU POLE -->
           <div class="pole-bar" id="pole-selector">
@@ -1726,6 +2517,14 @@
 
           <!-- FICHE DYNAMIQUE DE L'EQUIPE SELECTIONNEE -->
           <div id="roster-display"></div>
+
+          <details class="training-planning" open>
+            <summary>Planning des entraînements 2026–2027</summary>
+            <a href="images/planning.png">
+              <img src="images/planning.png" alt="Tableau des entraînements du lundi au vendredi" loading="lazy">
+              Ouvrir le planning en grand
+            </a>
+          </details>
         </div>
       </section>
 
@@ -1962,10 +2761,32 @@
       </section>
 
       <footer class="pro-footer">
-        &copy; 2026 Séméac Olympique Basket — Tous droits réservés • Portail Officiel
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <img src="images/logo.png" alt="" loading="lazy">
+            <div>
+              <strong>Séméac Olympique Basket</strong>
+              <span>2 rue Théophile Gauthier, 65600 Séméac</span>
+            </div>
+          </div>
+          <nav class="footer-links" aria-label="Liens de pied de page">
+            <a href="#matchday">Matchs</a>
+            <a href="#equipes">Équipes</a>
+            <a href="#boutique">Boutique</a>
+            <a href="#contact">Contact</a>
+            <a href="https://competitions.ffbb.com/ligues/occ/comites/0065/clubs/occ0065013" target="_blank" rel="noopener noreferrer">Fiche club FFBB &nearr;</a>
+          </nav>
+        </div>
+        <div class="footer-legal">&copy; 2026 Séméac Olympique Basket — Tous droits réservés • Portail Officiel</div>
       </footer>
     </main>
   </div>
+
+  <!-- VISIONNEUSE D'AFFICHES -->
+  <dialog class="lightbox" id="lightbox" aria-label="Affiche en grand">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Fermer">&times;</button>
+    <img id="lightbox-img" src="" alt="">
+  </dialog>
 
   <script>
     // ═══════════════════════════════════════════════════════════════════
@@ -2216,8 +3037,7 @@
         categorie: "École de Basket",
         photo: null,
         notePhoto: "Photo d'équipe U7 / Baby Basket à venir.",
-        dernierResultat: { statut: "none", badge: "Plateau", titre: "Pas de match officiel", detail: "Week-end des 28–29/11" },
-        prochainMatch: { badge: "Repos", titre: "Pas de match programmé", detail: "Week-end des 05–06/12" },
+        noteCompetition: "Baby basket : séances découverte et plateaux, sans championnat ni classement.",
         horaires: [
           { jour: "Mardi", heure: "17h30 – 18h30", lieu: "Salle principale (Baby Basket)" }
         ]
@@ -2226,8 +3046,6 @@
         pole: "ecole",
         categorie: "École de Basket",
         photo: "images/u9-f.jpg",
-        dernierResultat: { statut: "loss", badge: "Défaite", titre: "Séméac 1 – 3 J.A.B", detail: "Domicile • 21/11 à 10h00" },
-        prochainMatch: { badge: "Repos", titre: "Pas de match programmé", detail: "Week-end des 05–06/12" },
         horaires: [
           { jour: "Mercredi", heure: "15h30 – 16h30", lieu: "Salle principale (avec U11 F)" },
           { jour: "Jeudi", heure: "18h00 – 19h00", lieu: "Salle principale" }
@@ -2237,8 +3055,6 @@
         pole: "ecole",
         categorie: "École de Basket",
         photo: "images/u9-g.jpg",
-        dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 4 – 0 Tarbes", detail: "Extérieur • 21/11 à 12h00" },
-        prochainMatch: { badge: "Repos", titre: "Pas de match programmé", detail: "Week-end des 05–06/12" },
         horaires: [
           { jour: "Mercredi", heure: "14h00 – 15h30", lieu: "Salle principale (avec U11 G)" },
           { jour: "Vendredi", heure: "17h30 – 18h30", lieu: "Salle principale (avec U11 G)" }
@@ -2248,8 +3064,6 @@
         pole: "ecole",
         categorie: "École de Basket",
         photo: "images/u11-f.jpg",
-        dernierResultat: { statut: "loss", badge: "Défaite", titre: "Défaite vs TBF", detail: "Extérieur • 28/11 à 11h00" },
-        prochainMatch: { badge: "Repos", titre: "Pas de match programmé", detail: "Week-end des 05–06/12" },
         horaires: [
           { jour: "Mercredi", heure: "15h30 – 16h30", lieu: "Salle principale (avec U9 F)" },
           { jour: "Jeudi", heure: "17h30 – 19h00", lieu: "Salle principale" }
@@ -2259,8 +3073,6 @@
         pole: "ecole",
         categorie: "École de Basket",
         photo: "images/u11-g.jpg",
-        dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 46 – 40 Tarbes", detail: "Domicile • 21/11 à 11h00" },
-        prochainMatch: { badge: "Repos", titre: "Pas de match programmé", detail: "Week-end des 05–06/12" },
         horaires: [
           { jour: "Mercredi", heure: "14h00 – 15h30", lieu: "Salle principale (avec U9 G)" },
           { jour: "Vendredi", heure: "17h30 – 18h30", lieu: "Salle principale (avec U9 G)" }
@@ -2270,8 +3082,6 @@
         pole: "jeunes",
         categorie: "Pôle Jeunes",
         photo: "images/u13-g.jpg",
-        dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 79 – 46 Adversaire", detail: "Extérieur • 21/11 à 14h00" },
-        prochainMatch: { badge: "Domicile", titre: "vs Basket Club Lourdais", detail: "Samedi 05/12 à 11h00" },
         horaires: [
           { jour: "Mardi", heure: "17h30 – 19h00", lieu: "Salle principale (U13G1)" },
           { jour: "Jeudi", heure: "17h30 – 18h30", lieu: "Collège (U13G1)" }
@@ -2281,8 +3091,6 @@
         pole: "jeunes",
         categorie: "Pôle Jeunes",
         photo: "images/u13-f.jpg",
-        dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 54 – 32 BC Lavedan", detail: "Extérieur • 21/11 à 13h00" },
-        prochainMatch: { badge: "Extérieur", titre: "vs Auch Basket Club", detail: "Samedi 05/12 à 9h45" },
         horaires: [
           { jour: "Lundi", heure: "17h30 – 19h00", lieu: "Salle principale (avec U15 F)" },
           { jour: "Jeudi", heure: "18h30 – 19h30", lieu: "Collège" }
@@ -2292,8 +3100,6 @@
         pole: "jeunes",
         categorie: "Pôle Jeunes",
         photo: "images/u15-g1.jpg",
-        dernierResultat: { statut: "loss", badge: "Défaite", titre: "Séméac 77 – 88 Ossun", detail: "Extérieur • 28/11 à 12h00" },
-        prochainMatch: { badge: "Domicile", titre: "vs Avenir Muretain", detail: "Samedi 05/12 à 15h00" },
         horaires: [
           { jour: "Mercredi", heure: "18h00 – 19h30", lieu: "Salle principale (avec U15 G2)" },
           { jour: "Vendredi", heure: "17h30 – 18h45", lieu: "Collège" }
@@ -2303,8 +3109,6 @@
         pole: "jeunes",
         categorie: "Pôle Jeunes",
         photo: "images/u15-g2.jpg",
-        dernierResultat: { statut: "loss", badge: "Défaite", titre: "Séméac 26 – 68 Piranhas", detail: "Extérieur • 28/11 à 15h30" },
-        prochainMatch: { badge: "Extérieur", titre: "Match à l'extérieur", detail: "Samedi 05/12 à 16h30" },
         horaires: [
           { jour: "Lundi", heure: "19h00 – 20h00", lieu: "Salle principale" },
           { jour: "Mercredi", heure: "18h00 – 19h30", lieu: "Salle principale (avec U15 G1)" }
@@ -2314,8 +3118,6 @@
         pole: "jeunes",
         categorie: "Pôle Jeunes",
         photo: "images/u15-f.jpg",
-        dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 61 – 57 Vicoise", detail: "Extérieur • 21/11 à 15h00" },
-        prochainMatch: { badge: "Repos", titre: "Pas de match programmé", detail: "Week-end des 05–06/12" },
         horaires: [
           { jour: "Lundi", heure: "17h30 – 19h00", lieu: "Salle principale (avec U13 F)" },
           { jour: "Jeudi", heure: "19h30 – 20h30", lieu: "Collège" }
@@ -2325,8 +3127,6 @@
         pole: "jeunes",
         categorie: "Pôle Jeunes",
         photo: "images/u18-g1.jpg",
-        dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 123 – 64 ASLB", detail: "Domicile • 29/11 à 13h00" },
-        prochainMatch: { badge: "Extérieur", titre: "vs UO Pamiers Basket", detail: "Dimanche 06/12 à 11h00" },
         horaires: [
           { jour: "Lundi", heure: "20h00 – 21h30", lieu: "Salle principale (avec U18 G2 + SG2)" },
           { jour: "Mardi", heure: "19h00 – 21h00", lieu: "Salle principale (avec SG1 + SG2)" },
@@ -2338,8 +3138,6 @@
         pole: "jeunes",
         categorie: "Pôle Jeunes",
         photo: "images/u18-g2.jpg",
-        dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 84 – 73 Astro BC Toulouse", detail: "Domicile • 29/11 à 11h00" },
-        prochainMatch: { badge: "Domicile", titre: "vs USBL Basket", detail: "Dimanche 06/12 à 13h00" },
         horaires: [
           { jour: "Lundi", heure: "20h00 – 21h30", lieu: "Salle principale (avec U18 G1 + SG2)" },
           { jour: "Mercredi", heure: "17h00 – 19h00", avec: "U18 G1" },
@@ -2350,8 +3148,6 @@
         pole: "jeunes",
         categorie: "Pôle Jeunes",
         photo: "images/u18-g3.jpg",
-        dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 68 – 40 Pamiers", detail: "Extérieur • 21/11 à 14h30" },
-        prochainMatch: { badge: "Repos", titre: "Pas de match programmé", detail: "Week-end des 05–06/12" },
         horaires: [
           { jour: "Lundi", heure: "19h30 – 21h00", lieu: "Usine Tarbes" },
           { jour: "Jeudi", heure: "19h00 – 20h30", lieu: "Salle principale" }
@@ -2362,8 +3158,6 @@
         categorie: "Pôle Jeunes",
         photo: null,
         notePhoto: "Photo d'équipe U18 F à venir.",
-        dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 80 – 61 UAL Basket", detail: "Domicile • 21/11 à 16h30" },
-        prochainMatch: { badge: "Domicile", titre: "vs J.A.B Basket", detail: "Samedi 05/12 à 13h00" },
         horaires: [
           { jour: "Lundi", heure: "19h00 – 20h30", lieu: "Collège ou Usine (avec SF1)" },
           { jour: "Mercredi", heure: "16h30 – 18h00", lieu: "Salle principale" },
@@ -2374,8 +3168,6 @@
         pole: "seniors",
         categorie: "Pôle Seniors",
         photo: "images/sg1.jpg",
-        dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 73 – 60 BC Léguevinois", detail: "Extérieur • 28/11 à 15h30" },
-        prochainMatch: { badge: "Extérieur", titre: "vs Auch Basket Club", detail: "Samedi 05/12 à 20h00" },
         horaires: [
           { jour: "Mardi", heure: "19h00 – 21h00", lieu: "Salle principale (avec SG2 + U18 G1)" },
           { jour: "Vendredi", heure: "20h30 – 22h00", lieu: "Salle principale" }
@@ -2385,8 +3177,6 @@
         pole: "seniors",
         categorie: "Pôle Seniors",
         photo: "images/sg2.jpg",
-        dernierResultat: { statut: "none", badge: "Repos", titre: "Exempt le 28–29/11", detail: "Aucun score enregistré ce week-end" },
-        prochainMatch: { badge: "Repos", titre: "Pas de match programmé", detail: "Week-end des 05–06/12" },
         horaires: [
           { jour: "Lundi", heure: "20h00 – 21h30", lieu: "Salle principale (avec U18 G1 + U18 G2)" },
           { jour: "Mardi", heure: "19h00 – 21h00", lieu: "Salle principale (avec SG1 + U18 G1)" },
@@ -2397,8 +3187,6 @@
         pole: "seniors",
         categorie: "Pôle Seniors",
         photo: "images/sf.jpg",
-        dernierResultat: { statut: "win", badge: "Victoire", titre: "Séméac 48 – 40 SO Maubourguet", detail: "Domicile • 29/11 à 13h00" },
-        prochainMatch: { badge: "Domicile", titre: "vs SO Maubourguet (SF1)", detail: "Samedi 05/12 à 18h00" },
         horaires: [
           { jour: "Lundi", heure: "19h00 – 20h30", lieu: "Collège ou Usine (avec U18 F)" },
           { jour: "Jeudi", heure: "20h30 – 22h00", lieu: "Salle principale (SF1)" }
@@ -2421,82 +3209,465 @@
       btnSalle.textContent = isOpen ? 'Masquer la photo de notre salle' : 'Afficher la photo de notre salle';
     });
 
+    // ═══════════════════════════════════════════════════════════════════
+    // 3. DONNEES FFBB : CLASSEMENTS, RESULTATS ET PROCHAINS MATCHS
+    //    Tout vient de ffbb.json, régénéré automatiquement par
+    //    update_ffbb.py (GitHub Actions). Rien à saisir à la main ici.
+    // ═══════════════════════════════════════════════════════════════════
+    const FFBB_CLUB_URL = 'https://competitions.ffbb.com/ligues/occ/comites/0065/clubs/occ0065013';
+    const JOURS = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
+    const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+    const LETTRE = { win: 'V', loss: 'D', draw: 'N' };
+    const LIBELLE = { win: 'Victoire', loss: 'Défaite', draw: 'Match nul' };
+    const PILL = { win: 'pill-win', loss: 'pill-loss', draw: 'pill-none' };
+
+    let ffbb = null;               // contenu de ffbb.json
+    let ffbbEtat = 'chargement';   // 'chargement' | 'ok' | 'indisponible'
+    let ffbbChargeLe = 0;
+    let equipeAffichee = null;
+    let vueMatchs = 'avenir';
+
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => (
+      { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+    ));
+
+    // "2026-12-12T18:30" (heure française) -> Date
+    function parseDate(iso) {
+      const [d, t = '00:00'] = String(iso).split('T');
+      const [y, mo, da] = d.split('-').map(Number);
+      const [h, mi] = t.split(':').map(Number);
+      return new Date(y, mo - 1, da, h, mi);
+    }
+
+    const heure = dt => `${dt.getHours()}h${String(dt.getMinutes()).padStart(2, '0')}`;
+    const jourCourt = dt => `${JOURS[dt.getDay()]} ${dt.getDate()} ${MOIS[dt.getMonth()]}`;
+
+    function relatif(dt, now) {
+      const jour = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      const n = Math.round((jour(dt) - jour(now)) / 86400000);
+      if (n === 0) return "aujourd'hui";
+      if (n === 1) return 'demain';
+      if (n > 1 && n < 15) return `dans ${n} jours`;
+      return '';
+    }
+
+    // Les noms FFBB sont en capitales : "IE - AUCH BASKET CLUB - 2" -> "Auch Basket Club (2)"
+    const PETITS_MOTS = new Set(['de', 'du', 'des', 'la', 'le', 'les', 'et', 'en', 'sur', 'sous']);
+    const MOTS_COURTS = new Set(['mas', 'lys', 'vic', 'noe', 'sud', 'est', 'bas', 'puy', 'cap']);
+    function nomClub(brut) {
+      let s = String(brut || '').trim();
+      let suffixe = '';
+      const forfait = /\s*\((FG|Forfait G[ée]n[ée]ral)\)\s*$/i;
+      if (forfait.test(s)) { s = s.replace(forfait, ''); suffixe = ' (forfait général)'; }
+      s = s.replace(/^IE\s*-\s*/i, '');
+      let numero = '';
+      const m = s.match(/\s-\s(\d+)$/);
+      if (m) { numero = m[1]; s = s.slice(0, m.index); }
+      if (/^SEMEAC OLYMPIQUE$/i.test(s)) {
+        s = 'Séméac Olympique';
+      } else {
+        s = s.split(/\s+/).map((mot, i) => {
+          const bas = mot.toLowerCase();
+          if (i > 0 && PETITS_MOTS.has(bas)) return bas;
+          const sigle = /[.\d\/]/.test(mot) || mot.length <= 2 || (mot.length === 3 && !MOTS_COURTS.has(bas));
+          if (sigle) return mot;
+          return bas
+            .replace(/(^|[-'’])(\p{L})/gu, (_, sep, lettre) => sep + lettre.toUpperCase())
+            .replace(/^D(['’])/, (_, apo) => (i > 0 ? 'd' : 'D') + apo);
+        }).join(' ');
+      }
+      return s + (numero && numero !== '1' ? ` (${numero})` : '') + suffixe;
+    }
+
+    // "TROPHEE MAGALI AGON" -> "Trophee Magali Agon" ; les libellés déjà rédigés ne bougent pas
+    function libelleCompetition(s) {
+      s = String(s || '').trim();
+      if (!s || s !== s.toUpperCase()) return s;
+      return s.toLowerCase().replace(/(^|[\s\-\/])(\p{L})/gu, (_, sep, lettre) => sep + lettre.toUpperCase());
+    }
+
+    const issue = m => (m.score_club > m.score_adv ? 'win' : m.score_club < m.score_adv ? 'loss' : 'draw');
+
+    function scoreHtml(m) {
+      const i = issue(m);
+      return `<span class="${i === 'loss' ? 'is-lower' : ''}">${m.score_club}</span> – ` +
+             `<span class="${i === 'win' ? 'is-lower' : ''}">${m.score_adv}</span>`;
+    }
+
+    // Lit les matchs d'une équipe et en tire dernier résultat, prochain match et forme
+    function analyseEquipe(nom, now = new Date()) {
+      const e = ffbb && ffbb.equipes ? ffbb.equipes[nom] : null;
+      if (!e) return null;
+      const matchs = (e.matchs || [])
+        .filter(m => !m.forfait_general)
+        .map(m => ({ ...m, dt: parseDate(m.date), equipe: nom, championnat: m.competition === e.competition }));
+      const joues = matchs.filter(m => m.joue);
+      // Un match commencé il y a moins de 2 h reste affiché comme "prochain match"
+      const limite = new Date(now.getTime() - 2 * 3600000);
+      const avenir = matchs.filter(m => !m.joue && m.dt >= limite);
+      const dernier = joues[joues.length - 1] || null;
+      // Match récent dont la FFBB n'a pas encore enregistré le score
+      const enAttente = matchs.filter(m =>
+        !m.joue && m.dt < limite && (now - m.dt) < 6 * 86400000 && (!dernier || m.dt > dernier.dt)
+      ).pop() || null;
+      return { e, joues, avenir, dernier, enAttente, prochain: avenir[0] || null, forme: joues.slice(-5) };
+    }
+
+    const toutesLesAnalyses = now => Object.keys(donneesEquipes)
+      .map(nom => analyseEquipe(nom, now))
+      .filter(Boolean);
+
+    function majTexte() {
+      const d = new Date(ffbb && ffbb.updated_at);
+      return isNaN(d) ? '' : `le ${d.getDate()} ${MOIS[d.getMonth()]} à ${heure(d)}`;
+    }
+
+    // Garde-fou : si la FFBB n'a pas pu être relue depuis plus de 9 jours, résultats et
+    // classements ne sont plus affichés (ils seraient peut-être faux). Il ne reste que le
+    // calendrier, connu pour toute la saison, et les liens vers le site de la fédération.
+    const FFBB_PEREMPTION = 9 * 86400000;
+    function ffbbPerime() {
+      const d = new Date(ffbb && ffbb.updated_at);
+      return isNaN(d) || Date.now() - d > FFBB_PEREMPTION;
+    }
+
+    // "Journée 9" en championnat, sinon le nom de la coupe
+    const contexteMatch = m => (m.championnat
+      ? (m.journee ? `Journée ${m.journee}` : '')
+      : libelleCompetition(m.competition));
+
+    // Colonne de droite de la fiche équipe : classement, résultats, liens FFBB
+    function blocFFBB(teamName) {
+      const now = new Date();
+      const a = analyseEquipe(teamName, now);
+      const enTete = (sousTitre, badge) => `
+        <div class="roster-title-row">
+          <div>
+            <h3>${teamName}</h3>
+            <div class="roster-comp">${sousTitre}</div>
+          </div>
+          ${badge}
+        </div>`;
+
+      if (!a) {
+        const note = donneesEquipes[teamName].noteCompetition;
+        const texte = note || (ffbbEtat === 'chargement'
+          ? 'Chargement des données FFBB…'
+          : 'Calendrier et classement de cette équipe sur le site de la fédération :');
+        const liens = note || ffbbEtat === 'chargement' ? '' : `
+          <div class="ffbb-links">
+            <a class="ffbb-link" href="${FFBB_CLUB_URL}" target="_blank" rel="noopener noreferrer"><span>Calendrier FFBB</span><span>&nearr;</span></a>
+            <a class="ffbb-link" href="${FFBB_CLUB_URL}" target="_blank" rel="noopener noreferrer"><span>Classement FFBB</span><span>&nearr;</span></a>
+          </div>`;
+        return {
+          head: enTete('Saison 2026–2027', ''),
+          matches: '',
+          stand: `<p class="match-sub-info" style="font-size: 0.9rem; margin: 0;">${texte}</p>${liens}`
+        };
+      }
+
+      const { e, joues, dernier, enAttente, prochain, forme } = a;
+      const perime = ffbbPerime();
+      const poule = e.poule ? (/^poule/i.test(e.poule) ? e.poule : `Poule ${e.poule}`) : '';
+      const sousTitre = [e.competition, poule].filter(Boolean).map(esc).join(' · ');
+      const badge = e.position && !perime ? `
+          <div class="rank-badge ${e.position === 1 ? 'is-leader' : ''}" title="Classement FFBB">
+            <strong>${e.position}<sup>${e.position === 1 ? 'er' : 'e'}</sup></strong>
+            <span>${e.nb_equipes ? `sur ${e.nb_equipes}` : 'au classement'}</span>
+          </div>` : '';
+
+      const victoires = joues.filter(m => issue(m) === 'win').length;
+      const defaites = joues.filter(m => issue(m) === 'loss').length;
+      const formeHtml = forme.length && !perime ? `
+          <div class="form-row">
+            <span class="form-label">Forme</span>
+            ${forme.map(m => `<span class="form-dot ${issue(m)}" title="${esc(`${jourCourt(m.dt)} · ${m.score_club}–${m.score_adv} contre ${nomClub(m.adversaire)}`)}">${LETTRE[issue(m)]}</span>`).join('')}
+            <span class="form-record">${victoires} V · ${defaites} D cette saison</span>
+          </div>` : '';
+
+      let boiteDernier;
+      if (perime) {
+        boiteDernier = `
+          <div class="match-box-label"><span>Dernier résultat</span><span class="pill-status pill-none">Sur ffbb.com</span></div>
+          <div class="match-main-info">À consulter sur le site de la FFBB</div>
+          <div class="match-sub-info">La mise à jour automatique des scores est momentanément en pause.</div>`;
+      } else if (enAttente) {
+        boiteDernier = `
+          <div class="match-box-label"><span>Dernier match</span><span class="pill-status pill-none">Score en attente</span></div>
+          <div class="match-main-info">contre ${esc(nomClub(enAttente.adversaire))}</div>
+          <div class="match-sub-info">${[jourCourt(enAttente.dt), enAttente.domicile ? 'Domicile' : 'Extérieur', 'résultat pas encore validé par la FFBB'].join(' · ')}</div>`;
+      } else if (dernier) {
+        const i = issue(dernier);
+        boiteDernier = `
+          <div class="match-box-label"><span>Dernier résultat</span><span class="pill-status ${PILL[i]}">${LIBELLE[i]}</span></div>
+          <div class="match-score">${scoreHtml(dernier)}</div>
+          <div class="match-main-info">contre ${esc(nomClub(dernier.adversaire))}</div>
+          <div class="match-sub-info">${[jourCourt(dernier.dt), dernier.domicile ? 'Domicile' : 'Extérieur', contexteMatch(dernier)].filter(Boolean).map(esc).join(' · ')}</div>`;
+      } else {
+        boiteDernier = `
+          <div class="match-box-label"><span>Dernier résultat</span><span class="pill-status pill-none">À venir</span></div>
+          <div class="match-main-info">Aucun match joué</div>
+          <div class="match-sub-info">Le premier résultat s'affichera ici.</div>`;
+      }
+
+      let boiteProchain;
+      let aujourdhui = false;
+      if (prochain) {
+        const rel = relatif(prochain.dt, now);
+        aujourdhui = rel === "aujourd'hui";
+        boiteProchain = `
+          <div class="match-box-label"><span>Prochain match</span><span class="pill-status pill-next">${prochain.domicile ? 'Domicile' : 'Extérieur'}</span></div>
+          <div class="match-score">${heure(prochain.dt)}</div>
+          <div class="match-main-info">contre ${esc(nomClub(prochain.adversaire))}</div>
+          <div class="match-sub-info">${[jourCourt(prochain.dt) + (rel ? ` (${rel})` : ''), contexteMatch(prochain)].filter(Boolean).map(esc).join(' · ')}</div>`;
+      } else {
+        boiteProchain = `
+          <div class="match-box-label"><span>Prochain match</span><span class="pill-status pill-none">À venir</span></div>
+          <div class="match-main-info">Pas de match programmé</div>
+          <div class="match-sub-info">Le calendrier FFBB ne prévoit rien pour l'instant.</div>`;
+      }
+
+      const signe = n => (n > 0 ? `+${n}` : n ?? '–');
+      const classementHtml = e.classement && e.classement.length && !perime ? `
+          <details class="standings" open>
+            <summary><span>Classement${e.code ? ` · ${esc(e.code)}` : ''}</span></summary>
+            <table>
+              <thead>
+                <tr><th>#</th><th class="st-team">Équipe</th><th class="st-pts">Pts</th><th>J</th><th>G</th><th>P</th><th class="st-diff">+/-</th></tr>
+              </thead>
+              <tbody>
+                ${e.classement.map(l => `
+                <tr class="${l.club ? 'is-club' : ''}">
+                  <td class="st-pos">${l.pos}</td>
+                  <td class="st-team">${esc(nomClub(l.equipe))}</td>
+                  <td class="st-pts">${l.pts ?? '–'}</td>
+                  <td>${l.j ?? '–'}</td>
+                  <td>${l.g ?? '–'}</td>
+                  <td>${l.p ?? '–'}</td>
+                  <td class="st-diff">${signe(l.diff)}</td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </details>` : '';
+
+      const maj = majTexte();
+      return {
+        head: enTete(sousTitre, badge) + formeHtml,
+        matches: `
+          <div class="matchday-grid">
+            <div class="match-box">
+              <div>${boiteDernier}</div>
+              <a href="#resultats" class="match-poster-link">Affiche résultats &rarr;</a>
+            </div>
+            <div class="match-box ${aujourdhui ? 'is-today' : ''}">
+              <div>${boiteProchain}</div>
+              <a href="#planning-weekend" class="match-poster-link">Affiche planning &rarr;</a>
+            </div>
+          </div>`,
+        stand: `
+          ${classementHtml}
+          <div class="ffbb-links">
+            <a class="ffbb-link" href="${esc(e.liens.calendrier)}" target="_blank" rel="noopener noreferrer"><span>Calendrier FFBB</span><span>&nearr;</span></a>
+            <a class="ffbb-link" href="${esc(e.liens.classement)}" target="_blank" rel="noopener noreferrer"><span>Classement FFBB</span><span>&nearr;</span></a>
+          </div>
+          ${perime
+            ? `<div class="ffbb-note">Classement et résultats à jour sur le site de la FFBB${maj ? ` · calendrier vérifié ${maj}` : ''}</div>`
+            : (maj ? `<div class="ffbb-note">Données officielles FFBB · mises à jour ${maj}</div>` : '')}`
+      };
+    }
+
     function renderTeamCard(teamName) {
       const container = document.getElementById('roster-display');
       const team = donneesEquipes[teamName];
       if (!team) return;
+      equipeAffichee = teamName;
 
       const mediaHtml = team.photo
         ? `<img src="${team.photo}" alt="Équipe ${teamName}">`
         : `<div class="roster-no-photo">${team.notePhoto || "Photo à venir."}</div>`;
 
-      let resBadgeClass = 'pill-none';
-      if (team.dernierResultat.statut === 'win') resBadgeClass = 'pill-win';
-      if (team.dernierResultat.statut === 'loss') resBadgeClass = 'pill-loss';
-
-      let trainingsHtml = '<div class="training-list">';
-      team.horaires.forEach(h => {
-        trainingsHtml += `
+      const trainingsHtml = team.horaires.map(h => `
           <div class="training-row">
             <strong>${h.jour}</strong>
             <span class="training-time">${h.heure}</span>
             <span class="training-place">${h.lieu ?? `Avec ${h.avec}`}</span>
-          </div>
-        `;
-      });
-      trainingsHtml += '</div>';
+          </div>`).join('');
+
+      // Classement, dernier résultat et prochain match : données FFBB
+      const blocs = blocFFBB(teamName);
 
       container.innerHTML = `
         <div class="roster-card">
-          <div class="roster-media">
-            <span class="roster-badge-overlay">${team.categorie}</span>
-            ${mediaHtml}
+          <div class="roster-col roster-col-left">
+            <div class="roster-media">
+              <span class="roster-badge-overlay">${team.categorie}</span>
+              ${mediaHtml}
+            </div>
+            ${blocs.matches ? `<div class="roster-matches">${blocs.matches}</div>` : ''}
+            <div class="roster-training training-block">
+              <h4>Créneaux d'entraînement</h4>
+              <div class="training-list">${trainingsHtml}</div>
+            </div>
           </div>
 
-          <div class="roster-body">
-            <div>
-              <div class="roster-title-row">
-                <h3>${teamName}</h3>
-                <span class="roster-cat-tag">Saison 2026–2027</span>
-              </div>
-
-              <!-- DERNIER RESULTAT & PROCHAIN MATCH SYNCHRONISES AVEC LES AFFICHES -->
-              <div class="matchday-grid" style="margin-top: 1.15rem;">
-                <div class="match-box">
-                  <div>
-                    <div class="match-box-label">
-                      <span>Dernier résultat</span>
-                      <span class="pill-status ${resBadgeClass}">${team.dernierResultat.badge}</span>
-                    </div>
-                    <div class="match-main-info">${team.dernierResultat.titre}</div>
-                    <div class="match-sub-info">${team.dernierResultat.detail}</div>
-                  </div>
-                  <a href="#resultats" class="match-poster-link">Affiche résultats &rarr;</a>
-                </div>
-
-                <div class="match-box">
-                  <div>
-                    <div class="match-box-label">
-                      <span>Prochain match</span>
-                      <span class="pill-status pill-next">${team.prochainMatch.badge}</span>
-                    </div>
-                    <div class="match-main-info">${team.prochainMatch.titre}</div>
-                    <div class="match-sub-info">${team.prochainMatch.detail}</div>
-                  </div>
-                  <a href="#planning-weekend" class="match-poster-link">Affiche planning &rarr;</a>
-                </div>
-              </div>
-            </div>
-
-            <!-- HORAIRES ENTRAINEMENTS -->
-            <div class="training-block">
-              <h4>Créneaux d'entraînement</h4>
-              ${trainingsHtml}
-            </div>
+          <div class="roster-col roster-col-right">
+            <div class="roster-head">${blocs.head}</div>
+            <div class="roster-stand">${blocs.stand}</div>
           </div>
         </div>
       `;
     }
+
+    // Ouvre la fiche d'une équipe depuis le bandeau "Matchs & résultats"
+    function ouvrirEquipe(nom) {
+      const team = donneesEquipes[nom];
+      if (!team) return;
+      document.querySelectorAll('#pole-selector .pole-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.pole === team.pole);
+      });
+      selectPole(team.pole, nom);
+      document.getElementById('equipes').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function carteMatch(m, now) {
+      const adversaire = `<span class="md-opp"><small>vs</small>${esc(nomClub(m.adversaire))}</span>`;
+      const competition = `<span class="md-comp">${esc(libelleCompetition(m.competition))}</span>`;
+      if (m.joue) {
+        const i = issue(m);
+        return `
+          <button class="md-card" data-team="${esc(m.equipe)}" title="Voir la fiche ${esc(m.equipe)}">
+            <span class="md-top">
+              <span class="md-when">${esc(jourCourt(m.dt))}</span>
+              <span class="md-tag ${i}">${LIBELLE[i]}</span>
+            </span>
+            <span class="md-mid"><span class="md-team">${esc(m.equipe)}</span><span class="md-score">${scoreHtml(m)}</span></span>
+            ${adversaire}
+            ${competition}
+          </button>`;
+      }
+      const aujourdhui = relatif(m.dt, now) === "aujourd'hui";
+      return `
+        <button class="md-card ${aujourdhui ? 'is-today' : ''}" data-team="${esc(m.equipe)}" title="Voir la fiche ${esc(m.equipe)}">
+          <span class="md-top">
+            <span class="md-when">${aujourdhui ? '<span class="live-dot"></span>Aujourd\'hui' : esc(jourCourt(m.dt))}</span>
+            <span class="md-tag ${m.domicile ? 'home' : 'away'}">${m.domicile ? 'Domicile' : 'Extérieur'}</span>
+          </span>
+          <span class="md-mid"><span class="md-team">${esc(m.equipe)}</span><span class="md-hour">${heure(m.dt)}</span></span>
+          ${adversaire}
+          ${competition}
+        </button>`;
+    }
+
+    // Bandeau "Matchs & résultats" : tous les matchs du club sur une dizaine de jours
+    function renderMatchday() {
+      if (!ffbb) return; // sans données, le lien vers le site FFBB reste affiché
+      const rail = document.getElementById('md-rail');
+      const now = new Date();
+      const analyses = toutesLesAnalyses(now);
+      const fenetre = 8 * 86400000;
+      let liste;
+      if (vueMatchs === 'avenir') {
+        liste = analyses.flatMap(a => a.avenir).sort((x, y) => x.dt - y.dt);
+        const proches = liste.filter(m => m.dt - now <= fenetre);
+        liste = proches.length >= 4 ? proches : liste.slice(0, 8);
+      } else {
+        liste = analyses.flatMap(a => a.joues).sort((x, y) => y.dt - x.dt);
+        const recents = liste.filter(m => now - m.dt <= fenetre);
+        liste = recents.length >= 4 ? recents : liste.slice(0, 8);
+      }
+      const perime = ffbbPerime();
+      if (perime && vueMatchs !== 'avenir') {
+        rail.innerHTML = `<div class="md-empty">Les derniers résultats sont à consulter sur <a href="${FFBB_CLUB_URL}" target="_blank" rel="noopener noreferrer">le site de la FFBB &rarr;</a></div>`;
+      } else {
+        rail.innerHTML = liste.length
+          ? liste.map(m => carteMatch(m, now)).join('')
+          : `<div class="md-empty">${vueMatchs === 'avenir' ? 'Aucun match programmé pour le moment.' : 'Aucun résultat pour le moment.'}</div>`;
+      }
+      rail.scrollLeft = 0;
+
+      const maj = majTexte();
+      document.getElementById('md-foot').innerHTML =
+        `${maj ? `${perime ? 'Calendrier vérifié' : 'Mis à jour'} ${maj} · ` : ''}Cliquez sur un match pour ouvrir la fiche de l'équipe · ` +
+        `<a href="${FFBB_CLUB_URL}" target="_blank" rel="noopener noreferrer">Tout le club sur ffbb.com &nearr;</a>`;
+    }
+
+    // Hero : prochain match à domicile + chiffres de la saison
+    function renderHero() {
+      if (!ffbb) return;
+      const now = new Date();
+      const analyses = toutesLesAnalyses(now);
+      const aVenir = analyses.flatMap(a => a.avenir).sort((x, y) => x.dt - y.dt);
+
+      const chip = document.getElementById('hero-next');
+      const domicile = aVenir.find(m => m.domicile);
+      if (chip && domicile) {
+        const rel = relatif(domicile.dt, now);
+        const quand = rel === "aujourd'hui" || rel === 'demain' ? rel : jourCourt(domicile.dt);
+        chip.innerHTML = `
+          <span>
+            <span class="hero-next-label"><span class="live-dot"></span>Prochain match à domicile</span>
+            <span class="hero-next-main" style="display: block;">${esc(domicile.equipe)} reçoit ${esc(nomClub(domicile.adversaire))} · ${esc(quand)} à ${heure(domicile.dt)}</span>
+          </span>
+          <svg class="hero-next-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>`;
+        chip.hidden = false;
+      }
+
+      const stat = (id, valeur) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.querySelector('strong').textContent = valeur;
+        el.hidden = false;
+      };
+      stat('stat-semaine', aVenir.filter(m => m.dt - now <= 7 * 86400000).length);
+      if (ffbbPerime()) {
+        document.getElementById('stat-victoires').hidden = true;
+      } else {
+        stat('stat-victoires', analyses.flatMap(a => a.joues).filter(m => issue(m) === 'win').length);
+      }
+    }
+
+    async function chargerFFBB() {
+      try {
+        const res = await fetch(`ffbb.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!data || typeof data.equipes !== 'object') throw new Error('format inattendu');
+        ffbb = data;
+        ffbbEtat = 'ok';
+      } catch (_) {
+        ffbbEtat = ffbb ? 'ok' : 'indisponible';
+      }
+      ffbbChargeLe = Date.now();
+      renderMatchday();
+      renderHero();
+      if (equipeAffichee) renderTeamCard(equipeAffichee);
+    }
+
+    document.getElementById('md-rail').addEventListener('click', e => {
+      const carte = e.target.closest('.md-card');
+      if (carte) ouvrirEquipe(carte.dataset.team);
+    });
+
+    document.querySelectorAll('#md-tabs .trombi-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#md-tabs .trombi-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        vueMatchs = btn.dataset.view;
+        renderMatchday();
+      });
+    });
+
+    [['md-prev', -1], ['md-next', 1]].forEach(([id, sens]) => {
+      document.getElementById(id).addEventListener('click', () => {
+        const rail = document.getElementById('md-rail');
+        rail.scrollBy({ left: sens * rail.clientWidth * 0.8, behavior: 'smooth' });
+      });
+    });
+
+    // Au retour sur l'onglet, on recharge les données si elles datent de plus de 10 minutes
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && Date.now() - ffbbChargeLe > 10 * 60000) chargerFFBB();
+    });
 
     function selectPole(poleKey, defaultTeam) {
       const pillsContainer = document.getElementById('team-pills');
@@ -2584,6 +3755,7 @@
     syncPlanningDateFromImages();
     renderTrombi("all");
     selectPole('jeunes', 'U13 G');
+    chargerFFBB();
 
     // ═══════════════════════════════════════
     // BURGER MENU MOBILE
@@ -2648,10 +3820,61 @@
     })();
 
     // ═══════════════════════════════════════
+    // MENU ACTIF AU DEFILEMENT + APPARITION DES SECTIONS
+    // ═══════════════════════════════════════
+    (function() {
+      if (!('IntersectionObserver' in window)) return;
+
+      const liens = new Map(
+        [...document.querySelectorAll('.sidebar-nav a[href^="#"]')].map(a => [a.getAttribute('href').slice(1), a])
+      );
+      const espion = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting || !liens.has(entry.target.id)) return;
+          liens.forEach(a => a.classList.remove('active'));
+          liens.get(entry.target.id).classList.add('active');
+        });
+      }, { rootMargin: '-30% 0px -65% 0px' });
+      document.querySelectorAll('main section[id]').forEach(section => espion.observe(section));
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.documentElement.classList.add('anim');
+      const apparition = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('in');
+          apparition.unobserve(entry.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('.band-container').forEach(bloc => apparition.observe(bloc));
+    })();
+
+    // ═══════════════════════════════════════
+    // VISIONNEUSE D'AFFICHES (PLANNING, RESULTATS, ACTUALITES)
+    // ═══════════════════════════════════════
+    (function() {
+      const visionneuse = document.getElementById('lightbox');
+      const image = document.getElementById('lightbox-img');
+      if (!visionneuse || !image || typeof visionneuse.showModal !== 'function') return;
+
+      document.addEventListener('click', e => {
+        const affiche = e.target.closest('.poster-card img, .result-card-light img');
+        if (!affiche) return;
+        image.src = affiche.currentSrc || affiche.src;
+        image.alt = affiche.alt;
+        visionneuse.showModal();
+      });
+
+      // Un clic n'importe où (image, fond, bouton) referme la visionneuse
+      visionneuse.addEventListener('click', () => visionneuse.close());
+    })();
+
+    // ═══════════════════════════════════════
     // ANIMATION FLOCONS DE NEIGE (THEME NOEL)
     // ═══════════════════════════════════════
     (function() {
       if (!document.body.classList.contains('theme-noel')) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const canvas = document.getElementById('snow-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
