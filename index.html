@@ -1160,7 +1160,7 @@
         <div class="ball-slot" id="slot-hero"></div>
       </div>
       <div class="hero-bas">
-        <p>Le club de basket de Séméac, dans les Hautes-Pyrénées&nbsp;: <span id="nb-equipes">17</span>&nbsp;équipes, du baby basket aux seniors.</p>
+        <p>Séméac Olympique, du premier dribble aux plus beaux souvenirs.</p>
         <!-- Prochain match à domicile : rempli automatiquement à partir de ffbb.json -->
         <a class="next-home coupe" id="next-home" href="#equipes" hidden></a>
       </div>
@@ -2029,7 +2029,8 @@
 
     // ── Le club : bureau et dirigeants ──
     function renderClub() {
-      document.getElementById('nb-equipes').textContent = Object.keys(donneesEquipes).length;
+      const nbEquipesEl = document.getElementById('nb-equipes');
+      if (nbEquipesEl) nbEquipesEl.textContent = Object.keys(donneesEquipes).length;
       document.getElementById('people').innerHTML = GROUPES_CLUB.map(([cle, nom]) => {
         const membres = membresClub.filter(m => m.pole === cle);
         if (!membres.length) return '';
