@@ -1483,27 +1483,41 @@
     const partenaires = [
       {
         nom: "Ange Ibos",
-        logo: "images/nos partenaires/ange ibos.jfif",
+        logo: "images/nos partenaires/ange-ibos.jfif",
+        autres: ["ange ibos.jfif"],
         url: "https://www.boulangerie-ange.fr/stores/boulangerie-ange-ibos/"
       },
       {
         nom: "Bon Cap Garage",
-        logo: "images/nos partenaires/bon cap garage.jfif",
+        logo: "images/nos partenaires/bon-cap-garage.jfif",
+        autres: ["bon cap garage.jfif"],
         url: "https://www.facebook.com/atelierboncap/?locale=fr_FR"
       },
       {
         nom: "Caubet Immobilier",
-        logo: "images/nos partenaires/caubet immobilier.png",
+        logo: "images/nos partenaires/caubet-immobilier.png",
+        autres: ["caubet immobilier.png"],
         url: "https://caubet-immobilier.com/fr/"
       },
       {
         nom: "Intermarché Séméac",
-        logo: "images/nos partenaires/inter marché semeac.png",
+        logo: "images/nos partenaires/inter-marche-semeac.png",
+        autres: [
+          "intermarche-semeac.png",
+          "inter-marché-semeac.png",
+          "inter marché semeac.png",
+          "intermarche semeac.png",
+          "intermarche-semeac.jfif",
+          "inter-marche-semeac.jfif",
+          "intermarche-semeac.jpg",
+          "inter-marche-semeac.jpg"
+        ],
         url: "https://www.intermarche.com/magasins/11110/semeac-65600/infos-pratiques"
       },
       {
         nom: "Sport 2000 Orleix",
-        logo: "images/nos partenaires/sport 2000 orleix.jfif",
+        logo: "images/nos partenaires/sport-2000 orleix.jfif",
+        autres: ["sport-2000-orleix.jfif", "sport 2000 orleix.jfif"],
         url: "https://www.sport2000.fr/magasins/sport-2000-orleix"
       },
       {
@@ -2172,13 +2186,13 @@
     function renderPartenaires() {
       const grille = document.getElementById('partners-grid');
       if (!grille) return;
-      grille.innerHTML = partenaires.map(p => {
+      grille.innerHTML = partenaires.map((p, idx) => {
         const src = encodeURI(p.logo);
         const lien = String(p.url || '').trim();
         const type = detecterTypeLien(lien);
         const contenu = `
           <span class="partner-logo">
-            <img src="${esc(src)}" alt="Logo ${esc(p.nom)}" loading="lazy">
+            <img src="${esc(src)}" data-idx="${idx}" alt="Logo ${esc(p.nom)}" loading="lazy">
           </span>
           <span class="partner-foot">
             <strong>${esc(p.nom)}</strong>
@@ -2188,6 +2202,39 @@
           ? `<a class="partner-card coupe" href="${esc(lien)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(p.nom)} (${esc(type)})">${contenu}</a>`
           : `<div class="partner-card coupe">${contenu}</div>`;
       }).join('');
+
+      grille.querySelectorAll('img').forEach(img => {
+        const p = partenaires[Number(img.dataset.idx)];
+        const fichiers = [p.logo.split('/').pop(), ...(p.autres || [])];
+        const dossiers = [
+          'images/nos partenaires/',
+          'images/nos-partenaires/',
+          'images/Nos partenaires/',
+          'nos partenaires/',
+          'nos-partenaires/',
+          'images/'
+        ];
+        const essais = [];
+        for (const d of dossiers) {
+          for (const f of fichiers) {
+            const chemin = encodeURI(d + f);
+            if (chemin !== img.getAttribute('src') && !essais.includes(chemin)) {
+              essais.push(chemin);
+            }
+          }
+        }
+        img.addEventListener('error', () => {
+          const suivant = essais.shift();
+          if (suivant) {
+            img.src = suivant;
+          } else {
+            img.replaceWith(Object.assign(document.createElement('span'), {
+              textContent: p.nom,
+              style: 'font-family:var(--display);font-size:1.25rem;text-align:center;text-transform:uppercase;'
+            }));
+          }
+        });
+      });
     }
 
     // ── Le club : bureau et dirigeants ──
