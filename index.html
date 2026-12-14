@@ -1315,7 +1315,7 @@
           <div class="poster-row"></div>
         </div>
         <div class="poster-group" data-groupe="resultats">
-          <p class="label" id="results-kicker">Résultats du week-end &bull; Week-end des 12–13/12</p>
+          <p class="label" id="results-kicker">Résultats du week-end</p>
           <div class="poster-row"></div>
         </div>
       </div>
@@ -1477,11 +1477,11 @@
         ]
       },
       resultats: {
-        periode: "Résultats du week-end • Week-end des 12–13/12",
+        periode: "Résultats du week-end",
         affiches: [
-          { src: "images/resultat-weekend/resultat-weekend-1.jpeg", alt: "Résultats du week-end 12–13/12 — Partie 1" },
-          { src: "images/resultat-weekend/resultat-weekend-2.jpeg", alt: "Résultats du week-end 12–13/12 — Partie 2" },
-          { src: "images/resultat-weekend/resultat-weekend-3.jpeg", alt: "Résultats du week-end 12–13/12 — Partie 3" }
+          { src: "images/resultat-weekend/resultat-weekend-1.jpeg", alt: "Résultats du week-end — Partie 1" },
+          { src: "images/resultat-weekend/resultat-weekend-2.jpeg", alt: "Résultats du week-end — Partie 2" },
+          { src: "images/resultat-weekend/resultat-weekend-3.jpeg", alt: "Résultats du week-end — Partie 3" }
         ]
       }
     };
@@ -2603,7 +2603,7 @@
     }
 
     // ═══════════════════════════════════════════════════════════════════
-    // 4. DATE DU PLANNING ET DES RESULTATS LUE SUR LES AFFICHES
+    // 4. DATE DU PLANNING LUE SUR LES AFFICHES
     //    planning_date.json est produit par update_planning_date.py ; si les
     //    affiches ont changé depuis, la date est relue dans le navigateur.
     // ═══════════════════════════════════════════════════════════════════
@@ -2804,49 +2804,6 @@
       } catch (_) {}
     }
 
-    async function syncResultsDateFromImages() {
-      if (window.location.protocol === 'file:') return;
-      const resultsKicker = document.getElementById('results-kicker');
-      if (!resultsKicker) return;
-
-      const liveImages = [];
-      for (const a of synchronisationWeekend.resultats.affiches) {
-        try {
-          const r = await fetch(a.src, { cache: 'no-cache' });
-          if (!r.ok) continue;
-          const buf = await r.arrayBuffer();
-          liveImages.push({ src: a.src, bytes: buf.byteLength, blob: new Blob([buf], { type: r.headers.get('content-type') || 'image/jpeg' }) });
-        } catch (_) {}
-      }
-      if (!liveImages.length) return;
-
-      const forceOcr = new URLSearchParams(window.location.search).has('forceOcr');
-      const signature = liveImages.map(i => `${i.src}:${i.bytes}`).join('|');
-      if (!forceOcr) {
-        try {
-          const cached = JSON.parse(localStorage.getItem('sob_results_date_v1') || 'null');
-          if (cached && cached.signature === signature && cached.label) {
-            resultsKicker.textContent = cached.label;
-            return;
-          }
-        } catch (_) {}
-      }
-
-      try {
-        const formatted = await ocrDatesFromLiveImages(liveImages);
-        if (formatted) {
-          const periode = formatted.includes('–')
-            ? formatted.replace(/^Week-end du /, 'Week-end des ')
-            : formatted;
-          const label = `Résultats du week-end • ${periode}`;
-          resultsKicker.textContent = label;
-          try {
-            localStorage.setItem('sob_results_date_v1', JSON.stringify({ signature, label }));
-          } catch (_) {}
-        }
-      } catch (_) {}
-    }
-
     // ── Neige de Noël : seulement avec class="theme-noel" sur <body> ──
     function demarrerNeige() {
       if (!document.body.classList.contains('theme-noel') || sansAnimation.matches) return;
@@ -2921,7 +2878,6 @@
     // ═══════════════════════════════════════════════════════════════════
     renderAffiches();
     syncPlanningDateFromImages();
-    syncResultsDateFromImages();
     renderPartenaires();
     renderClub();
     renderChoixEquipe();
