@@ -1315,7 +1315,7 @@
           <div class="poster-row"></div>
         </div>
         <div class="poster-group" data-groupe="resultats">
-          <p class="label" id="results-kicker">Scores officiels &bull; Week-end des 05–06/12</p>
+          <p class="label" id="results-kicker">Résultats du week-end &bull; Week-end des 12–13/12</p>
           <div class="poster-row"></div>
         </div>
       </div>
@@ -1477,10 +1477,11 @@
         ]
       },
       resultats: {
-        periode: "Scores officiels • Week-end des 05–06/12",
+        periode: "Résultats du week-end • Week-end des 12–13/12",
         affiches: [
-          { src: "images/05-06-12-2026/05-06-12-2026-1.jpeg", alt: "Résultats du week-end 05-06/12 — Partie 1" },
-          { src: "images/05-06-12-2026/05-06-12-2026-2.jpeg", alt: "Résultats du week-end 05-06/12 — Partie 2" }
+          { src: "images/resultat-weekend/resultat-weekend-1.jpeg", alt: "Résultats du week-end 12–13/12 — Partie 1" },
+          { src: "images/resultat-weekend/resultat-weekend-2.jpeg", alt: "Résultats du week-end 12–13/12 — Partie 2" },
+          { src: "images/resultat-weekend/resultat-weekend-3.jpeg", alt: "Résultats du week-end 12–13/12 — Partie 3" }
         ]
       }
     };
@@ -2602,7 +2603,7 @@
     }
 
     // ═══════════════════════════════════════════════════════════════════
-    // 4. DATE DU PLANNING LUE SUR LES AFFICHES
+    // 4. DATE DU PLANNING ET DES RESULTATS LUE SUR LES AFFICHES
     //    planning_date.json est produit par update_planning_date.py ; si les
     //    affiches ont changé depuis, la date est relue dans le navigateur.
     // ═══════════════════════════════════════════════════════════════════
@@ -2711,6 +2712,39 @@
       });
     }
 
+    async function ocrDatesFromLiveImages(liveImages) {
+      const Tesseract = await loadTesseractScript();
+      const worker = await Tesseract.createWorker('eng');
+      await worker.setParameters({ tessedit_char_whitelist: '0123456789/-' });
+
+      const allDates = [];
+      for (const item of liveImages) {
+        const url = URL.createObjectURL(item.blob);
+        try {
+          const img = await new Promise((resolve, reject) => {
+            const el = new Image();
+            el.onload = () => resolve(el);
+            el.onerror = reject;
+            el.src = url;
+          });
+          const headerCanvas = preprocessCropForOcr(img, 0.20, 0.16, 0.60, 0.18);
+          const { data: headerData } = await worker.recognize(headerCanvas);
+          let dates = extractDatesFromOcrText(headerData.text || '');
+
+          if (!dates.length) {
+            const rightCanvas = preprocessCropForOcr(img, 0.68, 0.30, 0.30, 0.62);
+            const { data: rightData } = await worker.recognize(rightCanvas);
+            dates = extractDatesFromOcrText(rightData.text || '');
+          }
+          allDates.push(...dates);
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+      }
+      await worker.terminate();
+      return formatWeekendPeriod(allDates);
+    }
+
     async function syncPlanningDateFromImages() {
       if (window.location.protocol === 'file:') return;
       const planningKicker = document.getElementById('planning-kicker');
@@ -2760,41 +2794,54 @@
       }
 
       try {
-        const Tesseract = await loadTesseractScript();
-        const worker = await Tesseract.createWorker('eng');
-        await worker.setParameters({ tessedit_char_whitelist: '0123456789/-' });
-
-        const allDates = [];
-        for (const item of liveImages) {
-          const url = URL.createObjectURL(item.blob);
-          try {
-            const img = await new Promise((resolve, reject) => {
-              const el = new Image();
-              el.onload = () => resolve(el);
-              el.onerror = reject;
-              el.src = url;
-            });
-            const headerCanvas = preprocessCropForOcr(img, 0.20, 0.16, 0.60, 0.18);
-            const { data: headerData } = await worker.recognize(headerCanvas);
-            let dates = extractDatesFromOcrText(headerData.text || '');
-
-            if (!dates.length) {
-              const rightCanvas = preprocessCropForOcr(img, 0.68, 0.30, 0.30, 0.62);
-              const { data: rightData } = await worker.recognize(rightCanvas);
-              dates = extractDatesFromOcrText(rightData.text || '');
-            }
-            allDates.push(...dates);
-          } finally {
-            URL.revokeObjectURL(url);
-          }
-        }
-        await worker.terminate();
-
-        const formatted = formatWeekendPeriod(allDates);
+        const formatted = await ocrDatesFromLiveImages(liveImages);
         if (formatted) {
           planningKicker.textContent = formatted;
           try {
             localStorage.setItem('sob_planning_date_v1', JSON.stringify({ signature, periode: formatted }));
+          } catch (_) {}
+        }
+      } catch (_) {}
+    }
+
+    async function syncResultsDateFromImages() {
+      if (window.location.protocol === 'file:') return;
+      const resultsKicker = document.getElementById('results-kicker');
+      if (!resultsKicker) return;
+
+      const liveImages = [];
+      for (const a of synchronisationWeekend.resultats.affiches) {
+        try {
+          const r = await fetch(a.src, { cache: 'no-cache' });
+          if (!r.ok) continue;
+          const buf = await r.arrayBuffer();
+          liveImages.push({ src: a.src, bytes: buf.byteLength, blob: new Blob([buf], { type: r.headers.get('content-type') || 'image/jpeg' }) });
+        } catch (_) {}
+      }
+      if (!liveImages.length) return;
+
+      const forceOcr = new URLSearchParams(window.location.search).has('forceOcr');
+      const signature = liveImages.map(i => `${i.src}:${i.bytes}`).join('|');
+      if (!forceOcr) {
+        try {
+          const cached = JSON.parse(localStorage.getItem('sob_results_date_v1') || 'null');
+          if (cached && cached.signature === signature && cached.label) {
+            resultsKicker.textContent = cached.label;
+            return;
+          }
+        } catch (_) {}
+      }
+
+      try {
+        const formatted = await ocrDatesFromLiveImages(liveImages);
+        if (formatted) {
+          const periode = formatted.includes('–')
+            ? formatted.replace(/^Week-end du /, 'Week-end des ')
+            : formatted;
+          const label = `Résultats du week-end • ${periode}`;
+          resultsKicker.textContent = label;
+          try {
+            localStorage.setItem('sob_results_date_v1', JSON.stringify({ signature, label }));
           } catch (_) {}
         }
       } catch (_) {}
@@ -2874,6 +2921,7 @@
     // ═══════════════════════════════════════════════════════════════════
     renderAffiches();
     syncPlanningDateFromImages();
+    syncResultsDateFromImages();
     renderPartenaires();
     renderClub();
     renderChoixEquipe();
