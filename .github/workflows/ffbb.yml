@@ -1,15 +1,11 @@
 name: Mise à jour FFBB (classements, résultats, calendriers)
 
+# Depuis le 9 décembre 2026, le site de la FFBB refuse les serveurs de GitHub (HTTP 403 dès
+# la première page) : la mise à jour programmée échouait à chaque fois. Elle est désormais
+# faite depuis un PC du club par maj_ffbb_pc.py (tâche planifiée Windows, voir ce fichier).
+# Ce workflow reste disponible en lancement manuel, depuis l'onglet Actions, pour voir si
+# l'accès est revenu.
 on:
-  schedule:
-    # Heures UTC (France = UTC+1 l'hiver, UTC+2 l'été).
-    # Après les matchs : samedi soir, dimanche soir, lundi matin.
-    - cron: '30 21 * * 6'
-    - cron: '0 21 * * 0'
-    - cron: '0 7 * * 1'
-    # Mercredi midi : reports de matchs et changements d'horaires de la semaine.
-    - cron: '0 11 * * 3'
-  # Lancement manuel possible depuis l'onglet Actions de GitHub
   workflow_dispatch:
 
 permissions:

@@ -433,7 +433,7 @@ def main() -> int:
         "source": BASE + CLUB_PATH,
         "equipes": equipes,
     }
-    SORTIE.write_text(json.dumps(sortie, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    SORTIE.write_text(json.dumps(sortie, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"{SORTIE} enregistré : {len(equipes)} équipes"
           + ("." if equipes != anciennes else " (aucun changement, date de vérification actualisée)."))
     return 0 if complet else 1
