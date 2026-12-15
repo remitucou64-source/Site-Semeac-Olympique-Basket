@@ -10,12 +10,18 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: maj-planning-date
+  cancel-in-progress: false
+
 jobs:
   update-planning-date:
     runs-on: ubuntu-latest
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Installer Tesseract OCR
         run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
@@ -28,12 +34,21 @@ jobs:
       - name: Installer Pillow et pytesseract
         run: pip install pillow pytesseract
 
-      - name: Extraire la date du planning
-        run: python update_planning_date.py
+      - name: Nettoyer les anciennes affiches et mettre à jour le planning
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+        run: |
+          if [ "$EVENT_NAME" = "push" ]; then
+            python update_planning_date.py --clean-push "$BEFORE_SHA" "$AFTER_SHA"
+          else
+            python update_planning_date.py
+          fi
 
-      - name: Enregistrer la date mise à jour
+      - name: Enregistrer la date et les affiches mises à jour
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add planning_date.json index.html
-          git diff --quiet && git diff --staged --quiet || (git commit -m "MAJ auto date planning weekend" && git push)
+          git add -A images/planning-weekend planning_date.json index.html
+          git diff --quiet && git diff --staged --quiet || (git commit -m "MAJ auto planning weekend" && git pull --rebase && git push)

@@ -1471,9 +1471,7 @@
       planning: {
         periode: "Week-end du 19–30/12",
         affiches: [
-          { src: "images/planning-weekend/planning-weekend-1.jpeg", alt: "Planning du weekend — Partie 1" },
-          { src: "images/planning-weekend/planning-weekend-2.jpeg", alt: "Planning du weekend — Partie 2" },
-          { src: "images/planning-weekend/planning-weekend-3.jpeg", alt: "Planning du weekend — Partie 3" }
+          { src: "images/planning-weekend/planning-weekend-1.jpeg", alt: "Planning du weekend — Partie 1" }
         ]
       },
       resultats: {
@@ -1885,6 +1883,26 @@
       fleches.querySelector('[data-defile="1"]').disabled = bandeAffiches.scrollLeft > max - 8;
     }
 
+    function remplirGroupeAffiches(cle, affiches) {
+      const groupe = bandeAffiches.querySelector(`.poster-group[data-groupe="${cle}"]`);
+      if (!groupe) return;
+      groupe.hidden = !affiches.length;
+      groupe.querySelector('.poster-row').innerHTML = affiches.map(a => `
+          <button class="poster" type="button" aria-label="Agrandir : ${esc(a.alt)}">
+            <img src="${esc(a.src)}" alt="${esc(a.alt)}" draggable="false">
+          </button>`).join('');
+      groupe.querySelectorAll('img').forEach(img => {
+        img.addEventListener('load', majFleches);
+        // Une affiche absente disparaît sans laisser de trou
+        img.addEventListener('error', () => {
+          img.closest('.poster').remove();
+          groupe.hidden = !groupe.querySelector('.poster');
+          majFleches();
+        });
+      });
+      majFleches();
+    }
+
     function renderAffiches() {
       const groupes = {
         actualites: actualites.affiches,
@@ -1895,25 +1913,8 @@
       document.getElementById('results-kicker').textContent = synchronisationWeekend.resultats.periode;
 
       for (const [cle, affiches] of Object.entries(groupes)) {
-        const groupe = bandeAffiches.querySelector(`.poster-group[data-groupe="${cle}"]`);
-        groupe.hidden = !affiches.length;
-        groupe.querySelector('.poster-row').innerHTML = affiches.map(a => `
-          <button class="poster" type="button" aria-label="Agrandir : ${esc(a.alt)}">
-            <img src="${esc(a.src)}" alt="${esc(a.alt)}" draggable="false">
-          </button>`).join('');
+        remplirGroupeAffiches(cle, affiches);
       }
-
-      bandeAffiches.querySelectorAll('img').forEach(img => {
-        img.addEventListener('load', majFleches);
-        // Une affiche absente (3e partie du planning certaines semaines) disparaît sans laisser de trou
-        img.addEventListener('error', () => {
-          const groupe = img.closest('.poster-group');
-          img.closest('.poster').remove();
-          groupe.hidden = !groupe.querySelector('.poster');
-          majFleches();
-        });
-      });
-      majFleches();
     }
 
     bandeAffiches.addEventListener('scroll', majFleches, { passive: true });
@@ -2753,9 +2754,18 @@
         if (res.ok) meta = await res.json();
       } catch (_) {}
 
-      const candidateSources = (meta && Array.isArray(meta.images) && meta.images.length)
+      if (meta && Array.isArray(meta.images)) {
+        remplirGroupeAffiches('planning', meta.images.map((item, idx) => ({
+          src: item.bytes ? `${item.src}?v=${item.bytes}` : item.src,
+          alt: `Planning du weekend — Partie ${idx + 1}`
+        })));
+        if (meta.periode) planningKicker.textContent = meta.periode;
+      }
+
+      const candidateSources = (meta && Array.isArray(meta.images))
         ? meta.images.map(i => i.src)
         : synchronisationWeekend.planning.affiches.map(a => a.src);
+      if (!candidateSources.length) return;
 
       const liveImages = [];
       for (const src of candidateSources) {

@@ -3,8 +3,10 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
+import subprocess
 from pathlib import Path
 from PIL import Image, ImageFilter
 import pytesseract
@@ -86,15 +88,111 @@ def scan_image_dates(path: Path) -> list[str]:
     return list(dict.fromkeys(dates))
 
 
-def main() -> None:
+def deposited_planning_files(before: str, after: str) -> set[Path]:
+    """Retourne les fichiers images ajoutes ou modifies dans images/planning-weekend/ lors d'un push."""
+    if not after:
+        return set()
+    zero_sha = "0" * 40
+    if not before or before == zero_sha:
+        cmd = [
+            "git", "-c", "core.quotepath=false", "show", "--pretty=", "-z",
+            "--name-only", "--diff-filter=AM", after, "--", PLANNING_DIR.as_posix(),
+        ]
+    else:
+        cmd = [
+            "git", "-c", "core.quotepath=false", "diff", "-z",
+            "--name-only", "--diff-filter=AM", before, after, "--", PLANNING_DIR.as_posix(),
+        ]
+    res = subprocess.run(cmd, capture_output=True, check=False)
+    if res.returncode != 0:
+        return set()
+    kept: set[Path] = set()
+    for raw in res.stdout.split(b"\x00"):
+        if not raw:
+            continue
+        p = Path(raw.decode("utf-8", errors="surrogateescape"))
+        if p.is_file() and p.suffix.lower() in VALID_EXTS:
+            kept.add(p.resolve())
+    return kept
+
+
+def clean_old_planning_files(before: str, after: str) -> None:
+    """Supprime les anciennes affiches de images/planning-weekend/ qui ne viennent pas de ce depot."""
     if not PLANNING_DIR.exists():
         return
+    kept = deposited_planning_files(before, after)
+    if not kept:
+        return
+    for p in PLANNING_DIR.iterdir():
+        if p.is_file() and p.resolve() not in kept:
+            p.unlink()
+
+
+def format_affiches_js(files: list[Path]) -> str:
+    """Formate le tableau JS synchronisationWeekend.planning.affiches."""
+    if not files:
+        return "affiches: []"
+    items = [
+        f'          {{ src: {json.dumps(f.as_posix(), ensure_ascii=False)}, '
+        f'alt: "Planning du weekend — Partie {idx}" }}'
+        for idx, f in enumerate(files, 1)
+    ]
+    return "affiches: [\n" + ",\n".join(items) + "\n        ]"
+
+
+def update_index_html(periode: str | None, files: list[Path]) -> None:
+    """Met a jour la periode et la liste exacte des affiches dans index.html."""
+    if not INDEX_HTML.exists():
+        return
+    html = INDEX_HTML.read_text(encoding="utf-8")
+    updated = html
+    if periode:
+        updated = re.sub(
+            r'(<span class="section-kicker" id="planning-kicker">)([^<]*)(</span>)',
+            lambda m: f"{m.group(1)}{periode}{m.group(3)}",
+            updated,
+            count=1,
+        )
+        updated = re.sub(
+            r'(planning:\s*\{\s*periode:\s*")([^"]*)(")',
+            lambda m: f"{m.group(1)}{periode}{m.group(3)}",
+            updated,
+            count=1,
+        )
+    affiches_block = format_affiches_js(files)
+    updated = re.sub(
+        r'(planning:\s*\{\s*periode:\s*"[^"]*",\s*)affiches:\s*\[.*?\](?=\s*\},)',
+        lambda m: f"{m.group(1)}{affiches_block}",
+        updated,
+        count=1,
+        flags=re.DOTALL,
+    )
+    if updated != html:
+        INDEX_HTML.write_text(updated, encoding="utf-8")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--clean-push",
+        nargs=2,
+        metavar=("BEFORE", "AFTER"),
+        help="Ne conserve dans images/planning-weekend/ que les images deposees entre BEFORE et AFTER.",
+    )
+    args = parser.parse_args()
+
+    if args.clean_push:
+        clean_old_planning_files(args.clean_push[0], args.clean_push[1])
 
     files = sorted(
         p for p in PLANNING_DIR.iterdir()
         if p.is_file() and p.suffix.lower() in VALID_EXTS
-    )
+    ) if PLANNING_DIR.exists() else []
+
     if not files:
+        payload = {"periode": "", "images": []}
+        OUTPUT_JSON.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        update_index_html(None, [])
         return
 
     entries = []
@@ -112,28 +210,9 @@ def main() -> None:
     if not periode and OUTPUT_JSON.exists():
         periode = json.loads(OUTPUT_JSON.read_text(encoding="utf-8")).get("periode")
 
-    if not periode:
-        return
-
-    payload = {"periode": periode, "images": entries}
+    payload = {"periode": periode or "", "images": entries}
     OUTPUT_JSON.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-
-    if INDEX_HTML.exists():
-        html = INDEX_HTML.read_text(encoding="utf-8")
-        updated = re.sub(
-            r'(<span class="section-kicker" id="planning-kicker">)([^<]*)(</span>)',
-            rf"\g<1>{periode}\3",
-            html,
-            count=1,
-        )
-        updated = re.sub(
-            r'(planning:\s*\{\s*periode:\s*")([^"]*)(")',
-            rf"\g<1>{periode}\3",
-            updated,
-            count=1,
-        )
-        if updated != html:
-            INDEX_HTML.write_text(updated, encoding="utf-8")
+    update_index_html(periode, files)
 
 
 if __name__ == "__main__":
