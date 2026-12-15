@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13T20:08:55Z",
+ "updated_at": "2026-12-15T09:46:33Z",
  "source": "https://competitions.ffbb.com/ligues/occ/comites/0065/clubs/occ0065013",
  "equipes": {
   "SG 1": {
@@ -271,7 +271,7 @@
      "competition": "Régionale masculine seniors - Division 2"
     },
     {
-     "date": "2026-12-19T20:00",
+     "date": "2026-12-17T20:30",
      "journee": "9",
      "domicile": false,
      "adversaire": "TARBES UNION BASKET 65 - 3",
@@ -2232,7 +2232,7 @@
    "competition": "Inter-départementale masculine U15",
    "code": "IDMU15",
    "poule": "Poule A",
-   "position": 6,
+   "position": 5,
    "nb_equipes": 7,
    "liens": {
     "calendrier": "https://competitions.ffbb.com/ligues/occ/comites/0065/clubs/occ0065013/equipes/200000005422543",
@@ -2254,6 +2254,19 @@
     },
     {
      "pos": 2,
+     "equipe": "IE - AUCH BASKET CLUB - 2",
+     "pts": 10,
+     "j": 5,
+     "g": 5,
+     "p": 0,
+     "n": 0,
+     "pour": 433,
+     "contre": 231,
+     "diff": 202,
+     "club": false
+    },
+    {
+     "pos": 3,
      "equipe": "IE - AVENIR CASTERA REJAUMONT",
      "pts": 10,
      "j": 6,
@@ -2263,19 +2276,6 @@
      "pour": 455,
      "contre": 324,
      "diff": 131,
-     "club": false
-    },
-    {
-     "pos": 3,
-     "equipe": "IE - AUCH BASKET CLUB - 2",
-     "pts": 8,
-     "j": 4,
-     "g": 4,
-     "p": 0,
-     "n": 0,
-     "pour": 354,
-     "contre": 208,
-     "diff": 146,
      "club": false
     },
     {
@@ -2293,6 +2293,19 @@
     },
     {
      "pos": 5,
+     "equipe": "SEMEAC OLYMPIQUE - 2",
+     "pts": 6,
+     "j": 5,
+     "g": 1,
+     "p": 4,
+     "n": 0,
+     "pour": 171,
+     "contre": 363,
+     "diff": -192,
+     "club": true
+    },
+    {
+     "pos": 6,
      "equipe": "BASKET CLUB LOURDAIS",
      "pts": 6,
      "j": 5,
@@ -2303,19 +2316,6 @@
      "contre": 398,
      "diff": -120,
      "club": false
-    },
-    {
-     "pos": 6,
-     "equipe": "SEMEAC OLYMPIQUE - 2",
-     "pts": 5,
-     "j": 4,
-     "g": 1,
-     "p": 3,
-     "n": 0,
-     "pour": 148,
-     "contre": 284,
-     "diff": -136,
-     "club": true
     },
     {
      "pos": 7,
@@ -2742,18 +2742,31 @@
     {
      "pos": 2,
      "equipe": "IE - VALENCE CONDOM GERS BASKET",
-     "pts": 10,
-     "j": 5,
+     "pts": 11,
+     "j": 6,
      "g": 5,
-     "p": 0,
+     "p": 1,
      "n": 0,
-     "pour": 270,
-     "contre": 158,
-     "diff": 112,
+     "pour": 318,
+     "contre": 227,
+     "diff": 91,
      "club": false
     },
     {
      "pos": 3,
+     "equipe": "BASKET CLUB LOURDAIS",
+     "pts": 11,
+     "j": 6,
+     "g": 5,
+     "p": 1,
+     "n": 0,
+     "pour": 364,
+     "contre": 286,
+     "diff": 78,
+     "club": false
+    },
+    {
+     "pos": 4,
      "equipe": "IE - ETOILE SPORTIVE ROMEVIENNE",
      "pts": 10,
      "j": 6,
@@ -2763,19 +2776,6 @@
      "pour": 330,
      "contre": 276,
      "diff": 54,
-     "club": false
-    },
-    {
-     "pos": 4,
-     "equipe": "BASKET CLUB LOURDAIS",
-     "pts": 9,
-     "j": 5,
-     "g": 4,
-     "p": 1,
-     "n": 0,
-     "pour": 295,
-     "contre": 238,
-     "diff": 57,
      "club": false
     },
     {
@@ -3385,28 +3385,28 @@
     },
     {
      "pos": 7,
-     "equipe": "CA PONTACQ",
-     "pts": 7,
+     "equipe": "BASKET CLUB LOURDAIS",
+     "pts": 8,
      "j": 6,
-     "g": 1,
-     "p": 5,
+     "g": 2,
+     "p": 4,
      "n": 0,
-     "pour": 89,
-     "contre": 187,
-     "diff": -98,
+     "pour": 115,
+     "contre": 159,
+     "diff": -44,
      "club": false
     },
     {
      "pos": 8,
-     "equipe": "BASKET CLUB LOURDAIS",
-     "pts": 6,
-     "j": 5,
+     "equipe": "CA PONTACQ",
+     "pts": 8,
+     "j": 7,
      "g": 1,
-     "p": 4,
+     "p": 6,
      "n": 0,
-     "pour": 79,
-     "contre": 139,
-     "diff": -60,
+     "pour": 109,
+     "contre": 223,
+     "diff": -114,
      "club": false
     },
     {
