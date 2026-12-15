@@ -1,13 +1,9 @@
 {
-  "periode": "Week-end du 19–30/12",
+  "periode": "Planning du week-end",
   "images": [
     {
       "src": "images/planning-weekend/planning-weekend-1.jpeg",
-      "bytes": 281633,
-      "dates": [
-        "30/12",
-        "19/12"
-      ]
+      "bytes": 281633
     }
   ]
 }

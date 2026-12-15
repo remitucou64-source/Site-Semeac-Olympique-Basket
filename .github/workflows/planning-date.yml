@@ -1,4 +1,4 @@
-name: Mise à jour date Planning Week-end
+name: Mise à jour Planning Week-end
 
 on:
   push:
@@ -23,16 +23,10 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Installer Tesseract OCR
-        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
-
-      - name: Installer Python et dépendances
+      - name: Installer Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
-      - name: Installer Pillow et pytesseract
-        run: pip install pillow pytesseract
 
       - name: Nettoyer les anciennes affiches et mettre à jour le planning
         env:
@@ -46,7 +40,7 @@ jobs:
             python update_planning_date.py
           fi
 
-      - name: Enregistrer la date et les affiches mises à jour
+      - name: Enregistrer les affiches mises à jour
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
