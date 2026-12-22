@@ -1294,7 +1294,7 @@
       </div>
     </section>
 
-    <!-- AFFICHES : images listées en haut du script (actualites, synchronisationWeekend) -->
+    <!-- AFFICHES : images listées en haut du script (actualites, synchronisationWeekend, noelMiniBasket) -->
     <section class="mur" id="affiches">
       <div class="wrap">
         <div class="tete">
@@ -1316,6 +1316,10 @@
         </div>
         <div class="poster-group" data-groupe="resultats">
           <p class="label" id="results-kicker">Résultats du week-end</p>
+          <div class="poster-row"></div>
+        </div>
+        <div class="poster-group" data-groupe="noel-mini-basket">
+          <p class="label">Noël du mini-basket</p>
           <div class="poster-row"></div>
         </div>
       </div>
@@ -1470,24 +1474,25 @@
     const synchronisationWeekend = {
       planning: {
         periode: "Planning du week-end",
-        affiches: [
-          { src: "images/planning-weekend/planning-weekend-1.jpeg", alt: "Planning du weekend — Partie 1" }
-        ]
+        affiches: []
       },
       resultats: {
         periode: "Résultats du week-end",
         affiches: [
-          { src: "images/resultat-weekend/resultat-weekend-1.jpeg", alt: "Résultats du week-end — Partie 1" },
-          { src: "images/resultat-weekend/resultat-weekend-2.jpeg", alt: "Résultats du week-end — Partie 2" },
-          { src: "images/resultat-weekend/resultat-weekend-3.jpeg", alt: "Résultats du week-end — Partie 3" }
+          { src: "images/resultat-weekend/resultat-weekend-1.jpg", alt: "Résultats Coupe 65 — Week-end du 19/12" }
         ]
       }
     };
 
     const actualites = {
+      affiches: []
+    };
+
+    const noelMiniBasket = {
       affiches: [
-        { src: "images/actualites/actualites.jpeg", alt: "Le Noël du Club — Samedi 19 décembre" },
-        { src: "images/actualites/actualites-2.jpeg", alt: "Coupe du 65 — Match SG1 — Jeudi 17 décembre 20h30" }
+        { src: "images/noel-mini-basket/noel-mini-basket-1.jpg", alt: "Noël du mini-basket — Photo de groupe" },
+        { src: "images/noel-mini-basket/noel-mini-basket-2.jpg", alt: "Noël du mini-basket — Les enfants dans la raquette" },
+        { src: "images/noel-mini-basket/noel-mini-basket-3.jpg", alt: "Noël du mini-basket — Atelier au centre du terrain" }
       ]
     };
 
@@ -1694,6 +1699,15 @@
           { jour: "Lundi", heure: "19h00 – 20h30", lieu: "Collège ou Usine (avec U18 F)" },
           { jour: "Jeudi", heure: "20h30 – 22h00", lieu: "Salle principale (SF1)" }
         ]
+      },
+      "Loisir": {
+        pole: "loisir",
+        categorie: "Basket loisir",
+        photo: "images/loisir.jpg",
+        noteCompetition: "Basket loisir : séances conviviales, sans championnat ni classement.",
+        horaires: [
+          { jour: "Mardi", heure: "21h00 – 22h30", lieu: "Salle principale" }
+        ]
       }
     };
 
@@ -1701,7 +1715,8 @@
     const polesMap = {
       "seniors": ["SG 1", "SG 2", "SF"],
       "jeunes": ["U18 G1", "U18 G2", "U18 G3", "U18 F", "U15 G1", "U15 G2", "U15 F", "U13 G", "U13 F"],
-      "ecole": ["U11 G", "U11 F", "U9 G", "U9 F", "U7"]
+      "ecole": ["U11 G", "U11 F", "U9 G", "U9 F", "U7"],
+      "loisir": ["Loisir"]
     };
 
     const membresClub = [
@@ -1858,7 +1873,7 @@
     // ═══════════════════════════════════════════════════════════════════
     // 3. AFFICHAGE
     // ═══════════════════════════════════════════════════════════════════
-    const POLES = [['seniors', 'Seniors'], ['jeunes', 'Jeunes'], ['ecole', 'École de basket']];
+    const POLES = [['seniors', 'Seniors'], ['jeunes', 'Jeunes'], ['ecole', 'École de basket'], ['loisir', 'Basket loisir']];
     const GROUPES_CLUB = [['copresidents', 'Coprésidents'], ['bureau', 'Bureau et technique'], ['dirigeants', 'Dirigeants']];
     const JOURS_LONGS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
     const MOIS_LONGS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
@@ -1907,7 +1922,8 @@
       const groupes = {
         actualites: actualites.affiches,
         planning: synchronisationWeekend.planning.affiches,
-        resultats: synchronisationWeekend.resultats.affiches
+        resultats: synchronisationWeekend.resultats.affiches,
+        'noel-mini-basket': noelMiniBasket.affiches
       };
       document.getElementById('planning-kicker').textContent = synchronisationWeekend.planning.periode;
       document.getElementById('results-kicker').textContent = synchronisationWeekend.resultats.periode;
