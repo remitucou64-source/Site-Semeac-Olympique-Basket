@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T12:03:59Z",
+ "updated_at": "2026-12-22T13:36:08Z",
  "source": "https://competitions.ffbb.com/ligues/occ/comites/0065/clubs/occ0065013",
  "equipes": {
   "SG 1": {
@@ -275,9 +275,9 @@
      "journee": "9",
      "domicile": false,
      "adversaire": "TARBES UNION BASKET 65 - 3",
-     "joue": false,
-     "score_club": null,
-     "score_adv": null,
+     "joue": true,
+     "score_club": 81,
+     "score_adv": 76,
      "forfait_general": false,
      "competition": "TROPHEE BERNARD BRAU"
     },
@@ -359,7 +359,7 @@
      "competition": "Régionale masculine seniors - Division 2"
     },
     {
-     "date": "2027-03-20T20:00",
+     "date": "2027-03-20T20:30",
      "journee": "19",
      "domicile": true,
      "adversaire": "BASKET CLUB LEGUEVINOIS - 1",
@@ -566,9 +566,9 @@
      "journee": "10",
      "domicile": false,
      "adversaire": "BASKET CLUB POUYASTRUC - 1",
-     "joue": false,
-     "score_club": null,
-     "score_adv": null,
+     "joue": true,
+     "score_club": 73,
+     "score_adv": 94,
      "forfait_general": false,
      "competition": "TROPHEE BERNARD BRAU"
     },
@@ -1066,9 +1066,9 @@
      "journee": "1",
      "domicile": true,
      "adversaire": "CA PONTACQ",
-     "joue": false,
-     "score_club": null,
-     "score_adv": null,
+     "joue": true,
+     "score_club": 67,
+     "score_adv": 37,
      "forfait_general": false,
      "competition": "TROPHEE 65 - U18M"
     },
@@ -1434,7 +1434,7 @@
      "competition": "Régionale masculine U18 - Division 2"
     },
     {
-     "date": "2027-03-21T13:00",
+     "date": "2027-03-20T17:30",
      "journee": "12",
      "domicile": true,
      "adversaire": "IE - NOE CARBONNE BASKET - 1",
@@ -2121,9 +2121,9 @@
      "journee": "5",
      "domicile": false,
      "adversaire": "IE - FR LAVERNOSE LACASSE - 1",
-     "joue": false,
-     "score_club": null,
-     "score_adv": null,
+     "joue": true,
+     "score_club": 99,
+     "score_adv": 88,
      "forfait_general": false,
      "competition": "Régionale masculine U15 - Division 2"
     },
@@ -2619,9 +2619,9 @@
      "journee": "3",
      "domicile": false,
      "adversaire": "BASKET CLUB LOURDAIS",
-     "joue": false,
-     "score_club": null,
-     "score_adv": null,
+     "joue": true,
+     "score_club": 72,
+     "score_adv": 97,
      "forfait_general": false,
      "competition": "TROPHEE 65 - U15F"
     },
@@ -3074,18 +3074,31 @@
     {
      "pos": 4,
      "equipe": "AS MONTALTAISE",
-     "pts": 8,
-     "j": 5,
-     "g": 3,
+     "pts": 10,
+     "j": 6,
+     "g": 4,
      "p": 2,
      "n": 0,
-     "pour": 233,
-     "contre": 155,
-     "diff": 78,
+     "pour": 305,
+     "contre": 182,
+     "diff": 123,
      "club": false
     },
     {
      "pos": 5,
+     "equipe": "IE - J.A. CONDOMOISE",
+     "pts": 8,
+     "j": 6,
+     "g": 2,
+     "p": 4,
+     "n": 0,
+     "pour": 240,
+     "contre": 307,
+     "diff": -67,
+     "club": false
+    },
+    {
+     "pos": 6,
      "equipe": "BASKET CLUB DU LAVEDAN - 2",
      "pts": 8,
      "j": 6,
@@ -3095,19 +3108,6 @@
      "pour": 158,
      "contre": 252,
      "diff": -94,
-     "club": false
-    },
-    {
-     "pos": 6,
-     "equipe": "IE - J.A. CONDOMOISE",
-     "pts": 7,
-     "j": 5,
-     "g": 2,
-     "p": 3,
-     "n": 0,
-     "pour": 213,
-     "contre": 235,
-     "diff": -22,
      "club": false
     },
     {
