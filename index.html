@@ -1596,6 +1596,168 @@
     @media (prefers-reduced-motion: reduce) {
       .js .hero-texte > * { opacity: 1; transform: none; }
     }
+
+    /* ── Animation Bonne Année 2027 (Buzzer Beater + Tableau d'affichage + Feux d'artifice) ── */
+    .ny-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: grid;
+      place-items: center;
+      padding: calc(20px + env(safe-area-inset-top, 0px)) 20px calc(24px + env(safe-area-inset-bottom, 0px));
+      background: #09090B;
+      color: #FAFAFA;
+      overflow: hidden;
+      opacity: 1;
+      transition: opacity .65s var(--doux);
+    }
+    .ny-overlay.is-closing { opacity: 0; pointer-events: none; }
+    .ny-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+    .ny-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      max-width: 560px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .ny-board {
+      width: min(100%, 400px);
+      padding: 16px 20px 18px;
+      border-radius: 14px;
+      background: #111114;
+      border: 1.5px solid rgba(255, 255, 255, .16);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .65), inset 0 1px 0 rgba(255, 255, 255, .08);
+      transition: border-color .35s, box-shadow .35s;
+    }
+    .ny-board.is-buzzer {
+      border-color: rgba(239, 68, 68, .85);
+      box-shadow: 0 0 32px rgba(239, 68, 68, .35), 0 20px 50px rgba(0, 0, 0, .65);
+    }
+    .ny-board-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: .66rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gris);
+      margin-bottom: 10px;
+    }
+    .ny-qtr {
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(240, 106, 40, .18);
+      color: var(--cuir);
+    }
+    .ny-board-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+    }
+    .ny-team-col { display: grid; gap: 2px; }
+    .ny-team-col span { font-size: .64rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gris); }
+    .ny-score-led {
+      font-family: var(--display);
+      font-weight: 900;
+      font-stretch: 75%;
+      font-size: clamp(1.9rem, 5vw, 2.4rem);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: #F5D08A;
+      text-shadow: 0 0 14px rgba(245, 208, 138, .35);
+      transition: transform .35s var(--doux), color .35s;
+    }
+    .ny-board.is-buzzer .ny-score-led.is-year {
+      color: #FAFAFA;
+      transform: scale(1.1);
+      text-shadow: 0 0 22px rgba(245, 208, 138, .75);
+    }
+    .ny-clock-box {
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: #070709;
+      border: 1px solid rgba(255, 255, 255, .1);
+    }
+    .ny-clock {
+      font-family: var(--display);
+      font-weight: 900;
+      font-stretch: 80%;
+      font-size: clamp(1.75rem, 5.5vw, 2.35rem);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: #FF4D4D;
+      text-shadow: 0 0 16px rgba(255, 77, 77, .65);
+    }
+    .ny-board.is-buzzer .ny-clock {
+      color: #F5D08A;
+      text-shadow: 0 0 18px rgba(245, 208, 138, .75);
+    }
+
+    .ny-reveal {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      opacity: 0;
+      transform: translateY(16px) scale(.97);
+      transition: opacity .75s var(--doux), transform .75s var(--doux);
+    }
+    .ny-reveal.is-shown { opacity: 1; transform: none; }
+
+    .ny-crest-wrap {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      display: grid;
+      place-items: center;
+    }
+    .ny-halo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      animation: nySpin 18s linear infinite;
+    }
+    @keyframes nySpin { to { transform: rotate(360deg); } }
+    .ny-crest-wrap img { width: 52px; height: auto; position: relative; z-index: 1; }
+
+    .ny-title {
+      font-family: var(--display);
+      font-weight: 900;
+      font-stretch: 75%;
+      font-size: clamp(2.5rem, 9vw, 4.4rem);
+      line-height: .9;
+      text-transform: uppercase;
+    }
+    .ny-title span { color: var(--cuir); }
+    .ny-sub { max-width: 38ch; font-size: .95rem; color: var(--gris); }
+
+    .ny-skip {
+      position: absolute;
+      right: clamp(16px, 3vw, 28px);
+      bottom: calc(clamp(16px, 3vw, 28px) + env(safe-area-inset-bottom, 0px));
+      z-index: 3;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .24);
+      background: rgba(9, 9, 11, .7);
+      color: var(--creme);
+      font-weight: 700;
+      font-size: .7rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color .2s, background .2s, color .2s;
+    }
+    .ny-skip:hover { border-color: var(--cuir); background: var(--cuir); color: var(--noir); }
   </style>
 </head>
 <!-- NOËL : désactivé automatiquement à partir du 1er janvier 2027 -->
@@ -1604,6 +1766,42 @@
     if (new Date() >= new Date(2027, 0, 1)) document.body.classList.remove('theme-noel');
   </script>
   <canvas id="neige" aria-hidden="true"></canvas>
+  <div class="ny-overlay" id="ny2027" hidden role="dialog" aria-modal="true" aria-label="Bonne année 2027 — Séméac Olympique Basket">
+    <canvas class="ny-canvas" id="ny-canvas" aria-hidden="true"></canvas>
+    <div class="ny-content">
+      <div class="ny-board" id="ny-board">
+        <div class="ny-board-top">
+          <span>Séméac Olympique</span>
+          <span class="ny-qtr" id="ny-qtr">Q4 · BUZZER</span>
+        </div>
+        <div class="ny-board-grid">
+          <div class="ny-team-col">
+            <span>Club</span>
+            <div class="ny-score-led">SOB</div>
+          </div>
+          <div class="ny-clock-box">
+            <div class="ny-clock" id="ny-clock">00:01.8</div>
+          </div>
+          <div class="ny-team-col">
+            <span>Année</span>
+            <div class="ny-score-led is-year" id="ny-year">2026</div>
+          </div>
+        </div>
+      </div>
+      <div class="ny-reveal" id="ny-reveal">
+        <div class="ny-crest-wrap">
+          <svg class="ny-halo" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <circle cx="50" cy="50" r="46" stroke="rgba(245,208,138,0.5)" stroke-width="1" stroke-dasharray="4 6"/>
+            <circle cx="50" cy="50" r="38" stroke="rgba(240,106,40,0.45)" stroke-width="1"/>
+          </svg>
+          <img src="images/blason.png" alt="Blason Séméac Olympique Basket">
+        </div>
+        <p class="ny-title">Bonne Année <span>2027</span></p>
+        <p class="ny-sub">Meilleurs vœux à toute la famille Séméac Olympique — joueurs, parents, bénévoles et partenaires.</p>
+      </div>
+    </div>
+    <button class="ny-skip" id="ny-skip" type="button">Entrer sur le site &rarr;</button>
+  </div>
   <a class="skip" href="#matchs">Aller au contenu</a>
 
   <header class="top" id="top">
@@ -3276,6 +3474,248 @@
       lancer();
     }
 
+    // ── Animation Bonne Année 2027 (à partir du 01/01/2027 00h01, 1 fois par appareil) ──
+    function demarrerBonneAnnee2027() {
+      const overlay = document.getElementById('ny2027');
+      if (!overlay) return;
+      const forceTest = new URLSearchParams(window.location.search).has('test2027');
+      const now = new Date();
+      const debut = new Date(2027, 0, 1, 0, 1, 0);
+      const fin = new Date(2027, 0, 31, 23, 59, 59);
+      const cleVu = 'sob_newyear_2027_vu';
+
+      let dejaVu = false;
+      try { dejaVu = localStorage.getItem(cleVu) === '1'; } catch (_) {}
+
+      if (!forceTest && (now < debut || now > fin || dejaVu)) return;
+      if (!forceTest) {
+        try { localStorage.setItem(cleVu, '1'); } catch (_) {}
+      }
+
+      overlay.hidden = false;
+      document.body.style.overflow = 'hidden';
+
+      const canvas = document.getElementById('ny-canvas');
+      const ctx = canvas.getContext('2d');
+      const board = document.getElementById('ny-board');
+      const clockEl = document.getElementById('ny-clock');
+      const yearEl = document.getElementById('ny-year');
+      const qtrEl = document.getElementById('ny-qtr');
+      const revealEl = document.getElementById('ny-reveal');
+      const skipBtn = document.getElementById('ny-skip');
+
+      let w = 0, h = 0, raf = null, ferme = false;
+      const timers = [];
+
+      const caler = () => {
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.max(1, Math.round(w * dpr));
+        canvas.height = Math.max(1, Math.round(h * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      caler();
+      window.addEventListener('resize', caler);
+
+      const fermer = () => {
+        if (ferme) return;
+        ferme = true;
+        timers.forEach(t => clearTimeout(t));
+        overlay.classList.add('is-closing');
+        document.body.style.overflow = '';
+        setTimeout(() => {
+          if (raf) cancelAnimationFrame(raf);
+          window.removeEventListener('resize', caler);
+          overlay.hidden = true;
+        }, 680);
+      };
+
+      skipBtn.addEventListener('click', fermer);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !ferme) fermer(); }, { once: true });
+
+      if (sansAnimation.matches) {
+        clockEl.textContent = '00:00.0';
+        yearEl.textContent = '2027';
+        qtrEl.textContent = 'SWISH · 2027';
+        board.classList.add('is-buzzer');
+        revealEl.classList.add('is-shown');
+        timers.push(setTimeout(fermer, 4500));
+        return;
+      }
+
+      const trail = [];
+      const sparks = [];
+      const fwParticles = [];
+      let shockwave = null;
+      let scored = false;
+      const t0 = performance.now();
+      const flightMs = 1550;
+      const palette = ['#F5D08A', '#FAFAFA', '#F06A28', '#FFE7B3'];
+
+      const explode = (cx, cy, count) => {
+        const col = palette[Math.floor(Math.random() * palette.length)];
+        for (let i = 0; i < count; i++) {
+          const a = (Math.PI * 2 * i) / count + (Math.random() - .5) * .16;
+          const sp = 1.4 + Math.random() * 3.8;
+          fwParticles.push({
+            x: cx, y: cy, px: cx, py: cy,
+            vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+            life: 1, decay: .011 + Math.random() * .012,
+            color: i % 3 === 0 ? '#FAFAFA' : col
+          });
+        }
+      };
+
+      const declencherBuzzer = (hx, hy) => {
+        scored = true;
+        clockEl.textContent = '00:00.0';
+        yearEl.textContent = '2027';
+        qtrEl.textContent = 'BUZZER · 2027';
+        board.classList.add('is-buzzer');
+        revealEl.classList.add('is-shown');
+
+        shockwave = { x: hx, y: hy + 8, r: 8, alpha: .9 };
+        for (let i = 0; i < 55; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const sp = 1.2 + Math.random() * 4.4;
+          sparks.push({
+            x: hx, y: hy + 8,
+            vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1,
+            life: 1, decay: .014 + Math.random() * .015,
+            r: 1.2 + Math.random() * 2.2,
+            color: palette[i % palette.length]
+          });
+        }
+
+        // Salve de feux d'artifice minimalistes en arrière-plan
+        const salves = [
+          [120, w * .18, h * .24, 52],
+          [550, w * .82, h * .22, 52],
+          [1050, w * .16, h * .66, 46],
+          [1550, w * .84, h * .62, 46],
+          [2150, w * .50, h * .14, 56]
+        ];
+        salves.forEach(([d, x, y, n]) => timers.push(setTimeout(() => explode(x, y, n), d)));
+        timers.push(setTimeout(fermer, 5200));
+      };
+
+      const loop = ts => {
+        if (ferme) return;
+        const elapsed = ts - t0;
+        const t = Math.min(1, elapsed / flightMs);
+
+        if (scored) {
+          ctx.fillStyle = 'rgba(9, 9, 11, 0.24)';
+          ctx.fillRect(0, 0, w, h);
+        } else {
+          ctx.clearRect(0, 0, w, h);
+        }
+
+        const startX = w * .10;
+        const startY = h * .76;
+        const hoopX = w * .86;
+        const hoopY = h * (w < 640 ? .24 : .32);
+        const ctrlX = w * .48;
+        const ctrlY = h * .03;
+
+        // Arceau et filet minimalistes à droite
+        ctx.strokeStyle = scored ? 'rgba(245, 208, 138, .85)' : 'rgba(255, 255, 255, .3)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(hoopX + 20, hoopY - 24);
+        ctx.lineTo(hoopX + 20, hoopY + 12);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#F06A28';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(hoopX - 18, hoopY);
+        ctx.lineTo(hoopX + 18, hoopY);
+        ctx.stroke();
+
+        const wave = shockwave ? Math.sin(shockwave.r * .25) * 4 * shockwave.alpha : 0;
+        ctx.strokeStyle = 'rgba(255, 255, 255, .26)';
+        ctx.lineWidth = 1;
+        for (let i = -14; i <= 14; i += 7) {
+          ctx.beginPath();
+          ctx.moveTo(hoopX + i, hoopY + 1);
+          ctx.lineTo(hoopX + i * .65 + wave, hoopY + 25);
+          ctx.stroke();
+        }
+
+        if (t < 1) {
+          const rem = Math.max(0, (1 - t) * 1.8);
+          clockEl.textContent = `00:0${rem.toFixed(1)}`;
+          const u = 1 - t;
+          const bx = u * u * startX + 2 * u * t * ctrlX + t * t * hoopX;
+          const by = u * u * startY + 2 * u * t * ctrlY + t * t * hoopY;
+
+          trail.push({ x: bx, y: by });
+          if (trail.length > 26) trail.shift();
+          for (let i = 0; i < trail.length; i++) {
+            const ratio = i / trail.length;
+            ctx.beginPath();
+            ctx.arc(trail[i].x, trail[i].y, 2 + ratio * 6, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(240, 106, 40, ${ratio * .35})`;
+            ctx.fill();
+          }
+
+          const g = ctx.createRadialGradient(bx - 3, by - 3, 2, bx, by, 12);
+          g.addColorStop(0, '#F5D08A');
+          g.addColorStop(.55, '#F06A28');
+          g.addColorStop(1, '#8A2D0B');
+          ctx.beginPath();
+          ctx.arc(bx, by, 11, 0, Math.PI * 2);
+          ctx.fillStyle = g;
+          ctx.fill();
+        } else if (!scored) {
+          declencherBuzzer(hoopX, hoopY);
+        }
+
+        if (shockwave && shockwave.alpha > .01) {
+          shockwave.r += 5.5;
+          shockwave.alpha *= .94;
+          ctx.beginPath();
+          ctx.arc(shockwave.x, shockwave.y, shockwave.r, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(245, 208, 138, ${shockwave.alpha * .65})`;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx; s.y += s.vy; s.vy += .055; s.vx *= .985; s.life -= s.decay;
+          if (s.life <= 0) { sparks.splice(i, 1); continue; }
+          ctx.globalAlpha = s.life;
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+
+        for (let i = fwParticles.length - 1; i >= 0; i--) {
+          const p = fwParticles[i];
+          p.px = p.x; p.py = p.y;
+          p.x += p.vx; p.y += p.vy; p.vy += .032; p.vx *= .985; p.life -= p.decay;
+          if (p.life <= 0) { fwParticles.splice(i, 1); continue; }
+          ctx.strokeStyle = p.color;
+          ctx.globalAlpha = p.life;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(p.px, p.py);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+
+        raf = requestAnimationFrame(loop);
+      };
+
+      raf = requestAnimationFrame(loop);
+    }
+
     // ═══════════════════════════════════════════════════════════════════
     // 5. DEMARRAGE
     // ═══════════════════════════════════════════════════════════════════
@@ -3288,6 +3728,7 @@
     chargerFFBB();
     demarrerDecor();
     demarrerNeige();
+    demarrerBonneAnnee2027();
   </script>
 
 </body>
