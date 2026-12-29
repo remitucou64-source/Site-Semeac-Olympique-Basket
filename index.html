@@ -1509,6 +1509,26 @@
     .gym-home { background: var(--panneau); border: 1px solid var(--trait); filter: none; }
     .gym-home-head h3 { color: var(--creme); }
     .gym-home-item { border-color: var(--trait); border-radius: 10px; background: rgba(255, 255, 255, .02); }
+    .match-more {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 16px;
+      padding: 12px 16px;
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .03);
+      color: var(--creme);
+      font-weight: 700;
+      font-size: .74rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color .2s, background .2s, color .2s;
+    }
+    .match-more:hover { border-color: var(--cuir); background: rgba(240, 106, 40, .14); color: var(--cuir); }
 
     /* ── Affiches : sur fond noir, droites, légèrement soulevées ── */
     .mur { background: var(--noir); color: var(--creme); }
@@ -2473,6 +2493,8 @@
         </div>`;
     }
 
+    let avenirDeplie = false;
+
     function renderMatchs() {
       if (!ffbb) return; // sans données, les liens vers le site FFBB restent affichés
       const now = new Date();
@@ -2484,9 +2506,17 @@
 
       const tousAvenir = analyses.flatMap(a => a.avenir).sort((x, y) => x.dt - y.dt);
       const { matchs: avenir } = matchsJusquaDimanche(tousAvenir, now);
-      document.getElementById('liste-avenir').innerHTML = avenir.length
-        ? parJour(avenir, ligneAVenir, now)
-        : '<p class="vide">Aucun match programmé pour le moment.</p>';
+      const listeAvenirEl = document.getElementById('liste-avenir');
+      if (!avenir.length) {
+        listeAvenirEl.innerHTML = '<p class="vide">Aucun match programmé pour le moment.</p>';
+      } else {
+        const visibles = avenirDeplie ? avenir : avenir.slice(0, 5);
+        const reste = avenir.length - 5;
+        const boutonSuite = reste > 0
+          ? `<button class="match-more" type="button" id="toggle-avenir" aria-expanded="${String(avenirDeplie)}">${avenirDeplie ? 'Réduire la liste &uarr;' : `Voir les ${reste} autre${reste > 1 ? 's' : ''} match${reste > 1 ? 's' : ''} jusqu'au dimanche &darr;`}</button>`
+          : '';
+        listeAvenirEl.innerHTML = parJour(visibles, ligneAVenir, now) + boutonSuite;
+      }
 
       let joues = analyses.flatMap(a => a.joues).sort((x, y) => y.dt - x.dt);
       const recents = joues.filter(m => now - m.dt <= fenetre);
@@ -2852,6 +2882,11 @@
 
       const pinBtn = e.target.closest('[data-pin-team]');
       if (pinBtn) return basculerEpingleEquipe(pinBtn.dataset.pinTeam);
+
+      if (e.target.closest('#toggle-avenir')) {
+        avenirDeplie = !avenirDeplie;
+        return renderMatchs();
+      }
 
       const match = e.target.closest('.match, .next-home, .gym-home-item');
       if (match && match.dataset.team) {
