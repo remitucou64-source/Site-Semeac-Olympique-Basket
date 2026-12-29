@@ -1777,10 +1777,10 @@
         <div class="ny-board-grid">
           <div class="ny-team-col">
             <span>Club</span>
-            <div class="ny-score-led">SOB</div>
+            <div class="ny-score-led">SO</div>
           </div>
           <div class="ny-clock-box">
-            <div class="ny-clock" id="ny-clock">00:01.8</div>
+            <div class="ny-clock" id="ny-clock">00:02.0</div>
           </div>
           <div class="ny-team-col">
             <span>Année</span>
@@ -3550,19 +3550,20 @@
       let shockwave = null;
       let scored = false;
       const t0 = performance.now();
-      const flightMs = 1550;
-      const palette = ['#F5D08A', '#FAFAFA', '#F06A28', '#FFE7B3'];
+      const flightMs = 2000;
+      const palette = ['#F5D08A', '#F06A28', '#38BDF8', '#A78BFA', '#FB7185', '#34D399', '#FDE047', '#FAFAFA'];
 
       const explode = (cx, cy, count) => {
-        const col = palette[Math.floor(Math.random() * palette.length)];
+        const col1 = palette[Math.floor(Math.random() * palette.length)];
+        const col2 = palette[Math.floor(Math.random() * palette.length)];
         for (let i = 0; i < count; i++) {
           const a = (Math.PI * 2 * i) / count + (Math.random() - .5) * .16;
-          const sp = 1.4 + Math.random() * 3.8;
+          const sp = 1.4 + Math.random() * 3.9;
           fwParticles.push({
             x: cx, y: cy, px: cx, py: cy,
             vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
             life: 1, decay: .011 + Math.random() * .012,
-            color: i % 3 === 0 ? '#FAFAFA' : col
+            color: i % 4 === 0 ? '#FAFAFA' : (i % 2 === 0 ? col1 : col2)
           });
         }
       };
@@ -3588,13 +3589,15 @@
           });
         }
 
-        // Salve de feux d'artifice minimalistes en arrière-plan
+        // Salve de feux d'artifice multicolores en arrière-plan
         const salves = [
-          [120, w * .18, h * .24, 52],
-          [550, w * .82, h * .22, 52],
-          [1050, w * .16, h * .66, 46],
-          [1550, w * .84, h * .62, 46],
-          [2150, w * .50, h * .14, 56]
+          [100, w * .18, h * .24, 54],
+          [450, w * .82, h * .22, 54],
+          [850, w * .50, h * .15, 58],
+          [1250, w * .16, h * .66, 50],
+          [1650, w * .84, h * .62, 50],
+          [2100, w * .30, h * .34, 52],
+          [2550, w * .72, h * .36, 52]
         ];
         salves.forEach(([d, x, y, n]) => timers.push(setTimeout(() => explode(x, y, n), d)));
         timers.push(setTimeout(fermer, 5200));
@@ -3645,7 +3648,7 @@
         }
 
         if (t < 1) {
-          const rem = Math.max(0, (1 - t) * 1.8);
+          const rem = Math.max(0, (1 - t) * 2.0);
           clockEl.textContent = `00:0${rem.toFixed(1)}`;
           const u = 1 - t;
           const bx = u * u * startX + 2 * u * t * ctrlX + t * t * hoopX;
