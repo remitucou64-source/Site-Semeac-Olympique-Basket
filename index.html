@@ -3,7 +3,7 @@
 <head>
   <meta name="google-site-verification" content="UdsbJkDdueykwR8l0g0bOuDr3utnGqttfgFP3Pc7iRA" />
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Séméac Olympique Basket — Site Officiel (65600)</title>
   <meta name="description" content="Site officiel du Séméac Olympique Basket (65600 Séméac, Hautes-Pyrénées). Matchs, résultats et classements de toutes les équipes, de l'école de basket aux seniors, horaires d'entraînement et boutique.">
   <meta name="robots" content="index, follow">
@@ -16,13 +16,13 @@
   <link rel="icon" type="image/png" sizes="512x512" href="images/icon-512.png?v=2">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
   <link rel="apple-touch-icon-precomposed" sizes="180x180" href="apple-touch-icon.png?v=2">
-  <link rel="manifest" href="manifest.webmanifest?v=2">
+  <link rel="manifest" href="manifest.webmanifest?v=3">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="SO Basket">
   <meta name="application-name" content="SO Basket">
-  <meta name="theme-color" content="#0F0E0D">
+  <meta name="theme-color" content="#09090B">
 
   <!-- Aperçu lors du partage (WhatsApp, Facebook, Messenger, iMessage, X) -->
   <meta property="og:type" content="website">
@@ -67,7 +67,7 @@
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Graduate&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
   <style>
     /* Le site se passe dans le gymnase : le noir et le blanc cassé du blason,
        le parquet pour les matchs, le cuir du ballon pour ce qui réagit.
@@ -518,6 +518,76 @@
     }
 
     /* Deux tableaux posés sur le parquet : le programme (clair) et les scores (noir) */
+    .gym-home {
+      margin-top: clamp(22px, 3vw, 38px);
+      padding: clamp(18px, 2.4vw, 28px) clamp(18px, 2.6vw, 34px);
+      background: var(--noir);
+      color: var(--creme);
+      --coupe: clamp(16px, 2vw, 24px);
+      filter: drop-shadow(0 14px 18px rgba(58, 30, 6, .35));
+    }
+
+    .gym-home-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin-bottom: 14px;
+    }
+
+    .gym-home-head h3 {
+      font-size: clamp(1.35rem, 2.5vw, 1.95rem);
+      color: var(--cuir);
+    }
+
+    .gym-home-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px 14px;
+    }
+
+    .gym-home-item {
+      display: grid;
+      gap: 3px;
+      padding: 12px 14px;
+      border: 1px solid rgba(240, 232, 216, .2);
+      background: rgba(240, 232, 216, .04);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color .2s, background .2s, transform .2s var(--doux);
+    }
+
+    .gym-home-item:hover {
+      border-color: var(--cuir);
+      background: rgba(224, 96, 31, .16);
+      transform: translateY(-2px);
+    }
+
+    .gym-home-meta {
+      font-stretch: 125%;
+      font-weight: 700;
+      font-size: .72rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--cuir);
+    }
+
+    .gym-home-item strong {
+      font-family: var(--display);
+      font-weight: 400;
+      font-size: 1.25rem;
+      line-height: 1.1;
+      text-transform: uppercase;
+      -webkit-text-stroke: .03em currentColor;
+    }
+
+    .gym-home-opp {
+      font-size: .92rem;
+      color: var(--creme);
+      opacity: .85;
+    }
+
     .matchs {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -737,6 +807,39 @@
     .roster-g.is-ecole .team-btn { font-size: clamp(1.3rem, 2.3vw, 1.85rem); }
     .team-btn:hover { color: var(--creme); -webkit-text-stroke-color: var(--creme); }
     .team-btn[aria-pressed="true"] { color: var(--cuir); -webkit-text-stroke-color: var(--cuir); }
+    .team-btn.is-fav::after { content: " ★"; font-family: var(--text); font-size: .58em; color: var(--cuir); -webkit-text-stroke: 0; vertical-align: super; }
+    .roster-fav { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; margin: 0 0 22px; }
+    .roster-fav button {
+      padding: 7px 14px;
+      border: 1.5px solid var(--cuir);
+      background: rgba(224, 96, 31, .14);
+      color: var(--creme);
+      font-stretch: 120%;
+      font-weight: 700;
+      font-size: .78rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .roster-fav button:hover { background: var(--cuir); color: var(--encre); }
+    .sheet-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .sheet-bar .label { margin: 0; }
+    .pin-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--trait);
+      background: transparent;
+      color: var(--gris);
+      font-stretch: 120%;
+      font-weight: 700;
+      font-size: .72rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color .2s, color .2s, background .2s;
+    }
+    .pin-btn:hover { border-color: var(--cuir); color: var(--creme); }
+    .pin-btn[aria-pressed="true"] { border-color: var(--cuir); background: var(--cuir); color: var(--encre); }
     .roster-plus { margin: 0 0 clamp(36px, 5vw, 68px); }
 
     #team-sheet { scroll-margin-top: calc(var(--top-h) + 4px); }
@@ -1024,6 +1127,27 @@
       opacity: .82;
     }
 
+    .partners-pitch {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px 28px;
+      margin-top: clamp(22px, 3vw, 34px);
+      padding: clamp(18px, 2.5vw, 28px) clamp(20px, 3vw, 34px);
+      border: 1px solid var(--trait);
+      background: rgba(240, 232, 216, .04);
+      --coupe: 16px;
+    }
+
+    .partners-pitch p {
+      max-width: 62ch;
+      font-size: .95rem;
+      color: var(--gris);
+    }
+
+    .partners-pitch strong { color: var(--creme); }
+
     /* ───────── Le club ───────── */
     /* La salle en grand ; le titre est posé sur le bas de la photo */
     .salle { position: relative; margin-bottom: clamp(26px, 4vw, 56px); }
@@ -1182,10 +1306,283 @@
       .js .lettres span, .js .ballon-in, .js .hero-bas, .js .titre { opacity: 1; transform: none; }
       .poster { transform: none !important; }
     }
+
+    /* ═══════════════════════════════════════════════════════════════
+       DESIGN « ÉDITION TERRAIN »
+       Noir profond, lignes de terrain très fines, titres condensés (Archivo),
+       une seule couleur vive (orange ballon). Ce bloc remplace l'ancien habillage
+       (grain, parquet, coins coupés, police Graduate).
+       ═══════════════════════════════════════════════════════════════ */
+    :root {
+      --noir: #09090B;
+      --creme: #FAFAFA;
+      --gris: #9A9AA3;
+      --trait: rgba(255, 255, 255, .12);
+      --cuir: #F06A28;
+      --encre: #09090B;
+      --panneau: #111114;
+      --ligne: rgba(255, 255, 255, .16);
+      --display: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body::after { display: none; }
+    ::selection { color: var(--noir); }
+
+    /* Fini les coins coupés : des arrondis doux */
+    .coupe { clip-path: none; border-radius: 14px; overflow: hidden; }
+    .back-top.coupe, .fleches button.coupe { border-radius: 50%; }
+
+    /* Typographie : titres condensés et très gras */
+    h1, h2, h3, .v {
+      font-weight: 800;
+      font-stretch: 75%;
+      letter-spacing: -.01em;
+      line-height: .9;
+      -webkit-text-stroke: 0;
+    }
+
+    .titre { font-size: clamp(2.5rem, 8.6vw, 7.6rem); }
+
+    .m-time, .m-team, .m-score, .big, .rank strong, .next-home strong,
+    .shop-line span:last-child, .shop-img.is-flocage, .shop a.shop-cta,
+    .partner-foot strong, .menu nav a, .people.is-copresidents strong,
+    .gym-home-item strong {
+      font-weight: 800;
+      font-stretch: 75%;
+      letter-spacing: 0;
+      -webkit-text-stroke: 0;
+    }
+
+    .label, .nav a, .menu-btn, .lien, .gym-home-meta, .pin-btn, .roster-fav button,
+    .partner-foot span, .macaron, .day { font-stretch: 100%; }
+    .label { font-weight: 600; letter-spacing: .18em; }
+    .lien { border-bottom-width: 1px; letter-spacing: .12em; }
+
+    /* En-tête */
+    .top { padding-top: env(safe-area-inset-top, 0px); }
+    .top.is-solid {
+      background: rgba(9, 9, 11, .82);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav a { font-weight: 600; letter-spacing: .16em; color: var(--gris); transition: color .2s; }
+    .nav a:hover, .nav a[aria-current="true"] { color: var(--creme); }
+
+    /* ── Accueil : slogan à gauche, ballon dans le rond central à droite ── */
+    .hero {
+      justify-content: center;
+      overflow: hidden;
+      padding-bottom: clamp(40px, 6vw, 80px);
+      border-bottom: 1px solid var(--trait);
+    }
+
+    .hero-grille {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: center;
+      gap: 36px clamp(24px, 4vw, 64px);
+      width: 100%;
+      max-width: var(--wrap);
+      margin: auto;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 22px;
+      color: var(--cuir);
+      font-weight: 600;
+      font-size: .74rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .hero-kicker::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--cuir); }
+
+    .hero-titre {
+      font-family: var(--display);
+      font-weight: 900;
+      font-stretch: 75%;
+      font-size: clamp(3rem, 6.6vw, 6.4rem);
+      line-height: .86;
+      letter-spacing: -.015em;
+      text-transform: uppercase;
+    }
+
+    .hero-titre span { display: block; color: var(--gris); }
+
+    .hero-intro {
+      max-width: 46ch;
+      margin-top: 26px;
+      color: var(--gris);
+      font-size: clamp(1rem, 1.3vw, 1.15rem);
+      line-height: 1.55;
+    }
+
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border: 1px solid rgba(255, 255, 255, .25);
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: .74rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+
+    .btn:hover { border-color: var(--creme); }
+    .btn.is-plein { background: var(--cuir); border-color: var(--cuir); color: var(--noir); }
+    .btn.is-plein:hover { background: var(--creme); border-color: var(--creme); }
+
+    .next-home {
+      width: max-content;
+      max-width: 100%;
+      min-width: min(100%, 320px);
+      margin-top: 30px;
+      padding: 16px 24px;
+      background: var(--panneau);
+      color: var(--creme);
+      border: 1px solid var(--trait);
+      border-left: 3px solid var(--cuir);
+    }
+
+    .next-home:hover { background: #18181C; }
+    .next-home .label { color: var(--cuir); opacity: 1; }
+
+    .hero-ballon { position: relative; display: grid; place-items: center; aspect-ratio: 1; }
+
+    .hero-terrain {
+      position: absolute;
+      inset: -12%;
+      width: 124%;
+      height: 124%;
+      overflow: visible;
+      color: var(--creme);
+      opacity: .16;
+      pointer-events: none;
+    }
+
+    #slot-hero { position: relative; left: auto; top: auto; width: 46%; margin: 0; transform: none; }
+
+    .js .hero-texte > * { opacity: 0; transform: translateY(22px); }
+    .js.pret .hero-texte > * { opacity: 1; transform: none; transition: transform .9s var(--doux), opacity .6s; }
+    .js.pret .hero-texte > :nth-child(2) { transition-delay: .08s; }
+    .js.pret .hero-texte > :nth-child(3) { transition-delay: .16s; }
+    .js.pret .hero-texte > :nth-child(4) { transition-delay: .24s; }
+    .js.pret .hero-texte > :nth-child(5) { transition-delay: .32s; }
+
+    /* ── Matchs : le terrain la nuit, lignes fines ── */
+    .court { background: #0D0D10; color: var(--creme); border-bottom: 1px solid var(--trait); }
+    .court::before { border-width: 1px; border-color: var(--ligne); }
+    .court::after { width: 1px; margin-left: -.5px; }
+    .rond { border-width: 1px; border-color: var(--ligne); }
+    .court .titre { mix-blend-mode: normal; }
+    .court .titre, .saison { font-size: clamp(2.6rem, 7vw, 6.4rem); }
+    .saison { color: transparent; font-weight: 900; font-stretch: 75%; -webkit-text-stroke: 1px rgba(255, 255, 255, .35); }
+    .tableau { filter: none; }
+
+    .tableau.is-avenir > div, .tableau.is-resultats > div {
+      background: var(--panneau);
+      color: var(--creme);
+      border: 1px solid var(--trait);
+    }
+
+    .tableau h3 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
+    .day { border-bottom-width: 1px; border-bottom-color: var(--trait); color: var(--gris); font-weight: 700; }
+    .day.is-today { border-radius: 8px; background: var(--cuir); color: var(--noir); }
+    .match, .is-resultats .match { border-bottom-color: rgba(255, 255, 255, .08); }
+    .match:hover { background: rgba(240, 106, 40, .1); }
+    .m-side { border-width: 1px; border-radius: 8px; }
+    .m-side.is-home { background: var(--cuir); border-color: var(--cuir); color: var(--noir); }
+    .vd { border-width: 1px; }
+    .vd.win { background: var(--creme); border-color: var(--creme); color: var(--noir); }
+    .gym-home { background: var(--panneau); border: 1px solid var(--trait); filter: none; }
+    .gym-home-head h3 { color: var(--creme); }
+    .gym-home-item { border-color: var(--trait); border-radius: 10px; background: rgba(255, 255, 255, .02); }
+
+    /* ── Affiches : sur fond noir, droites, légèrement soulevées ── */
+    .mur { background: var(--noir); color: var(--creme); }
+    .mur .titre { rotate: 0deg; }
+    .mur .label { color: var(--gris); font-weight: 600; }
+    .fleches button { border: 1px solid rgba(255, 255, 255, .25); background: transparent; color: var(--creme); }
+    .fleches button:hover { background: var(--creme); color: var(--noir); }
+    .fleches button:disabled { background: transparent; color: var(--creme); }
+
+    .poster,
+    .poster:nth-child(even),
+    .poster-group:nth-child(even) .poster:nth-child(odd),
+    .poster-group:nth-child(even) .poster:nth-child(even) {
+      transform: none;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 22px 44px rgba(0, 0, 0, .5);
+    }
+
+    .poster:hover, .poster:focus-visible { transform: translateY(-6px) !important; }
+
+    /* ── Équipes ── */
+    .geant .titre { font-weight: 900; -webkit-text-stroke: 1.5px rgba(255, 255, 255, .5); background: none; }
+    .team-btn, .roster-g.is-seniors .team-btn { color: var(--gris); font-weight: 800; font-stretch: 75%; -webkit-text-stroke: 0; }
+    .team-btn:hover { color: var(--creme); }
+    .team-btn[aria-pressed="true"] { color: var(--cuir); }
+    .sheet-photo .cadre { border-radius: 18px; }
+    .sheet-photo .cadre::after { background: linear-gradient(to top, rgba(9, 9, 11, .92), rgba(9, 9, 11, 0)); }
+    .sheet-id h3 { font-weight: 900; }
+    .rank { background: var(--cuir); color: var(--noir); }
+    .duo > div { border-top: 1px solid var(--trait); }
+    .standings th { border-bottom: 1px solid var(--trait); font-stretch: 100%; }
+    .standings tr.is-club td { border-bottom-color: var(--cuir); background: rgba(240, 106, 40, .14); color: var(--creme); font-size: 1rem; }
+
+    /* ── Boutique ── */
+    .panneau { background: var(--panneau); color: var(--creme); border: 1px solid var(--trait); }
+    .macaron { background: var(--cuir); color: var(--noir); rotate: 0deg; }
+    .shop-img { background: #1A1A1F; }
+    .shop-img.is-flocage { background: #1A1A1F; color: var(--creme); border: 1px dashed rgba(255, 255, 255, .25); }
+    .shop a.shop-cta { background: var(--cuir); color: var(--noir); }
+    .shop a.shop-cta:hover { background: var(--creme); color: var(--noir); }
+
+    /* ── Partenaires ── */
+    .partner-card { border: 1px solid var(--trait); }
+    .partner-foot { background: var(--panneau); color: var(--creme); border-top: 1px solid var(--trait); }
+    a.partner-card:hover .partner-foot, a.partner-card:focus-visible .partner-foot { background: var(--cuir); color: var(--noir); }
+    .partners-pitch { background: var(--panneau); }
+
+    /* ── Le club et pied de page ── */
+    .gym::after { background: linear-gradient(rgba(9, 9, 11, 0), rgba(9, 9, 11, .9)); }
+    .foot { padding-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--trait); }
+    .foot-mot { font-weight: 900; font-stretch: 75%; -webkit-text-stroke: 1px rgba(255, 255, 255, .4); background: none; }
+
+    @media (max-width: 860px) {
+      .hero-grille { grid-template-columns: minmax(0, 1fr); }
+      .hero-ballon { justify-self: center; width: min(82%, 420px); }
+    }
+
+    @media (max-width: 640px) {
+      .hero-titre { font-size: clamp(2.6rem, 13vw, 4rem); }
+      .btn { padding: 12px 18px; }
+      .next-home { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .js .hero-texte > * { opacity: 1; transform: none; }
+    }
   </style>
 </head>
-<!-- NOËL : retirer class="theme-noel" en janvier pour enlever la neige et les bonnets -->
+<!-- NOËL : désactivé automatiquement à partir du 1er janvier 2027 -->
 <body class="theme-noel">
+  <script>
+    if (new Date() >= new Date(2027, 0, 1)) document.body.classList.remove('theme-noel');
+  </script>
   <canvas id="neige" aria-hidden="true"></canvas>
   <a class="skip" href="#matchs">Aller au contenu</a>
 
@@ -1251,15 +1648,27 @@
     <!-- ACCUEIL -->
     <section class="hero" id="accueil">
       <h1 class="sr-only">Séméac Olympique Basket</h1>
-      <div class="lettrage" aria-hidden="true">
-        <div class="lettres is-fill"><span data-fit>Allez</span><span data-fit>Séméac</span></div>
-        <div class="lettres is-line"><span data-fit>Allez</span><span data-fit>Séméac</span></div>
-        <div class="ball-slot" id="slot-hero"></div>
-      </div>
-      <div class="hero-bas">
-        <p>Séméac Olympique, du premier dribble aux plus beaux souvenirs.</p>
-        <!-- Prochain match à domicile : rempli automatiquement à partir de ffbb.json -->
-        <a class="next-home coupe" id="next-home" href="#equipes" hidden></a>
+      <div class="hero-grille">
+        <div class="hero-texte">
+          <p class="hero-kicker">Saison 2026 — 2027</p>
+          <p class="hero-titre">Des premiers<br>dribbles<span>aux plus beaux<br>souvenirs.</span></p>
+          <p class="hero-intro">Séméac Olympique Basket : 17 équipes, du Baby Basket aux Seniors et au Loisir. Résultats et calendrier officiel FFBB, affiches du week-end et vie du gymnase.</p>
+          <div class="hero-cta">
+            <a class="btn is-plein" href="#matchs">Ce week-end au gymnase</a>
+            <a class="btn" href="#equipes">Toutes les équipes</a>
+          </div>
+          <!-- Prochain match à domicile : rempli automatiquement à partir de ffbb.json -->
+          <a class="next-home coupe" id="next-home" href="#equipes" hidden></a>
+        </div>
+        <!-- Le ballon se pose dans le rond central, tracé en lignes fines -->
+        <div class="hero-ballon" aria-hidden="true">
+          <svg class="hero-terrain" viewBox="0 0 600 600" fill="none" stroke="currentColor">
+            <line x1="-900" y1="300" x2="1500" y2="300" stroke-width="1.2"/>
+            <circle cx="300" cy="300" r="150" stroke-width="1.2"/>
+            <circle cx="300" cy="300" r="275" stroke-width="1" stroke-dasharray="2 9"/>
+          </svg>
+          <div class="ball-slot" id="slot-hero"></div>
+        </div>
       </div>
     </section>
 
@@ -1272,6 +1681,7 @@
           <!-- La saison peinte sur le parquet : à changer chaque été -->
           <p class="saison" aria-hidden="true">26/27</p>
         </div>
+        <div class="gym-home coupe" id="gymnase-weekend" hidden></div>
         <div class="matchs">
           <div class="tableau is-avenir">
             <div class="coupe">
@@ -1329,6 +1739,7 @@
     <section class="bloc" id="equipes">
       <div class="wrap">
         <div class="geant"><h2 class="titre" data-fit>Équipes</h2></div>
+        <div class="roster-fav" id="roster-fav" hidden></div>
         <div class="roster" id="team-nav"></div>
         <p class="roster-plus"><a class="lien js-zoom" href="images/planning.png">Planning des entraînements&nbsp;&nearr;</a></p>
         <div id="team-sheet"></div>
@@ -1404,6 +1815,10 @@
           <a class="lien" href="mailto:sobasket65@gmail.com?subject=Partenariat%20S%C3%A9m%C3%A9ac%20Olympique%20Basket">Devenir partenaire&nbsp;&nearr;</a>
         </div>
         <div class="partners-grid" id="partners-grid"></div>
+        <div class="partners-pitch coupe">
+          <p><strong>Soutenez Séméac Olympique Basket :</strong> associez votre entreprise aux 17 équipes du club (visibilité maillots, gymnase et site web, mécénat déductible des impôts).</p>
+          <a class="lien" href="mailto:sobasket65@gmail.com?subject=Partenariat%20S%C3%A9m%C3%A9ac%20Olympique%20Basket">Proposer un partenariat&nbsp;&nearr;</a>
+        </div>
       </div>
     </section>
 
@@ -1546,6 +1961,10 @@
         photo: null,
         notePhoto: "Photo d'équipe U7 / Baby Basket à venir.",
         noteCompetition: "Baby basket : séances découverte et plateaux, sans championnat ni classement.",
+        liens: {
+          calendrier: "https://competitions.ffbb.com/ligues/occ/comites/0065/clubs/occ0065013",
+          classement: "https://competitions.ffbb.com/ligues/occ/comites/0065/clubs/occ0065013"
+        },
         horaires: [
           { jour: "Mardi", heure: "17h30 – 18h30", lieu: "Salle principale (Baby Basket)" }
         ]
@@ -1704,7 +2123,11 @@
         pole: "loisir",
         categorie: "Basket loisir",
         photo: "images/loisir.jpg",
-        noteCompetition: "Basket loisir : séances conviviales, sans championnat ni classement.",
+        noteCompetition: "Basket loisir : séances conviviales et championnat loisirs FFBB.",
+        liens: {
+          calendrier: "https://competitions.ffbb.com/ligues/occ/comites/0065/clubs/occ0065013/equipes/200000005431606",
+          classement: "https://competitions.ffbb.com/ligues/occ/comites/0065/clubs/occ0065013/equipes/200000005431606/classement"
+        },
         horaires: [
           { jour: "Mardi", heure: "21h00 – 22h30", lieu: "Salle principale" }
         ]
@@ -2001,6 +2424,55 @@
       return html;
     }
 
+    // Fin du dimanche (23h59:59) de la semaine contenant la date donnée
+    function finDuDimanche(d) {
+      const reste = d.getDay() === 0 ? 0 : 7 - d.getDay();
+      return new Date(d.getFullYear(), d.getMonth(), d.getDate() + reste, 23, 59, 59, 999);
+    }
+
+    // Tous les matchs de la semaine en cours jusqu'au dimanche inclus (ou de la prochaine semaine avec match)
+    function matchsJusquaDimanche(listeTriee, now) {
+      if (!listeTriee.length) return { matchs: [], cetteSemaine: false };
+      const finCourante = finDuDimanche(now);
+      const courants = listeTriee.filter(m => m.dt <= finCourante);
+      if (courants.length) return { matchs: courants, cetteSemaine: true };
+      const finProchaine = finDuDimanche(listeTriee[0].dt);
+      return { matchs: listeTriee.filter(m => m.dt <= finProchaine), cetteSemaine: false };
+    }
+
+    function renderGymnaseWeekend(analyses, now) {
+      const bloc = document.getElementById('gymnase-weekend');
+      if (!bloc) return;
+      const aDomicile = analyses.flatMap(a => a.avenir)
+        .filter(m => m.domicile)
+        .sort((x, y) => x.dt - y.dt);
+      if (!aDomicile.length) {
+        bloc.hidden = true;
+        return;
+      }
+      const { matchs: liste, cetteSemaine } = matchsJusquaDimanche(aDomicile, now);
+      const titre = cetteSemaine ? 'Ce week-end au gymnase' : 'Prochains matchs au gymnase';
+
+      bloc.hidden = false;
+      bloc.innerHTML = `
+        <div class="gym-home-head">
+          <h3>${titre}</h3>
+          <span class="label">${liste.length} match${liste.length > 1 ? 's' : ''} à Séméac</span>
+        </div>
+        <div class="gym-home-list">
+          ${liste.map(m => {
+            const rel = relatif(m.dt, now);
+            const quand = rel === "aujourd'hui" || rel === 'demain' ? majuscule(rel) : majuscule(jourCourt(m.dt));
+            return `
+              <button class="gym-home-item" type="button" data-team="${esc(m.equipe)}" title="Ouvrir la fiche ${esc(m.equipe)}">
+                <span class="gym-home-meta">${esc(quand)} · ${heure(m.dt)}</span>
+                <strong>${esc(m.equipe)}</strong>
+                <span class="gym-home-opp">vs ${esc(nomClub(m.adversaire))}</span>
+              </button>`;
+          }).join('')}
+        </div>`;
+    }
+
     function renderMatchs() {
       if (!ffbb) return; // sans données, les liens vers le site FFBB restent affichés
       const now = new Date();
@@ -2008,9 +2480,10 @@
       const fenetre = 8 * 86400000;
       const perime = ffbbPerime();
 
-      let avenir = analyses.flatMap(a => a.avenir).sort((x, y) => x.dt - y.dt);
-      const proches = avenir.filter(m => m.dt - now <= fenetre);
-      avenir = proches.length >= 4 ? proches : avenir.slice(0, 8);
+      renderGymnaseWeekend(analyses, now);
+
+      const tousAvenir = analyses.flatMap(a => a.avenir).sort((x, y) => x.dt - y.dt);
+      const { matchs: avenir } = matchsJusquaDimanche(tousAvenir, now);
       document.getElementById('liste-avenir').innerHTML = avenir.length
         ? parJour(avenir, ligneAVenir, now)
         : '<p class="vide">Aucun match programmé pour le moment.</p>';
@@ -2045,24 +2518,77 @@
         <span>${esc(quand)} à ${heure(m.dt)}</span>`;
     }
 
-    // ── Équipes ──
+    // ── Équipes & mémorisation "Mon équipe" ──
+    const CLE_EQUIPE_EPINGLEE = 'sob_equipe_epinglee';
+    const CLE_DERNIERE_EQUIPE = 'sob_derniere_equipe';
+
+    function lireStockage(cle) {
+      try {
+        const val = localStorage.getItem(cle);
+        return val && donneesEquipes[val] ? val : null;
+      } catch (_) { return null; }
+    }
+
+    function ecrireStockage(cle, val) {
+      try {
+        if (val) localStorage.setItem(cle, val);
+        else localStorage.removeItem(cle);
+      } catch (_) {}
+    }
+
+    function equipeFavorite() { return lireStockage(CLE_EQUIPE_EPINGLEE); }
+    function equipeInitiale() { return equipeFavorite() || lireStockage(CLE_DERNIERE_EQUIPE) || 'SG 1'; }
+
+    function majFavoriUI() {
+      const fav = equipeFavorite();
+      document.querySelectorAll('.team-btn').forEach(b => b.classList.toggle('is-fav', b.dataset.team === fav));
+      const barre = document.getElementById('roster-fav');
+      if (!barre) return;
+      if (!fav) {
+        barre.hidden = true;
+        barre.innerHTML = '';
+        return;
+      }
+      barre.hidden = false;
+      barre.innerHTML = `
+        <span class="label" style="margin:0">Mon équipe</span>
+        <button type="button" data-fav-team="${esc(fav)}">&#9733; ${esc(fav)}</button>`;
+    }
+
+    function basculerEpingleEquipe(nom) {
+      if (!donneesEquipes[nom]) return;
+      const fav = equipeFavorite();
+      ecrireStockage(CLE_EQUIPE_EPINGLEE, fav === nom ? null : nom);
+      majFavoriUI();
+      renderEquipe(nom);
+    }
+
     function renderChoixEquipe() {
+      const fav = equipeFavorite();
       document.getElementById('team-nav').innerHTML = POLES.map(([cle, nom]) => `
         <div class="roster-g is-${cle}">
           <p class="label">${nom}</p>
-          <div>${(polesMap[cle] || []).map(t => `<button class="team-btn" type="button" data-team="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('')}</div>
+          <div>${(polesMap[cle] || []).map(t => `<button class="team-btn${t === fav ? ' is-fav' : ''}" type="button" data-team="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('')}</div>
         </div>`).join('');
+      majFavoriUI();
     }
 
     // Colonne de droite d'une fiche : résultat, prochain match, forme, classement, liens FFBB
     function blocFFBB(nom, now) {
       const a = analyseEquipe(nom, now);
       if (!a) {
-        const note = donneesEquipes[nom].noteCompetition;
-        if (note) return `<p>${esc(note)}</p>`;
+        const team = donneesEquipes[nom];
+        const note = team.noteCompetition;
+        const liens = team.liens || { calendrier: FFBB_CLUB_URL, classement: FFBB_CLUB_URL };
+        const liensHtml = `
+          <p class="links">
+            <a class="lien" href="${esc(liens.calendrier)}" target="_blank" rel="noopener noreferrer">Calendrier FFBB&nbsp;&nearr;</a>
+            <a class="lien" href="${esc(liens.classement)}" target="_blank" rel="noopener noreferrer">Classement FFBB&nbsp;&nearr;</a>
+          </p>`;
+        if (note) return `<p>${esc(note)}</p>${liensHtml}`;
         return ffbbEtat === 'chargement'
           ? ''
-          : `<p>Le calendrier et le classement de cette équipe sont sur ${lienFFBB(FFBB_CLUB_URL, 'le site de la FFBB')}</p>`;
+          : `<p>Le calendrier et le classement de cette équipe sont sur ${lienFFBB(FFBB_CLUB_URL, 'le site de la FFBB')}</p>${liensHtml}`;
       }
 
       const { e, joues, dernier, enAttente, prochain, forme } = a;
@@ -2150,7 +2676,9 @@
       if (!team) return;
       const changement = equipeAffichee !== nom;
       equipeAffichee = nom;
+      ecrireStockage(CLE_DERNIERE_EQUIPE, nom);
       document.querySelectorAll('.team-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.team === nom)));
+      const estEpinglee = equipeFavorite() === nom;
 
       const now = new Date();
       const a = analyseEquipe(nom, now);
@@ -2183,7 +2711,10 @@
               </div>
               ${rang}
             </div>
-            <p class="label">Entraînements</p>
+            <div class="sheet-bar">
+              <p class="label">Entraînements</p>
+              <button class="pin-btn" type="button" data-pin-team="${esc(nom)}" aria-pressed="${String(estEpinglee)}">${estEpinglee ? '&#9733; Mon équipe' : '&#9734; Épingler mon équipe'}</button>
+            </div>
             <ul class="rows">
               ${team.horaires.map(h => `<li><strong>${esc(h.jour)}</strong><span>${esc(h.heure)}</span><span>${esc(h.lieu ?? `Avec ${h.avec}`)}</span></li>`).join('')}
             </ul>
@@ -2316,7 +2847,13 @@
       const choix = e.target.closest('.team-btn');
       if (choix) return renderEquipe(choix.dataset.team);
 
-      const match = e.target.closest('.match, .next-home');
+      const favBtn = e.target.closest('[data-fav-team]');
+      if (favBtn) return ouvrirEquipe(favBtn.dataset.favTeam);
+
+      const pinBtn = e.target.closest('[data-pin-team]');
+      if (pinBtn) return basculerEpingleEquipe(pinBtn.dataset.pinTeam);
+
+      const match = e.target.closest('.match, .next-home, .gym-home-item');
       if (match && match.dataset.team) {
         e.preventDefault();
         return ouvrirEquipe(match.dataset.team);
@@ -2572,7 +3109,7 @@
       accueil.addEventListener('pointerleave', () => { visee.x = visee.y = 0; });
       document.addEventListener('visibilitychange', lancerBoucle);
       const polices = document.fonts && document.fonts.load
-        ? Promise.all([document.fonts.load('100px Graduate'), document.fonts.ready])
+        ? Promise.all([document.fonts.load('900 100px Archivo'), document.fonts.ready])
         : Promise.resolve();
       // On attend la police des titres (1,8 s au plus) pour ne pas voir les lettres changer de forme
       Promise.race([polices, new Promise(ok => setTimeout(ok, 1800))])
@@ -2712,7 +3249,7 @@
     renderPartenaires();
     renderClub();
     renderChoixEquipe();
-    renderEquipe('SG 1');
+    renderEquipe(equipeInitiale());
     chargerFFBB();
     demarrerDecor();
     demarrerNeige();
